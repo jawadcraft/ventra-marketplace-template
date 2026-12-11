@@ -12,7 +12,7 @@ export function HomeCarousel({
 }: {
   children: ReactNode;
   label: string;
-  variant: "categories" | "brands" | "kinetic" | "logos";
+  variant: "categories" | "brands" | "kinetic" | "logos" | "vendors";
   autoplay?: number;
   showDots?: boolean;
 }) {

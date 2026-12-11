@@ -1,7 +1,12 @@
 .modal { max-width: 900px; }
 .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: var(--space-8); }
 .media { position: relative; }
-.visual { border-radius: var(--radius-sm); }
+.visual { border-radius: var(--radius-sm); animation: vt-fade-in 0.3s ease; }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.thumb { position: relative; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xs); opacity: 0.6; transition: opacity var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.thumb:hover { opacity: 1; }
+.thumbActive { border-color: var(--text); opacity: 1; }
+.thumbImg { object-fit: cover; }
 .badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 
 .detail { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }

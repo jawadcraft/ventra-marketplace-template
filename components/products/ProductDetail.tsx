@@ -50,6 +50,13 @@ export function ProductDetail({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
+  const syncVariantImage = (nextColor?: string, nextSize?: string) => {
+    const colorIndex = Math.max(0, product.colors.findIndex((entry) => entry.name === (nextColor ?? color)));
+    const sizeIndex = Math.max(0, product.sizes.findIndex((entry) => entry === (nextSize ?? size)));
+    const galleryLength = Math.max(1, Math.min(4, product.gallery.length));
+    setView((colorIndex + sizeIndex) % galleryLength);
+  };
+
   const addToCart = useCommerceStore((state) => state.addToCart);
   const toggleWishlist = useCommerceStore((state) => state.toggleWishlist);
   const wishlist = useCommerceStore((state) => state.wishlist);
@@ -126,6 +133,7 @@ export function ProductDetail({ product }: { product: Product }) {
               }}
             >
               <div
+                key={view}
                 className={styles.zoomLayer}
                 style={{ transformOrigin: origin }}
                 data-zoomed={zoom}
@@ -218,7 +226,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     type="button"
                     className={cn(styles.swatch, color === entry.name && styles.swatchActive)}
                     style={{ background: entry.hex }}
-                    onClick={() => setColor(entry.name)}
+                    onClick={() => { setColor(entry.name); syncVariantImage(entry.name, size); }}
                     aria-label={entry.name}
                     aria-pressed={color === entry.name}
                     title={entry.name}
@@ -245,7 +253,7 @@ export function ProductDetail({ product }: { product: Product }) {
                         key={entry}
                         type="button"
                         className={cn(styles.size, size === entry && styles.sizeActive)}
-                        onClick={() => setSize(entry)}
+                        onClick={() => { setSize(entry); syncVariantImage(color, entry); }}
                         aria-pressed={size === entry}
                         disabled={stockForSize === 0}
                       >

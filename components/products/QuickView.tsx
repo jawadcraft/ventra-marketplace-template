@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Heart, Scale, ShoppingBag } from "lucide-react";
 import { getProduct, productBrand, productVendor } from "@/data";
@@ -29,12 +30,14 @@ export function QuickView() {
   const product = productId ? getProduct(productId) : undefined;
   const [color, setColor] = useState<string | undefined>();
   const [size, setSize] = useState<string | undefined>();
+  const [view, setView] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
     setColor(product?.colors[0]?.name);
     setSize(product?.sizes[0]);
+    setView(0);
     setQuantity(1);
     setAdded(false);
   }, [product]);
@@ -49,6 +52,13 @@ export function QuickView() {
   const compared = compare.includes(product.id);
   const soldOut = product.stock === 0;
 
+  const syncVariantImage = (nextColor?: string, nextSize?: string) => {
+    const colorIndex = Math.max(0, product.colors.findIndex((entry) => entry.name === (nextColor ?? color)));
+    const sizeIndex = Math.max(0, product.sizes.findIndex((entry) => entry === (nextSize ?? size)));
+    const galleryLength = Math.max(1, Math.min(4, product.gallery.length));
+    setView((colorIndex + sizeIndex) % galleryLength);
+  };
+
   const add = () => {
     addToCart({ productId: product.id, quantity, color, size });
     setAdded(true);
@@ -60,7 +70,14 @@ export function QuickView() {
     <Modal open={Boolean(productId)} onClose={() => setQuickView(null)} size="lg" className={styles.modal}>
       <div className={styles.grid}>
         <div className={styles.media}>
-          <ProductVisual tone={product.tone} mark={brand?.logoMark ?? "V"} title={product.name} ratio="4 / 5" className={styles.visual} image={product.image} sizes="(max-width: 760px) 90vw, 380px" />
+          <ProductVisual key={view} tone={product.tone} mark={brand?.logoMark ?? "V"} title={product.name} ratio="4 / 5" className={styles.visual} image={product.gallery[view] ?? product.image} sizes="(max-width: 760px) 90vw, 380px" />
+          <div className={styles.thumbs}>
+            {product.gallery.slice(0, 4).map((entry, index) => (
+              <button key={entry} type="button" className={`${styles.thumb} ${index === view ? styles.thumbActive : ""}`} onClick={() => setView(index)} aria-label={`View image ${index + 1}`} aria-pressed={index === view}>
+                <Image src={entry} alt="" fill sizes="54px" className={styles.thumbImg} />
+              </button>
+            ))}
+          </div>
           <div className={styles.badges}>
             {product.badges.slice(0, 2).map((badge) => (
               <Badge key={badge} tone={badge === "sale" ? "error" : badge === "best-seller" ? "accent" : "neutral"}>
@@ -91,7 +108,7 @@ export function QuickView() {
                   type="button"
                   className={cn(styles.swatch, color === entry.name && styles.swatchActive)}
                   style={{ background: entry.hex }}
-                  onClick={() => setColor(entry.name)}
+                  onClick={() => { setColor(entry.name); syncVariantImage(entry.name, size); }}
                   aria-label={entry.name}
                   aria-pressed={color === entry.name}
                 />
@@ -108,7 +125,7 @@ export function QuickView() {
                     key={entry}
                     type="button"
                     className={cn(styles.size, size === entry && styles.sizeActive)}
-                    onClick={() => setSize(entry)}
+                    onClick={() => { setSize(entry); syncVariantImage(color, entry); }}
                     aria-pressed={size === entry}
                   >
                     {entry}

@@ -97,6 +97,7 @@ export default function HomePage() {
                 <span className="image-banner-media">
                   <Image src={banner.image} alt={banner.alt} fill sizes="(max-width: 900px) 100vw, 33vw" className="image-banner-img" />
                 </span>
+                <span className="image-banner-overlay" aria-hidden />
                 <span className="image-banner-caption">{banner.caption}</span>
                 <span className="image-banner-button">Shop now <ArrowRight size={11} /></span>
               </Link>
@@ -312,19 +313,19 @@ export default function HomePage() {
             </div>
             <Link href="/vendors" className="home-section-link">The vendor directory <ArrowUpRight size={12} /></Link>
           </div>
-          <HomeCarousel variant="logos" label="Vendors we work with" showDots={false}>
+          <HomeCarousel variant="vendors" label="Vendors we work with" showDots={false}>
             {vendors.map((vendor, index) => (
               <Link key={vendor.id} href={`/store/${vendor.slug}`} className="home-vendor-card">
                 <span className="home-vendor-media">
-                  <Image src={vendorImage(index)} alt="" fill sizes="(max-width: 760px) 46vw, 20vw" className="home-vendor-img" />
+                  <Image src={vendorImage(index)} alt="" fill sizes="(max-width: 760px) 46vw, 33vw" className="home-vendor-img" />
                   <span className="home-vendor-shade" aria-hidden />
                   <span className="home-vendor-mark">{vendor.logoMark}</span>
                   <span className="home-vendor-count">{vendor.productCount} pieces</span>
-                </span>
-                <span className="home-vendor-copy">
-                  <span className="home-vendor-name">{vendor.name}</span>
-                  <span className="home-vendor-meta">{vendor.location} · {vendor.rating} ★</span>
-                  <ArrowUpRight size={12} />
+                  <span className="home-vendor-copy">
+                    <span className="home-vendor-name">{vendor.name}</span>
+                    <span className="home-vendor-meta">{vendor.location} · {vendor.rating} ★</span>
+                    <span className="home-vendor-cta">Visit the studio <ArrowUpRight size={10} /></span>
+                  </span>
                 </span>
               </Link>
             ))}

@@ -20,7 +20,7 @@
   background: var(--surface-2);
 }
 
-.zoomLayer { transition: transform 0.55s var(--ease-out); will-change: transform; }
+.zoomLayer { transition: transform 0.55s var(--ease-out); will-change: transform; animation: vt-fade-in 0.35s ease; }
 .zoomLayer[data-zoomed="true"] { transform: scale(1.65); }
 .mainProduct { border-radius: 0; }
 

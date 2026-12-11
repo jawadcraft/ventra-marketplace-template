@@ -186,7 +186,6 @@ export function Header() {
             >
               <div className={`container ${styles.megaGrid}`}>
                 <div className={styles.megaColumn}>
-                  <Link href="/shop" className={styles.megaShopLink}>Shop all pieces <ArrowRight size={13} /></Link>
                   <span className={styles.megaTitle}>Departments</span>
                   <ul className={styles.megaList}>
                     {topCategories.map((category, index) => (
@@ -240,6 +239,7 @@ export function Header() {
                   <Link href="/brands" className={styles.megaMore}>
                     The full brand index <ArrowUpRight size={13} />
                   </Link>
+                  <Link href="/shop" className={styles.megaShopLink}>Shop all pieces <ArrowRight size={13} /></Link>
                 </div>
 
                 <Link href="/collections/evening-by-brass-light" className={styles.megaFeature}>

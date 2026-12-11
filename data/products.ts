@@ -3,6 +3,8 @@ import { slugify } from "@/lib/utils";
 import { productGallery, productImage } from "@/lib/images";
 
 interface ProductSeed {
+  /** Keeps the original public URL when a display name is refined. */
+  slug?: string;
   name: string;
   brandId: string;
   vendorId: string;
@@ -34,7 +36,8 @@ const defaultSpecs = (origin: string): ProductSpec[] => [
 ];
 
 const makeProduct = (seed: ProductSeed): Product => {
-  const id = `prd_${slugify(seed.name)}`;
+  const slug = seed.slug ?? slugify(seed.name);
+  const id = 'prd_' + slug;
   const colours = seed.colors.length ? seed.colors : [{ name: "Natural", hex: "#D9D2C2" }];
   const sizes = seed.sizes ?? [];
   const combos = sizes.length
@@ -53,7 +56,7 @@ const makeProduct = (seed: ProductSeed): Product => {
 
   return {
     id,
-    slug: slugify(seed.name),
+    slug,
     name: seed.name,
     brandId: seed.brandId,
     vendorId: seed.vendorId,
@@ -85,7 +88,7 @@ const makeProduct = (seed: ProductSeed): Product => {
 
 export const products: Product[] = [
   makeProduct({
-    name: "Silk Column Dress",
+    name: "Ivory Silk Column Dress, Bias Cut", slug: "silk-column-dress",
     brandId: "brd_vesper",
     vendorId: "ven_meridian",
     categoryIds: ["cat_women", "cat_dresses"],
@@ -123,7 +126,7 @@ export const products: Product[] = [
     tags: ["silk", "evening", "dress"],
   }),
   makeProduct({
-    name: "Aurelia Silk Shirt",
+    name: "Aurelia Washed Silk Shirt with Pearl Buttons", slug: "aurelia-silk-shirt",
     brandId: "brd_vesper",
     vendorId: "ven_meridian",
     categoryIds: ["cat_women"],
@@ -147,7 +150,7 @@ export const products: Product[] = [
     tags: ["silk", "shirt"],
   }),
   makeProduct({
-    name: "Bias Slip Skirt",
+    name: "Matte Satin Bias-Cut Midi Slip Skirt", slug: "bias-slip-skirt",
     brandId: "brd_vesper",
     vendorId: "ven_meridian",
     categoryIds: ["cat_women"],
@@ -170,7 +173,7 @@ export const products: Product[] = [
     tags: ["skirt", "satin"],
   }),
   makeProduct({
-    name: "Sculpted Wool Coat",
+    name: "Sculpted Double-Faced Wool Cocoon Coat", slug: "sculpted-wool-coat",
     brandId: "brd_vesper",
     vendorId: "ven_meridian",
     categoryIds: ["cat_women", "cat_outerwear"],
@@ -200,7 +203,7 @@ export const products: Product[] = [
     tags: ["coat", "wool", "outerwear"],
   }),
   makeProduct({
-    name: "Alpaca Crew Sweater",
+    name: "Undyed Baby Alpaca Crew Neck Sweater", slug: "alpaca-crew-sweater",
     brandId: "brd_norr",
     vendorId: "ven_norse",
     categoryIds: ["cat_women", "cat_knitwear"],
@@ -225,7 +228,7 @@ export const products: Product[] = [
     tags: ["knit", "alpaca"],
   }),
   makeProduct({
-    name: "Cashmere Ribbed Scarf",
+    name: "Scottish Cashmere Ribbed Scarf with Fringe", slug: "cashmere-ribbed-scarf",
     brandId: "brd_norr",
     vendorId: "ven_norse",
     categoryIds: ["cat_accessories"],
@@ -247,7 +250,7 @@ export const products: Product[] = [
     tags: ["scarf", "cashmere"],
   }),
   makeProduct({
-    name: "Woven Wool Throw",
+    name: "Herringbone Woven Lambswool Throw Blanket", slug: "woven-wool-throw",
     brandId: "brd_hemlock",
     vendorId: "ven_norse",
     categoryIds: ["cat_home"],
@@ -270,7 +273,7 @@ export const products: Product[] = [
     tags: ["home", "throw", "wool"],
   }),
   makeProduct({
-    name: "Linen Wrap Dress",
+    name: "Washed European Linen Wrap Dress with Belt", slug: "linen-wrap-dress",
     brandId: "brd_tessa",
     vendorId: "ven_meridian",
     categoryIds: ["cat_women", "cat_dresses"],
@@ -295,7 +298,7 @@ export const products: Product[] = [
     tags: ["linen", "dress"],
   }),
   makeProduct({
-    name: "Hand-Embroidered Kurta",
+    name: "Hand-Embroidered Cotton Silk Jaipur Kurta", slug: "hand-embroidered-kurta",
     brandId: "brd_zari",
     vendorId: "ven_zari",
     categoryIds: ["cat_women"],
@@ -319,7 +322,7 @@ export const products: Product[] = [
     tags: ["handmade", "embroidery"],
   }),
   makeProduct({
-    name: "Block-Printed Silk Scarf",
+    name: "Hand-Block Printed Mulberry Silk Square Scarf", slug: "block-printed-silk-scarf",
     brandId: "brd_zari",
     vendorId: "ven_zari",
     categoryIds: ["cat_accessories"],
@@ -341,7 +344,7 @@ export const products: Product[] = [
     tags: ["scarf", "silk", "block-print"],
   }),
   makeProduct({
-    name: "Structured Wool Blazer",
+    name: "Half-Lined Structured Wool Tailored Blazer", slug: "structured-wool-blazer",
     brandId: "brd_strata",
     vendorId: "ven_meridian",
     categoryIds: ["cat_men"],
@@ -364,7 +367,7 @@ export const products: Product[] = [
     tags: ["tailoring", "blazer"],
   }),
   makeProduct({
-    name: "Pleated Wool Trouser",
+    name: "Single-Pleat Italian Wool Tapered Trouser", slug: "pleated-wool-trouser",
     brandId: "brd_strata",
     vendorId: "ven_meridian",
     categoryIds: ["cat_men"],
@@ -387,7 +390,7 @@ export const products: Product[] = [
     tags: ["trousers", "tailoring"],
   }),
   makeProduct({
-    name: "Merino Rollneck",
+    name: "Extra-Fine Merino Wool Rollneck Knit", slug: "merino-rollneck",
     brandId: "brd_strata",
     vendorId: "ven_meridian",
     categoryIds: ["cat_men", "cat_knitwear"],
@@ -412,7 +415,7 @@ export const products: Product[] = [
     tags: ["knit", "merino"],
   }),
   makeProduct({
-    name: "Solstice Signet Ring",
+    name: "Recycled Gold Vermeil Solstice Signet Ring", slug: "solstice-signet-ring",
     brandId: "brd_calder",
     vendorId: "ven_calder",
     categoryIds: ["cat_jewelry"],
@@ -436,7 +439,7 @@ export const products: Product[] = [
     tags: ["ring", "jewellery"],
   }),
   makeProduct({
-    name: "Orbit Pearl Earrings",
+    name: "Freshwater Pearl Orbit Hoop Earrings", slug: "orbit-pearl-earrings",
     brandId: "brd_calder",
     vendorId: "ven_calder",
     categoryIds: ["cat_jewelry"],
@@ -459,7 +462,7 @@ export const products: Product[] = [
     tags: ["earrings", "pearl"],
   }),
   makeProduct({
-    name: "Pillar Hoops",
+    name: "Hand-Hammered Sterling Silver Pillar Hoops", slug: "pillar-hoops",
     brandId: "brd_calder",
     vendorId: "ven_calder",
     categoryIds: ["cat_jewelry"],
@@ -481,7 +484,7 @@ export const products: Product[] = [
     tags: ["earrings", "hoops"],
   }),
   makeProduct({
-    name: "Linea Cuff",
+    name: "Traceable Garnet Linea Sterling Cuff", slug: "linea-cuff",
     brandId: "brd_mira",
     vendorId: "ven_calder",
     categoryIds: ["cat_jewelry"],
@@ -502,7 +505,7 @@ export const products: Product[] = [
     tags: ["cuff", "jewellery"],
   }),
   makeProduct({
-    name: "Zari Stone Drop Earrings",
+    name: "Hand-Set Moonstone Drop Earrings in Gold", slug: "zari-stone-drop-earrings",
     brandId: "brd_zari",
     vendorId: "ven_zari",
     categoryIds: ["cat_jewelry"],
@@ -521,7 +524,7 @@ export const products: Product[] = [
     tags: ["earrings", "stone"],
   }),
   makeProduct({
-    name: "Arc Table Lamp",
+    name: "Solid Brass Arc Table Lamp with Dimmer", slug: "arc-table-lamp",
     brandId: "brd_ivoire",
     vendorId: "ven_ivoire",
     categoryIds: ["cat_home", "cat_lighting"],
@@ -550,7 +553,7 @@ export const products: Product[] = [
     tags: ["lighting", "home"],
   }),
   makeProduct({
-    name: "Crater Ceramic Vase",
+    name: "Wheel-Thrown Crater Glaze Stoneware Vase", slug: "crater-ceramic-vase",
     brandId: "brd_oda",
     vendorId: "ven_ivoire",
     categoryIds: ["cat_home", "cat_ceramics"],
@@ -572,7 +575,7 @@ export const products: Product[] = [
     tags: ["vase", "ceramic", "home"],
   }),
   makeProduct({
-    name: "Stoneware Pour-Over Set",
+    name: "Hand-Thrown Stoneware Pour-Over Coffee Set", slug: "stoneware-pour-over-set",
     brandId: "brd_oda",
     vendorId: "ven_ivoire",
     categoryIds: ["cat_home", "cat_ceramics"],
@@ -595,7 +598,7 @@ export const products: Product[] = [
     tags: ["coffee", "ceramic"],
   }),
   makeProduct({
-    name: "Form No. 7 Vessel",
+    name: "Cast Mineral Form Number Seven Vessel", slug: "form-no-7-vessel",
     brandId: "brd_quiet",
     vendorId: "ven_ivoire",
     categoryIds: ["cat_art", "cat_home"],
@@ -615,7 +618,7 @@ export const products: Product[] = [
     tags: ["sculpture", "edition"],
   }),
   makeProduct({
-    name: "Monolith Print",
+    name: "Archival Monolith Architectural Giclee Print", slug: "monolith-print",
     brandId: "brd_quiet",
     vendorId: "ven_ivoire",
     categoryIds: ["cat_art"],
@@ -635,7 +638,7 @@ export const products: Product[] = [
     tags: ["print", "art"],
   }),
   makeProduct({
-    name: "Archive Print No. 4",
+    name: "Lunar Archive Number Four Photographic Print", slug: "archive-print-no-4",
     brandId: "brd_lunar",
     vendorId: "ven_lunar",
     categoryIds: ["cat_art"],
@@ -654,7 +657,7 @@ export const products: Product[] = [
     tags: ["print", "photography", "edition"],
   }),
   makeProduct({
-    name: "Sea Salt Body Oil",
+    name: "Sea Salt and Neroli Body Oil", slug: "sea-salt-body-oil",
     brandId: "brd_solenne",
     vendorId: "ven_solenne",
     categoryIds: ["cat_beauty"],
@@ -680,7 +683,7 @@ export const products: Product[] = [
     tags: ["body care", "oil"],
   }),
   makeProduct({
-    name: "Clay Cleansing Balm",
+    name: "Green Clay and Chamomile Cleansing Balm", slug: "clay-cleansing-balm",
     brandId: "brd_solenne",
     vendorId: "ven_solenne",
     categoryIds: ["cat_beauty"],
@@ -699,7 +702,7 @@ export const products: Product[] = [
     tags: ["skincare", "cleanser"],
   }),
   makeProduct({
-    name: "Fig Leaf Eau de Parfum",
+    name: "Fig Leaf and Cedar Eau de Parfum", slug: "fig-leaf-eau-de-parfum",
     brandId: "brd_brume",
     vendorId: "ven_brume",
     categoryIds: ["cat_beauty"],
@@ -719,7 +722,7 @@ export const products: Product[] = [
     tags: ["fragrance", "parfum"],
   }),
   makeProduct({
-    name: "Cedar Smoke Candle",
+    name: "Cedar Smoke and Incense Coconut Candle", slug: "cedar-smoke-candle",
     brandId: "brd_brume",
     vendorId: "ven_brume",
     categoryIds: ["cat_home"],
@@ -738,7 +741,7 @@ export const products: Product[] = [
     tags: ["candle", "home fragrance"],
   }),
   makeProduct({
-    name: "Saddle Leather Tote",
+    name: "Vegetable-Tanned Saddle Leather Everyday Tote", slug: "saddle-leather-tote",
     brandId: "brd_fieldnote",
     vendorId: "ven_fieldnote",
     categoryIds: ["cat_accessories"],
@@ -767,7 +770,7 @@ export const products: Product[] = [
     tags: ["bag", "leather"],
   }),
   makeProduct({
-    name: "Everyday Card Case",
+    name: "Full-Grain Leather Everyday Card Case", slug: "everyday-card-case",
     brandId: "brd_fieldnote",
     vendorId: "ven_fieldnote",
     categoryIds: ["cat_accessories"],
@@ -790,7 +793,7 @@ export const products: Product[] = [
     tags: ["wallet", "leather"],
   }),
   makeProduct({
-    name: "Ría Sunglasses",
+    name: "Hand-Polished Acetate Ria Square Sunglasses", slug: "ria-sunglasses",
     brandId: "brd_vela",
     vendorId: "ven_vela",
     categoryIds: ["cat_accessories"],
@@ -819,7 +822,7 @@ export const products: Product[] = [
     tags: ["eyewear", "sunglasses"],
   }),
   makeProduct({
-    name: "Porto Derby",
+    name: "Goodyear-Welted Leather Porto Derby Shoes", slug: "porto-derby",
     brandId: "brd_arno",
     vendorId: "ven_arno",
     categoryIds: ["cat_footwear"],
@@ -848,7 +851,7 @@ export const products: Product[] = [
     tags: ["shoes", "derby"],
   }),
   makeProduct({
-    name: "Cais Suede Slide",
+    name: "Portuguese Suede Cais Slide Sandals", slug: "cais-suede-slide",
     brandId: "brd_arno",
     vendorId: "ven_arno",
     categoryIds: ["cat_footwear"],
@@ -873,7 +876,7 @@ export const products: Product[] = [
     tags: ["slides", "suede"],
   }),
   makeProduct({
-    name: "Studio Headphones",
+    name: "Open-Back Studio Headphones with Repairable Pads", slug: "studio-headphones",
     brandId: "brd_kestrel",
     vendorId: "ven_kestrel",
     categoryIds: ["cat_tech"],
@@ -902,7 +905,7 @@ export const products: Product[] = [
     tags: ["headphones", "audio"],
   }),
   makeProduct({
-    name: "Field Speaker",
+    name: "Portable Aluminium Field Speaker with Battery", slug: "field-speaker",
     brandId: "brd_kestrel",
     vendorId: "ven_kestrel",
     categoryIds: ["cat_tech"],
@@ -924,7 +927,7 @@ export const products: Product[] = [
     tags: ["speaker", "audio"],
   }),
   makeProduct({
-    name: "Walnut Turntable",
+    name: "Solid Walnut Belt-Drive Turntable with Carbon Arm", slug: "walnut-turntable",
     brandId: "brd_kestrel",
     vendorId: "ven_kestrel",
     categoryIds: ["cat_tech"],
