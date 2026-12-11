@@ -82,38 +82,29 @@ export default function HomePage() {
       <HomeHero />
 
       {/* ---------------- Image banners ---------------- */}
-      <section className="container home-banners" aria-label="Promotions">
-        <Link href="/new-arrivals" className="home-banner home-banner-large">
-          <Image src={IMG.campaign4} alt="" fill sizes="(max-width: 980px) 100vw, 60vw" className="home-banner-image" />
-          <span className="home-banner-shade" aria-hidden />
-          <span className="home-banner-content">
-            <span className="home-banner-title">New Arrival</span>
-            <span className="home-banner-caption">Discover the newest pieces from independent ateliers, chosen for everyday style and precision.</span>
-            <span className="home-banner-button">Shop now</span>
-          </span>
-        </Link>
-        <Link href="/sale" className="home-banner">
-          <Image src={IMG.campaign2} alt="" fill sizes="(max-width: 980px) 100vw, 40vw" className="home-banner-image" />
-          <span className="home-banner-shade" aria-hidden />
-          <span className="home-banner-content">
-            <span className="home-banner-title">Limited Offer</span>
-            <span className="home-banner-caption">Upgrade the everyday with modern, reliable pieces at the last of the run.</span>
-            <span className="home-banner-button">Shop now</span>
-          </span>
-        </Link>
-        <Link href="/deals" className="home-banner">
-          <Image src={IMG.campaign1} alt="" fill sizes="(max-width: 980px) 100vw, 40vw" className="home-banner-image" />
-          <span className="home-banner-shade" aria-hidden />
-          <span className="home-banner-content">
-            <span className="home-banner-title">Top Sale</span>
-            <span className="home-banner-caption">Timeless pieces designed for comfort, character and a long second life.</span>
-            <span className="home-banner-button">Shop now</span>
-          </span>
-        </Link>
+      <section className="image-banners" aria-label="Promotions">
+        <div className="image-banners-grid">
+          {[
+            { title: "New Arrival", caption: "Discover the newest pieces from independent ateliers, chosen for everyday style and precision.", image: IMG.campaign4, href: "/new-arrivals", alt: "New arrival campaign" },
+            { title: "Limited Offer", caption: "Upgrade the everyday with modern, reliable pieces at the last of the run.", image: IMG.campaign2, href: "/sale", alt: "Limited offer campaign" },
+            { title: "Top Sale", caption: "Timeless pieces designed for comfort, character and a long second life.", image: IMG.campaign1, href: "/deals", alt: "Top sale campaign" },
+          ].map((banner, index) => (
+            <div key={banner.title} className={`image-banner-widget image-banner-widget-${index + 1}`}>
+              <Link href={banner.href} className="image-banner-content">
+                <span className="image-banner-title">{banner.title}</span>
+                <span className="image-banner-media">
+                  <Image src={banner.image} alt={banner.alt} fill sizes="(max-width: 900px) 100vw, 33vw" className="image-banner-img" />
+                </span>
+                <span className="image-banner-caption">{banner.caption}</span>
+                <span className="image-banner-button">Shop now <ArrowRight size={11} /></span>
+              </Link>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* ---------------- Categories ---------------- */}
-      <section className="home-section" aria-label="Shop by category">
+      <section className="home-section home-categories-section" aria-label="Shop by category">
         <div className="container">
           <div className="home-section-header">
             <div>
@@ -311,14 +302,25 @@ export default function HomePage() {
             </div>
             <Link href="/brands" className="home-section-link">The index <ArrowUpRight size={12} /></Link>
           </div>
-          <HomeCarousel variant="logos" label="Brand logos" showDots={false}>
-            {brands.map((brand) => (
-              <Link key={brand.id} href={`/brands/${brand.slug}`} className="home-logo-card">
-                <span className="home-logo-mark">{brand.logoMark}</span>
-                <span className="home-logo-name">{brand.name}</span>
-                <span className="home-logo-meta">Est. {brand.founded}</span>
-              </Link>
-            ))}
+          <HomeCarousel variant="logos" label="Brands we carry" showDots={false}>
+            {brands.map((brand) => {
+              const product = brandProducts(brand.id)[0];
+              return (
+                <Link key={brand.id} href={`/brands/${brand.slug}`} className="home-brand-logo-card">
+                  <span className="home-brand-logo-media">
+                    <Image src={product?.image ?? IMG.fashionTee} alt="" fill sizes="(max-width: 760px) 46vw, 20vw" className="home-brand-logo-img" />
+                    <span className="home-brand-logo-shade" aria-hidden />
+                    <span className="home-brand-logo-mark">{brand.logoMark}</span>
+                    <span className="home-brand-logo-count">{brand.productCount} pieces</span>
+                  </span>
+                  <span className="home-brand-logo-copy">
+                    <span className="home-brand-logo-name">{brand.name}</span>
+                    <span className="home-brand-logo-meta">{brand.location.split(",")[0]} · Est. {brand.founded}</span>
+                    <ArrowUpRight size={12} />
+                  </span>
+                </Link>
+              );
+            })}
           </HomeCarousel>
         </div>
       </section>

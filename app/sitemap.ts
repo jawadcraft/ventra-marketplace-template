@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 
-export const dynamic = "force-static";
 
 const base = "https://jawadiftikhar-dev.github.io/ventra-marketplace";
 

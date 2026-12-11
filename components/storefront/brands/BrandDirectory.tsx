@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { brands, categories } from "@/data";
+import { brands, brandProducts, categories } from "@/data";
+import { brandImage } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/Primitives";
 import styles from "./BrandDirectory.module.css";
@@ -93,10 +95,12 @@ export function BrandDirectory() {
         <div className={styles.grid}>
           {filtered.map((brand, index) => (
             <Link key={brand.id} href={`/brands/${brand.slug}`} className={styles.card}>
-              <div className={styles.cardTop}>
+              <span className={styles.cardMedia}>
+                <Image src={brandProducts(brand.id)[0]?.image ?? brandImage(brand.categoryIds)} alt="" fill sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 33vw" className={styles.cardImage} />
+                <span className={styles.cardMediaShade} aria-hidden />
                 <span className={styles.mark}>{brand.logoMark}</span>
                 <span className={styles.cardIndex}>{String(index + 1).padStart(2, "0")}</span>
-              </div>
+              </span>
               <div className={styles.cardBody}>
                 <h3>{brand.name}</h3>
                 <p>{brand.tagline}</p>

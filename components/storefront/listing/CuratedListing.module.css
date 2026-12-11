@@ -26,7 +26,11 @@
 .note { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
 
 .heroAside { display: flex; flex-direction: column; gap: var(--space-5); }
-.heroVisual { border-radius: var(--radius-xs); width: 100%; }
+.heroVisual { position: relative; width: 100%; aspect-ratio: 5 / 4; border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); }
+.heroImage { object-fit: cover; }
+.heroShade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.58)); }
+.heroMark { position: absolute; top: 14px; right: 16px; color: #fff; font-family: var(--font-display); font-size: 1.1rem; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.heroCaption { position: absolute; left: 14px; bottom: 12px; color: #fff; font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; letter-spacing: 0.08em; }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin: 0; border-top: 1px solid var(--border); padding-top: var(--space-4); }
 .stats div { display: flex; flex-direction: column-reverse; gap: 3px; }
@@ -47,10 +51,11 @@
 
 .editorialGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.6rem, 3vw, 2.75rem) clamp(1rem, 2vw, 1.75rem);
   align-items: start;
 }
+.editorialGrid > div:last-child:nth-child(even) { grid-column: span 2; }
 .featureCard { grid-column: span 2; }
 .wideCard { grid-column: span 2; }
 
@@ -153,7 +158,7 @@
 
 @media (max-width: 1200px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .editorialGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .editorialGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .featureCard { grid-column: span 2; }
   .quoteBlock, .wideCard { grid-column: span 3; }
 }
@@ -180,6 +185,7 @@
   .grid { grid-template-columns: 1fr; }
   .editorialGrid { grid-template-columns: 1fr; }
   .featureCard, .quoteBlock, .wideCard { grid-column: auto; }
+  .editorialGrid > div:last-child:nth-child(even) { grid-column: auto; }
   .rankRow { grid-template-columns: 28px 44px minmax(0, 1fr) 16px; gap: var(--space-3); }
   .rankThumb { width: 44px; }
   .rankPrice { display: none; }

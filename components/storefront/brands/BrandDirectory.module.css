@@ -27,16 +27,20 @@
 
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
 
-.card { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-5); background: var(--surface); min-height: 210px; transition: background var(--dur-base) ease; }
+.card { display: flex; flex-direction: column; gap: 0; padding: 0; background: var(--surface); min-height: 210px; overflow: hidden; transition: background var(--dur-base) ease; }
+.cardMedia { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); }
+.cardImage { object-fit: cover; transition: transform 900ms var(--ease-out); }
+.card:hover .cardImage { transform: scale(1.04); }
+.cardMediaShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.12), transparent 45%, rgba(0,0,0,.3)); }
+.cardBody { padding: var(--space-4) var(--space-4) 0; }
 .card:hover { background: var(--surface-2); }
-.cardTop { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-.mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-strong); font-family: var(--font-display); font-size: 14px; color: var(--text-soft); transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease; }
-.card:hover .mark { border-color: var(--accent); color: var(--accent); }
-.cardIndex { font-family: var(--font-mono); font-size: 8px; color: var(--text-faint); }
+.mark { position: absolute; left: 10px; bottom: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.94); font-family: var(--font-display); font-size: 11px; color: #0b0b0b; transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
+.card:hover .mark { background: var(--accent); color: var(--accent-contrast); }
+.cardIndex { position: absolute; top: 10px; right: 10px; font-family: var(--font-mono); font-size: 8px; color: #fff; background: rgba(11,11,11,.35); padding: 2px 5px; border-radius: 99px; }
 .cardBody { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
 .cardBody h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
 .cardBody p { font-size: var(--text-xs); color: var(--text-muted); line-height: 1.5; }
-.cardFoot { display: flex; align-items: center; gap: var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-3); font-family: var(--font-heading); font-size: 8px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
+.cardFoot { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) var(--space-4) var(--space-4); border-top: 1px solid var(--border); padding-top: var(--space-3); font-family: var(--font-heading); font-size: 8px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
 .cardFoot span:first-child { flex: 1; }
 .cardFoot svg { color: var(--text-faint); transition: transform var(--dur-base) var(--ease-out), color var(--dur-fast) ease; }
 .card:hover .cardFoot svg { transform: translate(2px, -2px); color: var(--accent); }

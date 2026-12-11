@@ -108,7 +108,7 @@ export function Footer() {
               <p className={styles.newsletterCopy}>
                 New makers, editions and stories, twice a month.
               </p>
-              <NewsletterForm variant="dark" />
+              <NewsletterForm />
             </div>
           </div>
 

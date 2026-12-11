@@ -19,33 +19,34 @@ export function HomeNewsletter() {
   };
 
   return (
-    <section className="home-newsletter" aria-label="Newsletter">
-      <div className="home-newsletter-content">
-        <span className="home-newsletter-badge"><Sparkles size={12} /> Exclusive access</span>
-        <h2 className="home-newsletter-title">Stay ahead of elegance</h2>
-        <p className="home-newsletter-subtitle">
-          Subscribe for curated stories, early access to new collections, private sales, and 15% off your first order.
+    <section className="newsletter-section" aria-label="Newsletter">
+      <div className="newsletter-content">
+        <span className="newsletter-badge"><Sparkles size={14} /> Exclusive Access</span>
+        <h2 className="newsletter-title">Stay Ahead of Elegance</h2>
+        <p className="newsletter-subtitle">
+          Subscribe to receive curated stories, early access to new collections, private sales, and a warm welcome
+          gift of 15% off your first order.
         </p>
         {done ? (
-          <p className="home-newsletter-success" role="status"><Check size={15} /> You are on the list. The first edition arrives this week.</p>
+          <p className="newsletter-success" role="status"><Check size={16} /> You are on the list. The first edition arrives this week.</p>
         ) : (
-          <form className="home-newsletter-form" onSubmit={submit} noValidate>
-            <label htmlFor="home-newsletter-email" className="sr-only">Email address</label>
+          <form className="newsletter-form" onSubmit={submit} noValidate>
+            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
             <input
-              id="home-newsletter-email"
+              id="newsletter-email"
               type="email"
               placeholder="Enter your email address"
               value={email}
               onChange={(event) => { setEmail(event.target.value); if (error) setError(""); }}
               aria-invalid={Boolean(error)}
-              aria-describedby={error ? "home-newsletter-error" : undefined}
+              aria-describedby={error ? "newsletter-error" : undefined}
               autoComplete="email"
             />
-            <button type="submit">Join now</button>
+            <button type="submit">Join Now</button>
           </form>
         )}
-        {error ? <p id="home-newsletter-error" className="home-newsletter-error" role="alert">{error}</p> : null}
-        <p className="home-newsletter-privacy">Join 28,000+ discerning subscribers · Unsubscribe anytime · Demo form, nothing is sent</p>
+        {error ? <p id="newsletter-error" className="newsletter-error" role="alert">{error}</p> : null}
+        <p className="privacy-note">Join 28,000+ discerning subscribers · Unsubscribe anytime · Demo form, nothing is sent</p>
       </div>
     </section>
   );

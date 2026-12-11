@@ -122,22 +122,30 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             </div>
           </div>
           <div className={styles.collectionGrid}>
-            {brandCollections.slice(0, 3).map((collection) => (
-              <Link key={collection.id} href={`/collections/${collection.slug}`} className={styles.collectionCard}>
-                <ProductVisual
-                  tone={collection.tone}
-                  mark={collection.name.slice(0, 2).toUpperCase()}
-                  title={collection.name}
-                  index={collection.season}
-                  ratio="16 / 9"
-                />
-                <div className={styles.collectionBody}>
-                  <span>{collection.season}</span>
-                  <h3>{collection.name}</h3>
-                  <p>{collection.description}</p>
-                </div>
-              </Link>
-            ))}
+            {brandCollections.slice(0, 3).map((collection) => {
+              const collectionImage =
+                collection.productIds
+                  .map((id) => products.find((product) => product.id === id))
+                  .find(Boolean)?.image ?? products[0]?.image;
+              return (
+                <Link key={collection.id} href={`/collections/${collection.slug}`} className={styles.collectionCard}>
+                  <ProductVisual
+                    tone={collection.tone}
+                    mark={collection.name.slice(0, 2).toUpperCase()}
+                    title={collection.name}
+                    index={collection.season}
+                    ratio="16 / 9"
+                    image={collectionImage}
+                    sizes="(max-width: 900px) 100vw, 33vw"
+                  />
+                  <div className={styles.collectionBody}>
+                    <span>{collection.season}</span>
+                    <h3>{collection.name}</h3>
+                    <p>{collection.description}</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       ) : null}

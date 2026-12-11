@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Product, ToneName } from "@/types/marketplace";
 import { productBrand, productVendor } from "@/data";
 import { currency } from "@/lib/utils";
@@ -34,7 +35,6 @@ export function CuratedListing({
   description,
   products,
   variant = "grid",
-  tone,
   mark = "V",
   stats,
   note,
@@ -42,8 +42,6 @@ export function CuratedListing({
   aside,
   quote,
 }: CuratedListingProps) {
-  const resolvedTone = tone ?? products[0]?.tone ?? "bone";
-
   return (
     <>
       <header className={styles.hero}>
@@ -62,14 +60,12 @@ export function CuratedListing({
               </div>
             </div>
             <div className={styles.heroAside}>
-              <ProductVisual
-                tone={resolvedTone}
-                mark={mark}
-                title={typeof title === "string" ? title : kicker}
-                index={variant.toUpperCase()}
-                ratio="5 / 4"
-                className={styles.heroVisual}
-              />
+              <div className={styles.heroVisual}>
+                {products[0] ? <Image src={products[0].image} alt="" fill sizes="(max-width: 1000px) 100vw, 40vw" className={styles.heroImage} /> : null}
+                <span className={styles.heroShade} aria-hidden />
+                <span className={styles.heroMark}>{mark}</span>
+                <span className={styles.heroCaption}>{kicker}</span>
+              </div>
               {stats?.length ? (
                 <dl className={styles.stats}>
                   {stats.map((stat) => (
@@ -109,6 +105,8 @@ export function CuratedListing({
                       minimal
                       ratio="1 / 1"
                       className={styles.rankThumb}
+                      image={product.image}
+                      sizes="64px"
                     />
                     <span className={styles.rankName}>
                       {product.name}
@@ -139,6 +137,8 @@ export function CuratedListing({
                       minimal
                       ratio="1 / 1"
                       className={styles.indexThumb}
+                      image={product.image}
+                      sizes="58px"
                     />
                     <span className={styles.indexName}>{product.name}<small>{brand?.name}</small></span>
                     <span className={styles.indexDate}>
@@ -154,26 +154,10 @@ export function CuratedListing({
         ) : variant === "editorial" ? (
           <div className={styles.editorialGrid}>
             {products.map((product, index) => (
-              <div
-                key={product.id}
-                className={
-                  index === 0
-                    ? styles.featureCard
-                    : index === 4
-                      ? styles.wideCard
-                      : undefined
-                }
-              >
+              <div key={product.id} className={index === 0 ? styles.featureCard : undefined}>
                 <ProductCard product={product} index={index} layout={index === 0 ? "editorial" : "default"} />
               </div>
             ))}
-            <figure className={styles.quoteBlock}>
-              <Sparkles size={16} />
-              <blockquote>
-                {quote?.text ?? "The best marketplace is the one that makes you slow down and look properly."}
-              </blockquote>
-              <figcaption>{quote?.attribution ?? "The VÉNTRA editors"}</figcaption>
-            </figure>
           </div>
         ) : (
           <>
@@ -193,7 +177,7 @@ export function CuratedListing({
           </>
         )}
 
-        {quote && variant !== "editorial" ? (
+        {quote ? (
           <figure className={styles.inlineQuote}>
             <blockquote>“{quote.text}”</blockquote>
             <figcaption>{quote.attribution}</figcaption>

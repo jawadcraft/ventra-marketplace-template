@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categories, products } from "@/data";
 import { Breadcrumbs } from "@/components/ui/Primitives";
-import { ProductVisual } from "@/components/ui/ProductVisual";
+import { categoryImage } from "@/lib/images";
 import { ButtonLink } from "@/components/ui/Button";
 import styles from "./page.module.css";
 
@@ -40,14 +41,9 @@ export default function CategoriesPage() {
             return (
               <Link key={category.id} href={`/categories/${category.slug}`} className={styles.row}>
                 <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
-                <ProductVisual
-                  tone={category.tone}
-                  mark={category.name.slice(0, 2).toUpperCase()}
-                  title={category.name}
-                  minimal
-                  ratio="1 / 1"
-                  className={styles.chip}
-                />
+                <span className={styles.chip}>
+                  <Image src={categoryImage(category.id)} alt="" fill sizes="48px" className={styles.chipImage} />
+                </span>
                 <span className={styles.rowCopy}>
                   <span className={styles.rowName}>{category.name}</span>
                   <span className={styles.rowDesc}>{category.description}</span>

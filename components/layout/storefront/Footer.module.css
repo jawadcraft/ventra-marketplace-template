@@ -1,10 +1,11 @@
 .footer {
-  --footer-fg: #f4f1e9;
-  --footer-muted: rgba(244, 241, 233, 0.52);
-  --footer-faint: rgba(244, 241, 233, 0.32);
-  --footer-line: rgba(244, 241, 233, 0.14);
-  background: var(--footer-bg);
-  color: var(--footer-fg);
+  --footer-fg: var(--text);
+  --footer-muted: var(--text-muted);
+  --footer-faint: var(--text-faint);
+  --footer-line: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-top: 1px solid var(--border);
 }
 
 .top { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
