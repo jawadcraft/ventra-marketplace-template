@@ -1,0 +1,13 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text-soft);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.toggle:hover { background: var(--surface-2); color: var(--text); }
+
+.icon { display: flex; animation: vt-scale-in 0.32s var(--ease-out); }

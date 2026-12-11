@@ -1,0 +1,27 @@
+.page { display: flex; flex-direction: column; gap: var(--space-5); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem) clamp(0.9rem, 1.8vw, 1.5rem); }
+
+.savedList { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.savedLine { display: flex; align-items: center; gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--border); }
+.thumb { position: relative; width: 78px; aspect-ratio: 4 / 5; border-radius: var(--radius-xs); overflow: hidden; border: 1px solid var(--border); flex-shrink: 0; }
+.img { object-fit: cover; }
+.savedCopy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.savedName { font-family: var(--font-heading); font-size: 11px; font-weight: 700; }
+.savedName:hover { color: var(--accent); }
+.savedVariant { font-family: var(--font-mono); font-size: 8px; color: var(--text-muted); }
+.savedPrice { font-family: var(--font-heading); font-size: 10px; font-weight: 700; margin-top: 2px; }
+.savedActions { display: flex; align-items: center; gap: var(--space-3); }
+.remove { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); }
+.remove:hover { color: var(--error); border-color: var(--error); }
+
+.note { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; color: var(--text-faint); flex-wrap: wrap; }
+.note a { color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px; }
+.note a:hover { color: var(--accent); }
+
+@media (max-width: 1200px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .savedLine { flex-wrap: wrap; }
+  .savedActions { width: 100%; justify-content: space-between; padding-left: 94px; }
+}
+@media (max-width: 440px) { .grid { grid-template-columns: 1fr; } }

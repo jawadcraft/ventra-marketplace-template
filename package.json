@@ -1,7 +1,27 @@
 {
   "name": "ventra-marketplace",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "private": false,
+  "description": "Free open-source multi-vendor eCommerce marketplace with storefront, customer account, vendor portal and admin console. Next.js, TypeScript and Vanilla CSS.",
+  "homepage": "https://jawadiftikhar-dev.github.io/ventra-marketplace/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jawadiftikhar-dev/ventra-marketplace.git"
+  },
+  "author": "Jawad Iftikhar <hello@jawadiftikhar.com> (https://www.jawadiftikhar.com)",
+  "license": "MIT",
+  "keywords": [
+    "ecommerce",
+    "marketplace",
+    "multi-vendor",
+    "nextjs",
+    "react",
+    "typescript",
+    "vanilla-css",
+    "dashboard",
+    "free-template",
+    "open-source"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,9 +29,16 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.13",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@types/node": "^20",

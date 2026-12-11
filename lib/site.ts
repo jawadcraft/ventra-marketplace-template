@@ -1,0 +1,15 @@
+export const SITE = {
+  name: "VÉNTRA",
+  tagline: "A marketplace of considered things",
+  repoName: "ventra-marketplace",
+  github: "https://github.com/jawadiftikhar-dev/ventra-marketplace",
+  deployUrl: "https://jawadiftikhar-dev.github.io/ventra-marketplace/",
+  siteUrl: "https://jawadiftikhar-dev.github.io/ventra-marketplace",
+  author: "Jawad Iftikhar",
+  authorUrl: "https://www.jawadiftikhar.com",
+  email: "hello@jawadiftikhar.com",
+  whatsapp: "+92 307 6987496",
+  whatsappUrl: "https://wa.me/923076987496",
+  projects: "https://www.jawadiftikhar.com/projects",
+  contact: "https://www.jawadiftikhar.com#contact",
+} as const;

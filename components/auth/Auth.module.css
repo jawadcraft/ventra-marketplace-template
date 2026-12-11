@@ -1,0 +1,80 @@
+.wrap { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: var(--space-5); }
+
+.head { display: flex; flex-direction: column; gap: 6px; }
+.index { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+.title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.7rem); line-height: 0.98; text-transform: uppercase; letter-spacing: -0.01em; }
+.title span { color: var(--accent); }
+.description { font-size: 11px; line-height: 1.65; color: var(--text-muted); max-width: 46ch; }
+
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+.passwordField { display: flex; flex-direction: column; gap: 6px; }
+.label { font-family: var(--font-heading); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.passwordWrap { display: flex; align-items: center; gap: 7px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); padding-inline: 11px; transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+.passwordWrap:focus-within { border-color: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.passwordIcon { color: var(--text-faint); flex-shrink: 0; }
+.passwordWrap input { flex: 1; min-width: 0; height: 42px; border: 0; background: transparent; outline: none; font-family: var(--font-body); font-size: 13px; color: var(--text); }
+.passwordWrap button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--text-muted); }
+.passwordWrap button:hover { background: var(--surface-2); color: var(--text); }
+.error { font-size: 9px; color: var(--error); }
+
+.formMeta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: 9px; color: var(--text-muted); flex-wrap: wrap; }
+.checkLine { display: inline-flex; align-items: center; gap: 6px; font-size: 9px; color: var(--text-muted); line-height: 1.5; cursor: pointer; }
+.checkLine input { accent-color: var(--text); }
+.checkLine a { text-decoration: underline; text-underline-offset: 2px; color: var(--text-soft); }
+.textLink { font-size: 9px; color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px; }
+.textLink:hover { color: var(--accent); }
+
+.demoNote { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 9px; line-height: 1.6; color: var(--text-muted); }
+.demoNote svg { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.demoNote strong { font-family: var(--font-heading); font-size: 8px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-soft); }
+
+.alt { text-align: center; font-size: 10px; color: var(--text-muted); }
+.alt a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.alt a:hover { color: var(--accent); }
+
+.strength { display: flex; align-items: center; gap: 8px; margin-top: -6px; }
+.strengthTrack { flex: 1; height: 3px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.strengthTrack span { display: block; height: 100%; transition: width var(--dur-base) ease, background var(--dur-base) ease; }
+.strengthLabel { font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+
+.vendorHint { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.vendorHint > svg { color: var(--accent); flex-shrink: 0; }
+.vendorHint > div { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.vendorHint strong { font-family: var(--font-heading); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.vendorHint span { font-size: 9px; color: var(--text-muted); line-height: 1.4; }
+.vendorHint a { font-family: var(--font-heading); font-size: 8px; font-weight: 700; text-transform: uppercase; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.vendorHint a:hover { color: var(--accent); }
+
+.stateIcon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.stateBox { border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.stateBox span { font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; color: var(--accent); }
+.stateBox p { font-size: 9px; color: var(--text-muted); line-height: 1.5; }
+
+.back { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; font-family: var(--font-heading); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.back:hover { color: var(--text); }
+
+.codeRow { display: flex; gap: 7px; }
+.codeInput { width: 100%; height: 54px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); text-align: center; font-family: var(--font-display); font-size: 1.25rem; color: var(--text); outline: none; transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+.codeInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+
+.resend { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; font-size: 9px; color: var(--text-muted); }
+.resend button, .resend a { text-decoration: underline; text-underline-offset: 2px; color: var(--text-soft); }
+.resend button:hover, .resend a:hover { color: var(--accent); }
+
+.roles { display: flex; flex-direction: column; gap: 8px; }
+.role { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); transition: border-color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out); }
+.role:hover { border-color: var(--text); transform: translateX(3px); }
+.roleIcon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft); }
+.role:hover .roleIcon { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.roleCopy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.roleTitle { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1rem; text-transform: uppercase; }
+.roleTitle > span { font-family: var(--font-mono); font-size: 6px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-pill); padding: 2px 5px; }
+.roleText { font-size: 9px; color: var(--text-muted); line-height: 1.4; }
+.roleArrow { color: var(--text-faint); flex-shrink: 0; }
+.role:hover .roleArrow { color: var(--accent); }
+
+@media (max-width: 420px) {
+  .row2 { grid-template-columns: 1fr; }
+}

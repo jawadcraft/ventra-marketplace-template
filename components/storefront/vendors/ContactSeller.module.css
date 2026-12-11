@@ -1,0 +1,10 @@
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
+
+.sent { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-3); }
+.sentIcon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--success-soft); color: var(--success); }
+.sent h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; text-transform: uppercase; }
+.sent p { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.65; max-width: 48ch; }
+
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }

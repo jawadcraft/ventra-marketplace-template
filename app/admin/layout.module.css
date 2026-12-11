@@ -1,0 +1,25 @@
+.fallback { padding: 4rem var(--gutter); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--text-muted); }
+
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; background: var(--accent-2); color: #fff; font-family: var(--font-display); font-size: 14px; }
+.brandCopy { display: flex; flex-direction: column; gap: 1px; }
+.brandName { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.09em; line-height: 1; }
+.brandSub { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+.topTitle { display: inline-flex; align-items: center; gap: 6px; }
+.topTitle span { color: var(--text-faint); }
+
+.topIcon { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--text-soft); }
+.topIcon:hover { background: var(--surface-2); color: var(--text); }
+.dot { position: absolute; top: 6px; right: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.topLink { display: inline-flex; align-items: center; gap: 4px; margin-right: var(--space-2); font-family: var(--font-heading); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); white-space: nowrap; }
+.topLink:hover { color: var(--text); }
+
+.env { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; color: var(--text-muted); }
+.envDot { width: 5px; height: 5px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 20%, transparent); }
+.envVersion { margin-left: auto; color: var(--text-faint); }
+
+@media (max-width: 900px) {
+  .topLink { display: none; }
+}

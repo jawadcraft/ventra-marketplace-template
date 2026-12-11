@@ -1,36 +1,142 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VÉNTRA · Free Multi-Vendor eCommerce Marketplace
 
-## Getting Started
+**A complete, premium marketplace frontend you can download, customise and ship.**
+Storefront + customer account + vendor dashboard + administrator console, built with Next.js, TypeScript and Vanilla CSS. No Tailwind, no Bootstrap, no UI kit.
 
-First, run the development server:
+[**Live demo**](https://jawadiftikhar-dev.github.io/ventra-marketplace/) · [**Source on GitHub**](https://github.com/jawadiftikhar-dev/ventra-marketplace) · [**Hire the developer**](https://www.jawadiftikhar.com#contact)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vanilla CSS](https://img.shields.io/badge/CSS-Vanilla%20%2B%20Modules-F19800?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-0B0B0B?style=flat-square)
+![Free to download](https://img.shields.io/badge/download-free-1A0EC5?style=flat-square)
+
+---
+
+## Why this exists
+
+Searching for a **free eCommerce website** usually gives you either a static mockup or a dashboard with no shop. VÉNTRA is both sides of a real marketplace:
+
+- a **premium shopping experience** with editorial campaigns, filters, product pages, cart and checkout;
+- a **customer account** with orders, tracking, wishlist, addresses, rewards and support;
+- a **vendor workspace** with products, inventory, orders, commissions and payouts;
+- a **super-admin console** for users, vendors, brands, moderation, finance, content and settings.
+
+It is a frontend template: there is no backend, database or real payment gateway. The data layer is typed, centralised and deliberately easy to replace with your API.
+
+## Highlights
+
+- **269+ routes** across four complete experiences.
+- **Three dashboards, three identities** — customer, vendor and admin are deliberately different interfaces, not one layout recoloured.
+- **Multi-vendor commerce model** — one checkout, a parent order, per-vendor suborders, split shipping, commission and individual tracking.
+- **Working frontend state** — cart, wishlist, compare, saved items, addresses, payment methods, placed orders, vendor stock and admin settings persist in `localStorage` through Zustand.
+- **Custom sliders** — hero, categories, brands, products, stories and logos, written from scratch (no Swiper).
+- **Light and dark themes** designed independently, persisted, with no flash on first paint.
+- **Real open-license photography** from Unsplash, downloaded locally.
+- **Responsive** from 360 px to 1920 px, with mobile drawers, filter panels and tables.
+- **Accessibility-minded** semantics, labels, focus states, keyboard paths and reduced-motion support.
+
+## Technology
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 · App Router |
+| Language | TypeScript (strict) |
+| Styling | Vanilla CSS + CSS Modules + global design tokens |
+| State | Zustand + `persist` (localStorage) |
+| Animation | Framer Motion + CSS |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Forms | React Hook Form + Zod |
+| Fonts | Righteous, Inconsolata, Inria Sans via `next/font` |
+
+## Getting started
 
 ```bash
+git clone https://github.com/jawadiftikhar-dev/ventra-marketplace.git
+cd ventra-marketplace
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build / typecheck
+npm run lint    # eslint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to go first
 
-## Learn More
+| URL | Experience |
+| --- | --- |
+| `/` | The storefront homepage |
+| `/shop` | Catalogue with filters, sorting, grid/list and quick view |
+| `/product/silk-column-dress` | Product detail with variants, reviews and Q&A |
+| `/cart` → `/checkout` | Multi-vendor bag and four-step checkout |
+| `/account` | Customer account |
+| `/vendor-dashboard` | Vendor workspace (Meridian House) |
+| `/admin` | Super-admin console |
+| `/login` · `/select-role` | Auth demo and experience picker |
+| `/sitemap` | Every route, indexed by hand |
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  (storefront)/      shop, product, brands, vendors, collections, cart, checkout, editorial
+  (auth)/            login, register, recovery, role select, vendor application
+  account/           customer dashboard
+  vendor-dashboard/  seller workspace
+  admin/             administrator console
+components/          ui, layout, storefront, products, cart, checkout, account, vendor, admin, charts, forms
+data/                typed mock marketplace data
+lib/                 utils, cart maths, image index, static content
+store/               Zustand stores (commerce, compare, UI, vendor)
+styles/              design tokens, themes, animation, homepage
+types/               marketplace domain types
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to GitHub Pages
 
-## Deploy on Vercel
+The repository includes `.github/workflows/deploy.yml`. It builds a static export with the `/ventra-marketplace` base path and publishes it to Pages on every push to `main`. Enable **Settings → Pages → Source: GitHub Actions** once, and the site appears at:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`https://jawadiftikhar-dev.github.io/ventra-marketplace/`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To build the static export locally (PowerShell):
+
+```powershell
+$env:STATIC_EXPORT="true"
+$env:NEXT_PUBLIC_BASE_PATH="/ventra-marketplace"
+npm run build
+```
+
+The output lands in `out/`.
+
+## Make it yours
+
+This is a template: the mock data lives in `data/`, the domain types in `types/marketplace.ts`, and the persistence in `store/`. Swap those for your API, add your auth provider and payment gateway, and the interface is already there.
+
+## Hire the developer
+
+Need something beyond the template? I build **complete websites and products with full integrations, premium design and custom dashboards**:
+
+- **Portfolio:** [jawadiftikhar.com](https://www.jawadiftikhar.com)
+- **All projects:** [jawadiftikhar.com/projects](https://www.jawadiftikhar.com/projects)
+- **Contact form:** [jawadiftikhar.com#contact](https://www.jawadiftikhar.com#contact)
+- **Email:** [hello@jawadiftikhar.com](mailto:hello@jawadiftikhar.com)
+- **WhatsApp:** [+92 307 6987496](https://wa.me/923076987496)
+
+Available for custom marketplaces, dashboards, SaaS products, integrations and design systems.
+
+## Credits
+
+- Photography: [Unsplash](https://unsplash.com) contributors, used under the Unsplash License and stored locally in `public/images`.
+- Fonts: Righteous, Inconsolata and Inria Sans via Google Fonts.
+- Icons: Lucide. Charts: Recharts.
+
+Product names, brands, vendors and people are fictional. Nothing here is legal, tax or financial advice.
+
+## License
+
+MIT © 2026 [Jawad Iftikhar](https://www.jawadiftikhar.com). Use it commercially, change it, ship it. Attribution is appreciated, not required.

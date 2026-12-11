@@ -1,0 +1,40 @@
+.page { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.policyStrip { display: flex; align-items: center; gap: var(--space-3); padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-size: 9px; color: var(--text-muted); line-height: 1.5; flex-wrap: wrap; }
+.policyStrip svg { color: var(--accent); flex-shrink: 0; }
+.policyStrip span { flex: 1; min-width: 200px; }
+.policyStrip a { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-heading); font-size: 8px; font-weight: 700; text-transform: uppercase; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+.table { display: flex; flex-direction: column; }
+.tableHead, .row { display: grid; grid-template-columns: 80px 100px minmax(0, 1fr) minmax(0, 1.2fr) 80px 90px 24px; gap: var(--space-3); align-items: center; padding: 10px var(--space-5); }
+.tableHead { background: var(--surface-2); border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.row { border-bottom: 1px solid var(--border); font-size: 9px; }
+.row:last-child { border-bottom: 0; }
+.row:hover { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.mono { font-family: var(--font-mono); font-size: 8px; color: var(--text-muted); }
+.vendor { font-family: var(--font-heading); font-weight: 700; font-size: 9px; }
+.reason { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.amount { font-family: var(--font-heading); font-weight: 700; }
+.row button { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--text-muted); }
+.row button:hover { background: var(--text); color: var(--bg); }
+
+.infoGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.infoCard { display: flex; flex-direction: column; gap: 5px; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.infoCard svg { color: var(--accent); margin-bottom: var(--space-2); }
+.infoCard strong { font-family: var(--font-heading); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.infoCard p { font-size: 9px; line-height: 1.6; color: var(--text-muted); }
+
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+
+@media (max-width: 900px) {
+  .tableHead { display: none; }
+  .row { grid-template-columns: 1fr auto; grid-template-areas: "id status" "order amount" "vendor vendor" "reason reason"; gap: 4px var(--space-3); padding: var(--space-3) var(--space-4); }
+  .row > span:nth-child(1) { grid-area: id; }
+  .row > span:nth-child(2) { grid-area: order; }
+  .row > span:nth-child(3) { grid-area: vendor; }
+  .row > span:nth-child(4) { grid-area: reason; }
+  .row > span:nth-child(5) { grid-area: amount; text-align: right; }
+  .row > span:nth-child(6) { grid-area: status; justify-self: end; }
+  .row > button { display: none; }
+  .infoGrid { grid-template-columns: 1fr; }
+}

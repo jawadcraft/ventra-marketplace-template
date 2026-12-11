@@ -1,0 +1,40 @@
+.head { padding-block: var(--space-5) clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--border); }
+.headRow { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kicker { display: block; margin-bottom: var(--space-3); font-family: var(--font-mono); font-size: 9px; letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--accent); }
+.title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 1.5rem + 5vw, 5rem); line-height: 0.97; text-transform: uppercase; letter-spacing: -0.01em; }
+.title em { font-style: normal; color: var(--accent); }
+.headText { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-relaxed); max-width: 46ch; padding-bottom: 6px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2.5rem, 6vw, 5rem); padding-block: clamp(2rem, 4vw, 3.5rem) clamp(4rem, 7vw, 6rem); align-items: start; }
+
+.formSide { display: flex; flex-direction: column; gap: var(--space-3); }
+.sideKicker { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.sideTitle { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); text-transform: uppercase; margin-bottom: var(--space-3); }
+
+.aside { display: flex; flex-direction: column; gap: var(--space-3); }
+.infoCard { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.infoCard svg { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+.infoCard > div { display: flex; flex-direction: column; gap: 2px; }
+.infoCard span { font-family: var(--font-heading); font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.infoCard a { font-size: 11px; display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.infoCard a:hover { color: var(--accent); }
+.infoCard p { font-size: 10px; color: var(--text-muted); line-height: 1.6; }
+
+.addresses { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-2); }
+.addresses span { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; color: var(--text-muted); }
+.addresses svg { color: var(--text-faint); }
+
+.mapCard { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-sm); overflow: hidden; margin-top: var(--space-2); }
+.mapImage { object-fit: cover; }
+.mapShade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.6)); }
+.mapCard figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: space-between; gap: var(--space-3); color: #fff; font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; }
+
+.quickLinks { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.quickLinks a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: 6px; font-family: var(--font-heading); font-size: 10px; font-weight: 700; }
+.quickLinks a:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .headRow { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; }
+  .aside { max-width: 520px; }
+}

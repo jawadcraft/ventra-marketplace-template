@@ -1,0 +1,47 @@
+.head { padding-block: var(--space-5) clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--border); }
+.headRow { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kicker { display: block; margin-bottom: var(--space-3); font-family: var(--font-mono); font-size: 9px; letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--accent); }
+.title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 1.5rem + 5vw, 5rem); line-height: 0.97; text-transform: uppercase; letter-spacing: -0.01em; }
+.title em { font-style: normal; color: var(--accent); }
+.headText { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-relaxed); max-width: 46ch; padding-bottom: 6px; }
+
+.section { padding-block: clamp(3rem, 5.5vw, 5rem); }
+.surface { background: var(--surface); border-block: 1px solid var(--border); }
+.sectionHead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); margin-bottom: clamp(2rem, 4vw, 3rem); flex-wrap: wrap; }
+.index { display: block; margin-bottom: var(--space-3); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.sectionTitle { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.2rem); line-height: 0.98; text-transform: uppercase; letter-spacing: -0.01em; }
+.sectionTitle span { color: var(--accent); }
+.note { font-family: var(--font-mono); font-size: 8px; line-height: 1.7; text-transform: uppercase; color: var(--text-faint); max-width: 36ch; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.step { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); background: var(--bg); min-height: 190px; }
+.stepTop { display: flex; align-items: center; justify-content: space-between; color: var(--accent); margin-bottom: auto; }
+.stepTop span { font-family: var(--font-mono); font-size: 8px; color: var(--text-faint); }
+.step h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; text-transform: uppercase; }
+.step p { font-size: 10px; line-height: 1.6; color: var(--text-muted); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+.rates { display: flex; flex-direction: column; margin-top: var(--space-5); }
+.rateRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--border); }
+.rateRow span { display: flex; flex-direction: column; gap: 1px; font-family: var(--font-heading); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.rateRow small { font-family: var(--font-mono); font-size: 7px; font-weight: 400; text-transform: none; color: var(--text-muted); }
+.rateRow strong { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: var(--accent); }
+.small { margin-top: var(--space-4); font-family: var(--font-mono); font-size: 7px; line-height: 1.7; text-transform: uppercase; color: var(--text-faint); }
+
+.formCard { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: clamp(1.25rem, 3vw, 2rem); }
+.formTitle { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; text-transform: uppercase; margin-bottom: var(--space-5); }
+
+.rules { background: #0b0b0b; color: #f4f2ec; padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+.rulesInner { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+.rulesInner > div { display: flex; flex-direction: column; gap: 5px; }
+.rulesInner svg { color: var(--accent); margin-bottom: var(--space-2); }
+.rulesInner h3 { font-family: var(--font-display); font-weight: 400; font-size: 1rem; text-transform: uppercase; }
+.rulesInner p { font-size: 10px; line-height: 1.6; color: rgba(244, 242, 236, 0.55); }
+
+@media (max-width: 900px) {
+  .headRow { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .step { min-height: 0; }
+  .split { grid-template-columns: 1fr; }
+  .rulesInner { grid-template-columns: 1fr; }
+}

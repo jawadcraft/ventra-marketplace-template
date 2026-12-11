@@ -1,0 +1,89 @@
+/* Motion primitives shared across the marketplace. */
+
+@keyframes vt-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes vt-shimmer {
+  from { background-position: 100% 50%; }
+  to { background-position: 0 50%; }
+}
+
+@keyframes vt-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vt-scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vt-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vt-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes vt-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(1.2deg); }
+}
+
+@keyframes vt-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: vt-marquee 34s linear infinite;
+}
+
+.marquee-track[data-speed="slow"] { animation-duration: 52s; }
+
+.skeleton {
+  background: var(--skeleton);
+  background-size: 400% 100%;
+  animation: vt-shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+.animate-fade-up { animation: vt-fade-up var(--dur-reveal) var(--ease-out) both; }
+.animate-fade-in { animation: vt-fade-in var(--dur-slow) ease both; }
+
+.spin { animation: vt-spin 0.9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track { animation: none; }
+}
+
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+[data-motion="reduce"] .marquee-track { animation: none; }

@@ -1,0 +1,128 @@
+.card { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.media { position: relative; }
+
+.mediaLink { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.mediaLink:hover { border-color: var(--border-strong); }
+
+.visual { transition: transform 900ms var(--ease-out); }
+.card:hover .visual { transform: scale(1.03); }
+
+.soldOut {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 6px 10px;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  font-family: var(--font-heading);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.badges { position: absolute; top: 10px; left: 10px; z-index: 3; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+
+.wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out), color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.card:hover .wishlist, .wishlist:focus-visible, .wishlistActive { opacity: 1; transform: none; }
+.wishlist:hover { background: var(--text); color: var(--bg); }
+.wishlistActive { color: var(--accent); }
+
+.hoverActions { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3; display: flex; gap: 6px; opacity: 0; transform: translateY(8px); transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out); }
+.card:hover .hoverActions, .hoverActions:focus-within { opacity: 1; transform: none; }
+
+.hoverButton {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding-inline: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.hoverButton:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.hoverButton:disabled { opacity: 0.5; cursor: not-allowed; }
+.compareButton { flex: 0 0 34px; padding: 0; }
+.compareActive { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+
+.info { display: flex; flex-direction: column; gap: 5px; }
+
+.metaRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.brand { font-family: var(--font-heading); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); transition: color var(--dur-fast) ease; }
+.brand:hover { color: var(--text); }
+.vendor { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.03em; color: var(--text-faint); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42%; }
+
+.name { font-family: var(--font-heading); font-size: 13px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.35; }
+.name a { transition: color var(--dur-fast) ease; }
+.name a:hover { color: var(--accent); }
+
+.bottomRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+
+/* Editorial */
+.editorial .name { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0; line-height: 1.1; }
+.editorial .brand { font-size: 10px; }
+
+/* Compact */
+.compact { gap: 6px; }
+.compact .name { font-size: 11px; }
+.compact .vendor { display: none; }
+
+/* List */
+.list { display: grid; grid-template-columns: minmax(140px, 210px) 1fr; gap: var(--space-5); padding: var(--space-5) 0; border-bottom: 1px solid var(--border); }
+.list .mediaLink { height: 100%; }
+.list .visual { height: 100%; }
+.list .info { justify-content: center; gap: var(--space-2); }
+.list .name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; text-transform: uppercase; }
+.list .wishlist { opacity: 1; transform: none; }
+.list .hoverActions { display: none; }
+.listExtras { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-1); }
+.listDescription { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-relaxed); max-width: 62ch; }
+.listActions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.listVendor { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-faint); }
+.listAdd { min-height: 38px; padding-inline: var(--space-4); border: 1px solid var(--text); border-radius: var(--radius-pill); font-family: var(--font-heading); font-size: 9px; font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase; transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
+.listAdd:hover:not(:disabled) { background: var(--text); color: var(--bg); }
+.listAdd:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (hover: none) {
+  .wishlist { opacity: 1; transform: none; }
+  .hoverActions { display: none; }
+}
+
+@media (max-width: 640px) {
+  .list { grid-template-columns: 110px 1fr; gap: var(--space-4); }
+  .list .name { font-size: var(--text-lg); }
+  .listDescription { display: none; }
+  .listAdd { width: 100%; }
+  .name { font-size: 12px; }
+  .vendor { display: none; }
+}

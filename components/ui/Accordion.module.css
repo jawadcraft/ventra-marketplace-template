@@ -1,0 +1,30 @@
+.root { display: flex; flex-direction: column; }
+
+.item { border-bottom: 1px solid var(--border); }
+.item:first-child { border-top: 1px solid var(--border); }
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-5) 0;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color var(--dur-fast) ease;
+}
+
+.trigger:hover { color: var(--accent); }
+.triggerText { flex: 1; }
+.triggerMeta { font-size: var(--text-xs); color: var(--text-muted); font-weight: 400; letter-spacing: var(--tracking-wide); }
+.icon { display: grid; place-items: center; color: var(--text-muted); flex-shrink: 0; }
+
+.panelWrap { overflow: hidden; }
+.panel { padding-bottom: var(--space-6); color: var(--text-soft); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+
+.plain .item { border: 0; }
+.plain .trigger { padding-block: var(--space-3); }
+.plain .item:first-child { border-top: 0; }

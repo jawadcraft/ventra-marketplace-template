@@ -1,0 +1,36 @@
+.page { padding-block: var(--space-5) clamp(4rem, 7vw, 6rem); }
+
+.tableScroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.table { width: 100%; border-collapse: collapse; min-width: 760px; table-layout: fixed; }
+.table th, .table td { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: var(--space-3) var(--space-4); vertical-align: top; font-size: 10px; text-align: left; }
+.table th:last-child, .table td:last-child { border-right: 0; }
+.table tbody tr:last-child td, .table tbody tr:last-child th { border-bottom: 0; }
+.labelCell { width: 130px; font-family: var(--font-heading); font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); background: var(--surface-2); vertical-align: middle !important; }
+.table thead th { background: var(--surface-2); padding: var(--space-4); vertical-align: top; }
+.table thead th:first-child { vertical-align: bottom; font-family: var(--font-display); font-weight: 400; font-size: 1rem; text-transform: uppercase; color: var(--text); }
+
+.headerCard { position: relative; display: flex; flex-direction: column; gap: 5px; }
+.remove { position: absolute; top: 4px; right: 4px; z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+.remove:hover { color: var(--error); border-color: var(--error); }
+.imageWrap { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radius-xs); overflow: hidden; border: 1px solid var(--border); background: var(--bg); margin-bottom: var(--space-2); }
+.image { object-fit: cover; }
+.brand { font-family: var(--font-heading); font-size: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.name { font-family: var(--font-heading); font-size: 10px; font-weight: 700; line-height: 1.3; }
+.name:hover { color: var(--accent); }
+.price { font-family: var(--font-display); font-size: 1rem; }
+.headerCard :global(button) { margin-top: var(--space-2); }
+
+.emptySlot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); min-height: 260px; color: var(--text-faint); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; }
+
+.inStock { display: inline-flex; align-items: center; gap: 4px; color: var(--success); font-family: var(--font-mono); font-size: 8px; }
+.outStock { display: inline-flex; align-items: center; gap: 4px; color: var(--error); font-family: var(--font-mono); font-size: 8px; }
+.swatches { display: flex; gap: 4px; }
+.swatches span { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.emptyCell { color: var(--text-faint); text-align: center; background: color-mix(in srgb, var(--surface-2) 40%, transparent); }
+
+.footNote { display: flex; align-items: center; gap: 5px; margin-top: var(--space-3); font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; color: var(--text-faint); }
+
+@media (max-width: 760px) {
+  .table { min-width: 660px; }
+  .labelCell { width: 100px; }
+}

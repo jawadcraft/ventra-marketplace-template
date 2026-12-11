@@ -1,0 +1,4 @@
+.rails { display: flex; flex-direction: column; gap: clamp(3.5rem, 7vw, 5.5rem); padding-bottom: clamp(4rem, 7vw, 6rem); }
+.railSection { border-top: 1px solid var(--border); padding-top: clamp(2.5rem, 5vw, 4rem); }
+.recentSection { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
+.fallback { padding-block: var(--space-8); }

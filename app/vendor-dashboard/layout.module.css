@@ -1,0 +1,27 @@
+.fallback { padding: 4rem var(--gutter); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--text-muted); }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 4px; background: var(--accent); color: var(--accent-contrast); font-family: var(--font-display); font-size: 15px; }
+.brandCopy { display: flex; flex-direction: column; gap: 1px; }
+.brandName { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.09em; line-height: 1; color: #f4f2ec; }
+.brandSub { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244, 242, 236, 0.42); }
+
+.topTitle { display: inline-flex; align-items: center; gap: 6px; }
+.topTitle span { color: var(--text-faint); }
+
+.topIcon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--text-soft); }
+.topIcon:hover { background: var(--surface-2); color: var(--text); }
+
+.viewStore { display: inline-flex; align-items: center; gap: 5px; margin-right: var(--space-2); padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-family: var(--font-heading); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.viewStore:hover { border-color: var(--text); }
+
+.storeChip { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
+.storeMark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f4f2ec; color: #0b0b0b; font-family: var(--font-display); font-size: 9px; flex-shrink: 0; }
+.storeCopy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.storeName { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-heading); font-size: 9px; font-weight: 700; color: #f4f2ec; }
+.storeName svg { color: var(--accent); }
+.storeMeta { font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; color: rgba(244, 242, 236, 0.42); }
+
+@media (max-width: 900px) {
+  .viewStore { display: none; }
+}

@@ -1,0 +1,114 @@
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: var(--space-3);
+}
+
+.searchIcon { color: var(--text-muted); flex-shrink: 0; }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem);
+  letter-spacing: -0.02em;
+  padding-block: var(--space-2);
+  outline: none;
+}
+
+.input::placeholder { color: var(--text-faint); }
+
+.clear { color: var(--text-muted); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
+.clear:hover { background: var(--surface-2); color: var(--text); }
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 4px 7px;
+}
+
+.results { margin-top: var(--space-5); display: flex; flex-direction: column; }
+
+.resultsHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2); }
+.resultCount { font-size: var(--text-xs); color: var(--text-faint); }
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2);
+  margin-inline: calc(var(--space-2) * -1);
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-fast) ease;
+}
+
+.result:hover { background: var(--surface-2); }
+
+.resultThumb { width: 48px; flex-shrink: 0; border-radius: var(--radius-xs); }
+
+.resultCopy { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.resultBrand { font-family: var(--font-heading); font-size: 9px; letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--text-muted); }
+.resultName { font-size: var(--text-sm); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resultPrice { font-family: var(--font-heading); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.resultArrow { color: var(--text-faint); }
+
+.noResults { padding: var(--space-8) 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.noResults p { font-family: var(--font-display); font-size: var(--text-lg); }
+.noResults span { font-size: var(--text-sm); color: var(--text-muted); }
+
+.viewAll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.viewAll:hover { background: var(--surface-2); border-color: var(--border-strong); }
+
+.idle { display: flex; flex-direction: column; gap: var(--space-6); margin-top: var(--space-5); }
+.group { display: flex; flex-direction: column; gap: var(--space-3); }
+.groupHead { display: flex; align-items: center; justify-content: space-between; }
+.group :global(.eyebrow) { display: inline-flex; align-items: center; gap: 6px; }
+.clearRecent { font-size: var(--text-xs); color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.clearRecent:hover { color: var(--text); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip {
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.chip:hover { border-color: var(--text); background: var(--text); color: var(--bg); }
+
+.suggested { display: flex; flex-direction: column; gap: var(--space-3); }
+.suggestedGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.suggestedCard { display: flex; flex-direction: column; gap: var(--space-2); }
+.suggestedCard span:last-child { font-size: var(--text-xs); color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suggestedCard > div { border-radius: var(--radius-sm); overflow: hidden; transition: transform var(--dur-base) var(--ease-out); }
+.suggestedCard:hover > div { transform: translateY(-3px); }
+
+@media (max-width: 560px) {
+  .suggestedGrid { grid-template-columns: repeat(2, 1fr); }
+  .suggestedCard:last-child { display: none; }
+}

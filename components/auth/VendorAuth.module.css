@@ -1,0 +1,57 @@
+.wideWrap { max-width: 560px; }
+
+.stepper { display: flex; align-items: center; gap: 4px; list-style: none; padding: 0; margin: 0; }
+.stepper li { flex: 1; display: flex; align-items: center; gap: 5px; font-family: var(--font-heading); font-size: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); }
+.stepNum { display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 7px; }
+.stepActive { color: var(--text); }
+.stepActive .stepNum { background: var(--text); color: var(--bg); border-color: var(--text); }
+.stepDone { color: var(--text-soft); }
+.stepDone .stepNum { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+
+.panel { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: clamp(1rem, 3vw, 1.5rem); }
+.formStack { display: flex; flex-direction: column; gap: var(--space-4); }
+.twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+.note { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); font-size: 9px; line-height: 1.6; color: var(--text-muted); }
+.note svg { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+
+.docHint { font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); line-height: 1.6; }
+.docRow { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
+.docIcon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--accent); flex-shrink: 0; }
+.docCopy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.docCopy strong { font-family: var(--font-heading); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.docCopy span { font-family: var(--font-mono); font-size: 7px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docButton { font-family: var(--font-heading); font-size: 7px; font-weight: 700; text-transform: uppercase; text-decoration: underline; text-underline-offset: 2px; color: var(--text-soft); cursor: pointer; white-space: nowrap; }
+.docButton:hover { color: var(--accent); }
+
+.summaryBox { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-5); }
+.summaryBox div { display: flex; flex-direction: column; gap: 1px; padding-block: 8px; border-bottom: 1px solid var(--border); }
+.summaryBox span { font-family: var(--font-mono); font-size: 7px; text-transform: uppercase; color: var(--text-muted); }
+.summaryBox strong { font-family: var(--font-heading); font-size: 9px; font-weight: 700; }
+.pending { color: var(--warning) !important; }
+
+.actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+
+.progressHead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; color: var(--text-muted); }
+.progressHead strong { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--accent); }
+.progressTrack { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progressTrack span { display: block; height: 100%; background: var(--accent); transition: width 0.4s var(--ease-out); }
+
+.checklist { display: flex; flex-direction: column; list-style: none; padding: 0; margin: 0; }
+.checklist li { display: flex; align-items: center; gap: 10px; padding-block: 11px; border-bottom: 1px solid var(--border); }
+.checkToggle { display: grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0; border: 1px solid var(--border-strong); border-radius: 50%; font-family: var(--font-mono); font-size: 7px; color: var(--text-muted); transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.checkDone .checkToggle { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.checkCopy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.checkCopy strong { font-family: var(--font-heading); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+.checkCopy span { font-size: 9px; color: var(--text-muted); line-height: 1.4; }
+.checkDone .checkCopy strong { text-decoration: line-through; text-decoration-color: var(--text-faint); }
+.checkLink { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-heading); font-size: 7px; font-weight: 700; text-transform: uppercase; text-decoration: underline; text-underline-offset: 2px; color: var(--text-muted); white-space: nowrap; }
+.checkLink:hover { color: var(--accent); }
+
+@media (max-width: 520px) {
+  .twoCol { grid-template-columns: 1fr; }
+  .summaryBox { grid-template-columns: 1fr; }
+  .stepper li { font-size: 6px; }
+  .stepLabel { display: none; }
+  .checkLink { display: none; }
+}

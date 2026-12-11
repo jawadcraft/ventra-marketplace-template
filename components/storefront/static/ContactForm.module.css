@@ -1,0 +1,11 @@
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-3); flex-wrap: wrap; }
+.foot span { font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); }
+
+.sent { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.sentIcon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--success-soft); color: var(--success); }
+.sent h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; text-transform: uppercase; }
+.sent p { font-size: 11px; line-height: 1.7; color: var(--text-muted); max-width: 52ch; }
+
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } }

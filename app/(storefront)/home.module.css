@@ -1,0 +1,17 @@
+/* Styles for the two approved homepage sections (02 Most wanted, 03 The shelves). */
+
+.section { padding-block: clamp(3rem, 5.5vw, 5rem); }
+.sectionSurface { background: var(--surface); border-block: 1px solid var(--border); }
+
+.sectionBar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.sectionBarTitle { display: flex; flex-direction: column; gap: 6px; }
+.sectionIndex { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.sectionTitle { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.7vw, 2.7rem); line-height: 0.98; letter-spacing: -0.01em; text-transform: uppercase; }
+
+.viewAll { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-heading); font-size: 9px; font-weight: 700; letter-spacing: var(--tracking-wider); text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; white-space: nowrap; transition: color var(--dur-fast) ease, gap var(--dur-base) var(--ease-out); }
+.viewAll:hover { color: var(--accent); gap: 11px; }
+
+@media (max-width: 640px) {
+  .sectionBar { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .sectionTitle { font-size: clamp(1.5rem, 6vw, 2rem); }
+}

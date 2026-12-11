@@ -1,0 +1,122 @@
+/* ============================================================
+   VÉNTRA colour themes
+   Monochrome commerce by day, black gallery by night, with
+   signal orange and electric blue as the two brand accents.
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #fbfbfb;
+  --surface-2: #f4f4f2;
+  --surface-3: #e7e7e7;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+
+  --text: #0b0b0b;
+  --text-soft: #3a3a38;
+  --text-muted: #8b8b8b;
+  --text-faint: #adadaa;
+
+  --border: #e8e8e4;
+  --border-strong: #d2d2cc;
+
+  --accent: #f19800;
+  --accent-hover: #d98700;
+  --accent-contrast: #0b0b0b;
+  --accent-soft: #fff2d9;
+  --accent-2: #1a0ec5;
+  --accent-2-soft: #e9e7fd;
+
+  --primary: #0b0b0b;
+  --primary-hover: #2c2c29;
+  --primary-text: #ffffff;
+
+  --inverse-bg: #0b0b0b;
+  --inverse-text: #f7f5ef;
+  --footer-bg: #0b0b0b;
+
+  --success: #0f7b4f;
+  --success-soft: #e2f3ea;
+  --warning: #b86e00;
+  --warning-soft: #fff0d6;
+  --error: #d92d20;
+  --error-soft: #fde9e7;
+
+  --tone-base: #ffffff;
+  --overlay: rgba(11, 11, 11, 0.5);
+  --skeleton: linear-gradient(90deg, #eeeeea 25%, #f8f8f5 37%, #eeeeea 63%);
+
+  --shadow-xs: 0 1px 2px rgba(11, 11, 11, 0.05);
+  --shadow-sm: 0 4px 14px -8px rgba(11, 11, 11, 0.14);
+  --shadow-md: 0 18px 44px -26px rgba(11, 11, 11, 0.24);
+  --shadow-lg: 0 40px 90px -40px rgba(11, 11, 11, 0.32);
+  --shadow-header: 0 1px 0 rgba(11, 11, 11, 0.07);
+
+  --chart-1: #f19800;
+  --chart-2: #1a0ec5;
+  --chart-3: #0b0b0b;
+  --chart-4: #9a9a94;
+  --chart-5: #6f6f68;
+  --chart-6: #c9c9c2;
+  --chart-grid: #e8e8e4;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b0b0b;
+  --surface: #121210;
+  --surface-2: #1a1a18;
+  --surface-3: #242422;
+  --surface-glass: rgba(11, 11, 11, 0.86);
+
+  --text: #f4f2ec;
+  --text-soft: #d8d5cc;
+  --text-muted: #9c9a92;
+  --text-faint: #6e6c66;
+
+  --border: #2a2a26;
+  --border-strong: #3d3d37;
+
+  --accent: #f6a51f;
+  --accent-hover: #ffb43d;
+  --accent-contrast: #0b0b0b;
+  --accent-soft: #2b2110;
+  --accent-2: #7a72ff;
+  --accent-2-soft: #1c1a33;
+
+  --primary: #f4f2ec;
+  --primary-hover: #ffffff;
+  --primary-text: #0b0b0b;
+
+  --inverse-bg: #f4f2ec;
+  --inverse-text: #0b0b0b;
+  --footer-bg: #050505;
+
+  --success: #47b584;
+  --success-soft: #10291f;
+  --warning: #f0b04a;
+  --warning-soft: #2d230f;
+  --error: #ef6a5e;
+  --error-soft: #2e1715;
+
+  --tone-base: #121210;
+  --overlay: rgba(0, 0, 0, 0.68);
+  --skeleton: linear-gradient(90deg, #1a1a18 25%, #242422 37%, #1a1a18 63%);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 4px 16px -8px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 20px 48px -26px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 44px 100px -42px rgba(0, 0, 0, 0.85);
+  --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --chart-1: #f6a51f;
+  --chart-2: #7a72ff;
+  --chart-3: #f4f2ec;
+  --chart-4: #6f6f68;
+  --chart-5: #9c9a92;
+  --chart-6: #3d3d37;
+  --chart-grid: #2a2a26;
+}

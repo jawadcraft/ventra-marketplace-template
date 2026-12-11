@@ -1,0 +1,36 @@
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.label { font-family: var(--font-heading); font-size: 9px; font-weight: 700; letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--text-muted); display: inline-flex; gap: 3px; }
+.required { color: var(--accent); }
+
+.input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.input::placeholder { color: var(--text-faint); }
+.input:focus { border-color: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.inputError { border-color: var(--error); }
+
+.textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+
+.selectWrap { position: relative; }
+.select { appearance: none; cursor: pointer; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+
+.error { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--error); line-height: 1.4; }
+.hint { font-size: 10px; color: var(--text-faint); line-height: 1.4; }
+
+.checkField { display: flex; flex-direction: column; gap: 5px; }
+.checkLabel { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 11px; color: var(--text-soft); line-height: 1.5; }
+.checkInput { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.checkBox { display: grid; place-items: center; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; border: 1px solid var(--border-strong); border-radius: 3px; color: transparent; transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.checkInput:checked + .checkBox { background: var(--text); border-color: var(--text); color: var(--bg); }
+.checkInput:focus-visible + .checkBox { outline: 2px solid var(--accent); outline-offset: 2px; }
+.checkText a { text-decoration: underline; text-underline-offset: 2px; }

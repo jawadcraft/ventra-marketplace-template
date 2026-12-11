@@ -1,0 +1,30 @@
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-6); flex-wrap: wrap; }
+.headCopy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kicker { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
+.description { font-size: 11px; color: var(--text-muted); line-height: 1.6; max-width: 62ch; margin-top: 2px; }
+.headActions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+
+.panel { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+.panelHead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.panelTitle { font-family: var(--font-display); font-weight: 400; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.01em; }
+.panelDescription { margin-top: 2px; font-size: 10px; color: var(--text-muted); line-height: 1.5; }
+.panelBody { padding: var(--space-5); }
+.panelFlush .panelBody { padding: 0; }
+.panelBodyFlush { padding: 0; }
+
+.miniStat { display: flex; flex-direction: column; gap: 3px; }
+.miniLabel { font-family: var(--font-heading); font-size: 8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.miniValue { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
+.miniHint { font-family: var(--font-mono); font-size: 8px; color: var(--text-faint); }
+
+.keyValue { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
+.keyValue div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+.keyValue div:last-child { border-bottom: 0; padding-bottom: 0; }
+.keyValue dt { font-family: var(--font-heading); font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.keyValue dd { margin: 0; font-size: 10px; text-align: right; color: var(--text-soft); }
+
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2); padding: var(--space-8) var(--space-5); }
+.emptyIcon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); color: var(--accent); margin-bottom: var(--space-2); }
+.empty strong { font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; text-transform: uppercase; }
+.empty p { font-size: 10px; color: var(--text-muted); max-width: 40ch; line-height: 1.6; }

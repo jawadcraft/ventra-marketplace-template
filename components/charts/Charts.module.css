@@ -1,0 +1,28 @@
+.chart { width: 100%; min-width: 0; }
+
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  min-width: 130px;
+}
+
+.tooltipLabel {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tooltipRow { display: flex; align-items: center; gap: 6px; font-size: 9px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.tooltipName { color: var(--text-muted); flex: 1; }
+.tooltipRow strong { font-family: var(--font-heading); font-size: 9px; }

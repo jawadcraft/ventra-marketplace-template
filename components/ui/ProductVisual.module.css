@@ -1,0 +1,267 @@
+.visual {
+  --tone: #b9b2a4;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 18% 8%, color-mix(in srgb, var(--tone) 18%, var(--surface)) 0%, transparent 58%),
+    linear-gradient(150deg, color-mix(in srgb, var(--tone) 32%, var(--surface)) 0%, color-mix(in srgb, var(--tone) 62%, var(--surface)) 100%);
+  color: color-mix(in srgb, var(--tone) 32%, var(--text));
+  border-radius: inherit;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0.24;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 32%, transparent) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+.frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.index {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.mark {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 26px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  opacity: 0.9;
+}
+
+.caption {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  z-index: 3;
+  max-width: 72%;
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  line-height: 1.5;
+  opacity: 0.78;
+}
+
+/* -------- Abstract compositions -------- */
+
+.shapeA,
+.shapeB,
+.shapeC {
+  position: absolute;
+  z-index: 2;
+  transition: transform 700ms var(--ease-out), background-color 400ms var(--ease-out);
+}
+
+.shapeA {
+  width: 52%;
+  aspect-ratio: 1;
+  left: 12%;
+  bottom: 20%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 76%, var(--text));
+  opacity: 0.54;
+}
+
+.shapeB {
+  width: 34%;
+  height: 48%;
+  right: 14%;
+  bottom: 16%;
+  border-radius: 999px 999px 2px 2px;
+  background: color-mix(in srgb, var(--tone) 40%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.shapeC {
+  width: 1px;
+  height: 34%;
+  left: 26%;
+  top: 16%;
+  background: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+/* Composition 1: stacked discs */
+.visual[data-shape="1"] .shapeA {
+  width: 46%;
+  left: 10%;
+  bottom: 24%;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--text) 32%, transparent);
+  opacity: 0.9;
+}
+.visual[data-shape="1"] .shapeB {
+  width: 40%;
+  height: 26%;
+  right: 12%;
+  bottom: 22%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 66%, var(--text));
+  border: 0;
+  opacity: 0.5;
+}
+.visual[data-shape="1"] .shapeC {
+  width: 30%;
+  height: 30%;
+  left: 32%;
+  top: 30%;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Composition 2: diagonal shaft + square */
+.visual[data-shape="2"] .shapeA {
+  width: 30%;
+  aspect-ratio: 1;
+  left: 14%;
+  top: 24%;
+  bottom: auto;
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: color-mix(in srgb, var(--tone) 58%, var(--text));
+  opacity: 0.42;
+}
+.visual[data-shape="2"] .shapeB {
+  width: 2px;
+  height: 52%;
+  right: 34%;
+  bottom: 14%;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--text) 28%, transparent);
+  border: 0;
+}
+.visual[data-shape="2"] .shapeC {
+  width: 22%;
+  height: 22%;
+  left: auto;
+  right: 14%;
+  top: 16%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 74%, var(--surface));
+}
+
+/* Composition 3: arch + horizon */
+.visual[data-shape="3"] .shapeA {
+  width: 58%;
+  height: 34%;
+  left: 21%;
+  bottom: 18%;
+  border-radius: 999px 999px 0 0;
+  background: color-mix(in srgb, var(--tone) 34%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  opacity: 1;
+}
+.visual[data-shape="3"] .shapeB {
+  width: 100%;
+  height: 1px;
+  left: 0;
+  right: 0;
+  bottom: 34%;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+  border: 0;
+}
+.visual[data-shape="3"] .shapeC {
+  width: 18%;
+  height: 18%;
+  left: 41%;
+  top: 22%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 80%, var(--text));
+  opacity: 0.6;
+}
+
+/* ---------- Tones ---------- */
+
+.bone { --tone: #ded8ca; }
+.sand { --tone: #cfc3ae; }
+.clay { --tone: #b57f63; }
+.sage { --tone: #a4b38a; }
+.moss { --tone: #8b9673; }
+.brass { --tone: #b58a58; }
+.ink { --tone: #55544c; }
+.stone { --tone: #b9b2a4; }
+.wine { --tone: #8d5a4c; }
+.ocean { --tone: #5c7480; }
+.plum { --tone: #7b6470; }
+.linen { --tone: #e2dacb; }
+
+[data-theme="dark"] .visual {
+  color: color-mix(in srgb, var(--tone) 46%, var(--text));
+}
+
+[data-theme="dark"] .grain {
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+[data-theme="dark"] .ink { --tone: #8b887c; }
+[data-theme="dark"] .bone { --tone: #a49e90; }
+[data-theme="dark"] .linen { --tone: #b3aa99; }
+
+/* ---------- Photography ---------- */
+
+.photo {
+  object-fit: cover;
+  z-index: 1;
+  transition: transform 1200ms var(--ease-out);
+}
+
+.hasImage { background: var(--surface-2); }
+
+.hasImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 26%, transparent 68%, rgba(0, 0, 0, 0.28));
+}
+
+.hasImage .grain { z-index: 3; opacity: 0.1; mix-blend-mode: overlay; }
+.hasImage .frame { z-index: 4; border-color: rgba(255, 255, 255, 0.26); }
+.hasImage .index,
+.hasImage .mark { z-index: 5; color: #fff; opacity: 0.95; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35); }
+.hasImage .caption { display: none; }
+.hasImage .shapeA,
+.hasImage .shapeB,
+.hasImage .shapeC { display: none; }
+
+.minimal.hasImage .mark,
+.minimal.hasImage .index { display: none; }
+
+.minimal .frame,
+.minimal .index,
+.minimal .caption,
+.minimal .shapeC { display: none; }
+.minimal .mark { top: auto; bottom: 10px; right: 10px; font-size: 14px; }
+.minimal .shapeA { width: 58%; left: 8%; bottom: 10%; }
+.minimal .shapeB { width: 30%; height: 42%; right: 10%; bottom: 8%; }
