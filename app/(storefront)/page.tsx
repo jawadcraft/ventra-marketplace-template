@@ -94,6 +94,7 @@ export default function HomePage() {
             <div key={banner.title} className={`image-banner-widget image-banner-widget-${index + 1}`}>
               <Link href={banner.href} className="image-banner-content">
                 <span className="image-banner-title">{banner.title}</span>
+                <span className="image-banner-index">0{index + 1} / 03</span>
                 <span className="image-banner-media">
                   <Image src={banner.image} alt={banner.alt} fill sizes="(max-width: 900px) 100vw, 33vw" className="image-banner-img" />
                 </span>

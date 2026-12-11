@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { themeInitScript } from "@/lib/theme";
 import { SITE } from "@/lib/site";
 import { ToastViewport } from "@/components/ui/ToastViewport";
+import { BackToTop } from "@/components/ui/BackToTop";
 
 const righteous = Righteous({
   subsets: ["latin"],
@@ -132,6 +133,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </a>
           {children}
           <ToastViewport />
+          <BackToTop />
         </ThemeProvider>
       </body>
     </html>
