@@ -25,11 +25,13 @@ export function ProductCard({
   index,
   layout = "default",
   className,
+  compactActions,
 }: {
   product: Product;
   index?: number;
   layout?: "default" | "editorial" | "compact" | "list";
   className?: string;
+  compactActions?: boolean;
 }) {
   const brand = productBrand(product);
   const vendor = productVendor(product);
@@ -109,17 +111,17 @@ export function ProductCard({
         </button>
 
         <div className={styles.hoverActions}>
-          <button type="button" onClick={() => setQuickView(product.id)} className={styles.hoverButton}>
-            <Eye size={14} /> Quick view
+          <button type="button" onClick={() => setQuickView(product.id)} className={`${styles.hoverButton} ${compactActions ? styles.compactButton : ""}`} aria-label={`Quick view ${product.name}`}>
+            <Eye size={14} /> {compactActions ? null : "Quick view"}
           </button>
           <button
             type="button"
             onClick={quickAdd}
-            className={styles.hoverButton}
+            className={`${styles.hoverButton} ${compactActions ? styles.compactButton : ""}`}
             disabled={soldOut}
             aria-label={`Add ${product.name} to bag`}
           >
-            <ShoppingBag size={14} /> Add
+            <ShoppingBag size={14} /> {compactActions ? null : "Add"}
           </button>
           <button
             type="button"

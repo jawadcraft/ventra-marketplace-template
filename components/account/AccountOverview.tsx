@@ -126,7 +126,7 @@ export function AccountOverview() {
           >
             <div className={styles.recommendGrid}>
               {bestSellers.slice(0, 4).map((product, index) => (
-                <ProductCard key={product.id} product={product} index={index} />
+                <ProductCard key={product.id} product={product} index={index} compactActions />
               ))}
             </div>
           </Panel>

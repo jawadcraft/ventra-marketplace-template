@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { IMG } from "@/lib/images";
@@ -38,7 +37,7 @@ export function CountdownOffer() {
 
   return (
     <section className="home-offer" aria-label="The Winter Sale">
-      <Image src={IMG.campaign1} alt="" fill sizes="100vw" className="home-offer-image" />
+      <span className="home-offer-bg" style={{ backgroundImage: `url(${IMG.campaign1})` }} aria-hidden />
       <span className="home-offer-overlay" aria-hidden />
       <div className="home-offer-content">
         <span className="home-offer-badge"><Sparkles size={12} /> Limited time offer</span>

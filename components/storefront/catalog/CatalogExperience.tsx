@@ -62,7 +62,7 @@ const sortOptions: Array<{ value: SortKey; label: string }> = [
 ];
 
 const sizeOrder = ["XS", "S", "M", "L", "XL", "XXL", "39", "40", "41", "42", "43", "44", "45", "46", "48", "50", "52", "54"];
-const perPage = 9;
+const perPage = 10;
 
 const parseList = (value: string | null) => (value ? value.split(",").filter(Boolean) : []);
 

@@ -29,7 +29,7 @@
 .orderActions a:hover { color: var(--text); }
 .trackLink { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
 
-.recommendGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.recommendGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 
 .recentList { display: flex; flex-direction: column; }
 .recentItem { display: flex; align-items: center; gap: var(--space-3); padding-block: 7px; border-bottom: 1px solid var(--border); }

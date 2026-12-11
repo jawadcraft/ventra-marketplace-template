@@ -1,0 +1,45 @@
+.fallback { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100dvh; background: var(--bg); }
+
+.sidebar { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-5) var(--space-3); border-right: 1px solid var(--border); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 10px; padding-inline: var(--space-2); }
+.mark { width: 30px; height: 30px; border-radius: 4px; flex-shrink: 0; }
+.brandLine { width: 120px; height: 14px; }
+.nav { display: flex; flex-direction: column; gap: 9px; padding-inline: var(--space-2); }
+.navTitle { height: 7px; width: 62px; margin-top: var(--space-3); }
+.navLine { height: 13px; width: 100%; }
+.navLine:nth-child(3n) { width: 82%; }
+.navLine:nth-child(4n) { width: 90%; }
+
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 58px; padding-inline: clamp(1rem, 2.5vw, 2rem); border-bottom: 1px solid var(--border); }
+.topTitle { height: 10px; width: 180px; }
+.topAction { height: 28px; width: 120px; border-radius: 99px; }
+
+.content { display: flex; flex-direction: column; gap: var(--space-5); padding: clamp(1.25rem, 2.6vw, 2.25rem); }
+.heading { display: flex; flex-direction: column; gap: 8px; }
+.kicker { height: 8px; width: 120px; }
+.title { height: 30px; width: min(300px, 40%); }
+.subtitle { height: 10px; width: min(460px, 60%); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.kpi { height: 104px; border-radius: var(--radius-sm); }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.panel { height: 260px; border-radius: var(--radius-sm); }
+.panelSmall { height: 160px; border-radius: var(--radius-sm); }
+
+/* Vendor gets the black rail, admin the dense grey one. */
+.vendor .sidebar { background: #0b0b0b; border-right-color: #222; }
+.vendor .sidebar :global(.skeleton) { background: linear-gradient(90deg, #1b1b19 25%, #262622 37%, #1b1b19 63%); background-size: 400% 100%; }
+.admin .sidebar { background: var(--surface-2); width: 100%; }
+.admin.fallback { grid-template-columns: 232px minmax(0, 1fr); }
+
+@media (max-width: 1024px) {
+  .fallback, .admin.fallback { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: 1fr; }
+  .panels { grid-template-columns: 1fr; }
+}

@@ -186,6 +186,7 @@ export function Header() {
             >
               <div className={`container ${styles.megaGrid}`}>
                 <div className={styles.megaColumn}>
+                  <Link href="/shop" className={styles.megaShopLink}>Shop all pieces <ArrowRight size={13} /></Link>
                   <span className={styles.megaTitle}>Departments</span>
                   <ul className={styles.megaList}>
                     {topCategories.map((category, index) => (

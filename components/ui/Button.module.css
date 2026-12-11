@@ -27,6 +27,7 @@
     box-shadow var(--dur-base) var(--ease-out);
 }
 
+.button > span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 .button:hover { background: var(--primary-hover); }
 .button:active { transform: translateY(1px) scale(0.995); }
 .button:disabled { pointer-events: none; }

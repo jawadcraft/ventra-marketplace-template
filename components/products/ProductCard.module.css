@@ -72,7 +72,7 @@
 
 .hoverButton:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 .hoverButton:disabled { opacity: 0.5; cursor: not-allowed; }
-.compareButton { flex: 0 0 34px; padding: 0; }
+.compareButton, .compactButton { flex: 0 0 34px; padding: 0; }
 .compareActive { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
 
 .info { display: flex; flex-direction: column; gap: 5px; }

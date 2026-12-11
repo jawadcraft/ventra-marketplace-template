@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { DashboardFallback } from "@/components/dashboard/DashboardFallback";
 import { Bell, Gift } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import styles from "./layout.module.css";
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className={styles.fallback}>Loading your account…</div>}>
+    <Suspense fallback={<DashboardFallback variant="account" />}>
       <DashboardShell
       variant="account"
       avatarHref="/account/profile"

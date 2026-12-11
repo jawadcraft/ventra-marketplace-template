@@ -9,9 +9,10 @@ import {
   categories,
   getProductBySlug,
   productBrand,
+  vendors,
 } from "@/data";
 import type { Product } from "@/types/marketplace";
-import { categoryImage, IMG } from "@/lib/images";
+import { categoryImage, IMG, vendorImage } from "@/lib/images";
 import { currency } from "@/lib/utils";
 import { Slider } from "@/components/ui/Slider";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -39,6 +40,7 @@ function FeaturedBox({ product, label, className }: { product: Product; label: s
       <span className="home-featured-label">{label}</span>
       <div className="home-featured-content">
         <span className="home-featured-title">{product.name}</span>
+        <span className="home-featured-desc">{product.shortDescription}</span>
         <span className="home-featured-price">
           {product.compareAtPrice ? <span className="home-featured-old">{currency(product.compareAtPrice)}</span> : null}
           <span className="home-featured-current">{currency(product.price)}</span>
@@ -189,6 +191,7 @@ export default function HomePage() {
                     <span className="home-brand-info">
                       <span className="home-brand-name">{brand.name}</span>
                       <span className="home-brand-product">{product?.name ?? "The collection"}</span>
+                      <span className="home-brand-meta">Est. {brand.founded} · {brand.productCount} pieces</span>
                       <span className="home-brand-shop">Shop now <ArrowRight size={9} /></span>
                     </span>
                   </span>
@@ -200,16 +203,8 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- Kinetic carousel ---------------- */}
-      <section className="home-section" aria-label="The VÉNTRA story">
-        <div className="container">
-          <div className="home-section-header">
-            <div>
-              <h2 className="home-section-title">The VÉNTRA story</h2>
-              <div className="home-section-sub">Three ways into the marketplace, one standard.</div>
-            </div>
-            <Link href="/about" className="home-section-link">About us <ArrowUpRight size={12} /></Link>
-          </div>
-          <HomeCarousel variant="kinetic" label="VÉNTRA stories" autoplay={7000}>
+      <section className="home-kinetic-wrapper" aria-label="The VÉNTRA story">
+        <HomeCarousel variant="kinetic" label="VÉNTRA stories" autoplay={7000} showDots={false}>
             <div className="home-kinetic-slide">
               <Image src={IMG.campaign3} alt="" fill sizes="100vw" className="home-kinetic-image" />
               <span className="home-kinetic-overlay" aria-hidden />
@@ -241,7 +236,6 @@ export default function HomePage() {
               </div>
             </div>
           </HomeCarousel>
-        </div>
       </section>
 
       {/* ---------------- Services bento ---------------- */}
@@ -260,6 +254,7 @@ export default function HomePage() {
                 <span className="home-bento-tag">Verification metric</span>
                 <h3 className="home-bento-title">Vetted in person, not by algorithm</h3>
                 <p className="home-bento-desc">We visit the studio, check the documents and buy a piece before a vendor is approved. Twelve vendors, eleven countries, one standard.</p>
+                <div className="home-bento-tags"><span>12 vendors</span><span>11 countries</span><span>4.8 average</span></div>
                 <div className="home-bento-metric">Response time: under 6h average</div>
               </div>
             </div>
@@ -269,6 +264,14 @@ export default function HomePage() {
                 <h3 className="home-bento-title">Tracked, multi-vendor delivery</h3>
                 <p className="home-bento-desc">One checkout, separate parcels. Each vendor adds its own tracking, visible per suborder.</p>
               </div>
+              <div className="home-bento-route" aria-hidden>
+                <span className="home-bento-node">Studio</span>
+                <span className="home-bento-route-line" />
+                <span className="home-bento-node">Carrier</span>
+                <span className="home-bento-route-line" />
+                <span className="home-bento-node">You</span>
+              </div>
+              <div className="home-bento-metrics"><span>98.6% on time</span><span>Tracked per vendor</span></div>
             </div>
             <div className="home-bento home-bento-basic">
               <span className="home-bento-icon"><RotateCcw size={17} /></span>
@@ -276,12 +279,19 @@ export default function HomePage() {
                 <h3 className="home-bento-title">Repair before replace</h3>
                 <p className="home-bento-desc">Thirty-day returns and a repair-first philosophy, with the vendor who made it on the other end.</p>
               </div>
+              <div className="home-bento-repair" aria-hidden>
+                <span className="home-bento-repair-ring"><RotateCcw size={20} /></span>
+                <span>30-day returns</span>
+                <span>Repair-first</span>
+              </div>
+              <div className="home-bento-metrics"><span>Vendor-handled</span><span>No plastic packaging</span></div>
             </div>
             <div className="home-bento home-bento-wide">
               <div className="home-bento-content">
                 <span className="home-bento-tag">Instant valuations</span>
                 <h3 className="home-bento-title">The maker trade-in</h3>
                 <p className="home-bento-desc">Consign a piece you have outgrown with the vendor who made it. They value it, list it, and share the proceeds.</p>
+                <div className="home-bento-metrics"><span>Valuation in 24h</span><span>Shared proceeds</span></div>
               </div>
               <span className="home-trade"><ArrowLeftRight size={24} /></span>
             </div>
@@ -292,35 +302,32 @@ export default function HomePage() {
       <CountdownOffer />
       <HomeNewsletter />
 
-      {/* ---------------- Brand logos ---------------- */}
-      <section className="home-logos" aria-label="Brands we carry">
+      {/* ---------------- Vendor wall ---------------- */}
+      <section className="home-vendors" aria-label="Vendors we work with">
         <div className="container">
           <div className="home-section-header">
             <div>
-              <h2 className="home-section-title">Brands we carry</h2>
-              <div className="home-section-sub">Independent labels, stocked by verified vendors.</div>
+              <h2 className="home-section-title">The vendors behind the floor</h2>
+              <div className="home-section-sub">Every studio verified. Every order theirs to fulfil.</div>
             </div>
-            <Link href="/brands" className="home-section-link">The index <ArrowUpRight size={12} /></Link>
+            <Link href="/vendors" className="home-section-link">The vendor directory <ArrowUpRight size={12} /></Link>
           </div>
-          <HomeCarousel variant="logos" label="Brands we carry" showDots={false}>
-            {brands.map((brand) => {
-              const product = brandProducts(brand.id)[0];
-              return (
-                <Link key={brand.id} href={`/brands/${brand.slug}`} className="home-brand-logo-card">
-                  <span className="home-brand-logo-media">
-                    <Image src={product?.image ?? IMG.fashionTee} alt="" fill sizes="(max-width: 760px) 46vw, 20vw" className="home-brand-logo-img" />
-                    <span className="home-brand-logo-shade" aria-hidden />
-                    <span className="home-brand-logo-mark">{brand.logoMark}</span>
-                    <span className="home-brand-logo-count">{brand.productCount} pieces</span>
-                  </span>
-                  <span className="home-brand-logo-copy">
-                    <span className="home-brand-logo-name">{brand.name}</span>
-                    <span className="home-brand-logo-meta">{brand.location.split(",")[0]} · Est. {brand.founded}</span>
-                    <ArrowUpRight size={12} />
-                  </span>
-                </Link>
-              );
-            })}
+          <HomeCarousel variant="logos" label="Vendors we work with" showDots={false}>
+            {vendors.map((vendor, index) => (
+              <Link key={vendor.id} href={`/store/${vendor.slug}`} className="home-vendor-card">
+                <span className="home-vendor-media">
+                  <Image src={vendorImage(index)} alt="" fill sizes="(max-width: 760px) 46vw, 20vw" className="home-vendor-img" />
+                  <span className="home-vendor-shade" aria-hidden />
+                  <span className="home-vendor-mark">{vendor.logoMark}</span>
+                  <span className="home-vendor-count">{vendor.productCount} pieces</span>
+                </span>
+                <span className="home-vendor-copy">
+                  <span className="home-vendor-name">{vendor.name}</span>
+                  <span className="home-vendor-meta">{vendor.location} · {vendor.rating} ★</span>
+                  <ArrowUpRight size={12} />
+                </span>
+              </Link>
+            ))}
           </HomeCarousel>
         </div>
       </section>

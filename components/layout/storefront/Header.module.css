@@ -91,6 +91,8 @@
 .mega { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
 .megaGrid { display: grid; grid-template-columns: 1.1fr 0.8fr 1fr 1.05fr; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: var(--space-8); }
 .megaColumn { min-width: 0; }
+.megaShopLink { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; margin-bottom: var(--space-4); background: var(--text); color: var(--bg); border-radius: var(--radius-xs); font-family: var(--font-heading); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
+.megaShopLink:hover { background: var(--accent); color: var(--accent-contrast); }
 .megaTitle { display: block; font-family: var(--font-heading); font-size: 9px; font-weight: 700; letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-4); }
 .megaTitle[data-spaced] { margin-top: var(--space-6); }
 

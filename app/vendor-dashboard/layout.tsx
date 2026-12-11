@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { DashboardFallback } from "@/components/dashboard/DashboardFallback";
 import { BadgeCheck, ExternalLink, Bell } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import styles from "./layout.module.css";
 
 export default function VendorDashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className={styles.fallback}>Loading the vendor workspace…</div>}>
+    <Suspense fallback={<DashboardFallback variant="vendor" />}>
       <DashboardShell
         variant="vendor"
         avatarHref="/vendor-dashboard/profile"

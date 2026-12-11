@@ -69,15 +69,15 @@ export function SecurityPage() {
 
       <Panel title="Password" description="Last changed 84 days ago.">
         <form onSubmit={savePassword} className={styles.form} noValidate>
-          <PasswordRow label="Current password" value={passwords.current} show={show.current} onToggle={() => setShow({ ...show, current: !show.current })} onChange={(value) => setPasswords({ ...passwords, current: value })} error={errors.current} autoComplete="current-password" />
-          <PasswordRow label="New password" value={passwords.next} show={show.next} onToggle={() => setShow({ ...show, next: !show.next })} onChange={(value) => setPasswords({ ...passwords, next: value })} error={errors.next} autoComplete="new-password" />
+          <PasswordRow label="Current password" placeholder="Enter your current password" value={passwords.current} show={show.current} onToggle={() => setShow({ ...show, current: !show.current })} onChange={(value) => setPasswords({ ...passwords, current: value })} error={errors.current} autoComplete="current-password" />
+          <PasswordRow label="New password" placeholder="8+ characters, a capital and a number" value={passwords.next} show={show.next} onToggle={() => setShow({ ...show, next: !show.next })} onChange={(value) => setPasswords({ ...passwords, next: value })} error={errors.next} autoComplete="new-password" />
           {passwords.next ? (
             <div className={styles.strength}>
               <span className={styles.strengthTrack}><span style={{ width: `${(score / 4) * 100}%`, background: strength.color }} /></span>
               <span className={styles.strengthLabel}>{strength.label}</span>
             </div>
           ) : null}
-          <PasswordRow label="Confirm new password" value={passwords.confirm} show={show.confirm} onToggle={() => setShow({ ...show, confirm: !show.confirm })} onChange={(value) => setPasswords({ ...passwords, confirm: value })} error={errors.confirm} autoComplete="new-password" />
+          <PasswordRow label="Confirm new password" placeholder="Repeat the new password" value={passwords.confirm} show={show.confirm} onToggle={() => setShow({ ...show, confirm: !show.confirm })} onChange={(value) => setPasswords({ ...passwords, confirm: value })} error={errors.confirm} autoComplete="new-password" />
           <div className={styles.formActions}>
             <Button type="submit">Update password</Button>
           </div>
@@ -182,6 +182,7 @@ function PasswordRow({
   onToggle,
   error,
   autoComplete,
+  placeholder,
 }: {
   label: string;
   value: string;
@@ -190,10 +191,11 @@ function PasswordRow({
   onToggle: () => void;
   error?: string;
   autoComplete: string;
+  placeholder?: string;
 }) {
   return (
     <div className={styles.passwordRow}>
-      <TextField label={label} type={show ? "text" : "password"} value={value} onChange={(event) => onChange(event.target.value)} error={error} autoComplete={autoComplete} required />
+      <TextField label={label} type={show ? "text" : "password"} value={value} onChange={(event) => onChange(event.target.value)} error={error} autoComplete={autoComplete} placeholder={placeholder} required />
       <button type="button" className={styles.eye} onClick={onToggle} aria-label={show ? `Hide ${label}` : `Show ${label}`}>
         {show ? <EyeOff size={15} /> : <Eye size={15} />}
       </button>

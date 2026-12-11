@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { DashboardFallback } from "@/components/dashboard/DashboardFallback";
 import { Bell, ExternalLink } from "lucide-react";
 import { DashboardShell, DashboardSearch } from "@/components/dashboard/DashboardShell";
 import styles from "./layout.module.css";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className={styles.fallback}>Loading the admin console…</div>}>
+    <Suspense fallback={<DashboardFallback variant="admin" />}>
       <DashboardShell
         variant="admin"
         avatarHref="/admin/users/admins"
