@@ -32,7 +32,7 @@ It is a frontend template: there is no backend, database or real payment gateway
 - **Working frontend state** — cart, wishlist, compare, saved items, addresses, payment methods, placed orders, vendor stock and admin settings persist in `localStorage` through Zustand.
 - **Custom sliders** — hero, categories, brands, products, stories and logos, written from scratch (no Swiper).
 - **Light and dark themes** designed independently, persisted, with no flash on first paint.
-- **Real open-license photography** from Unsplash, downloaded locally.
+- **Original imagery** - every campaign, product, category, studio and portrait photograph was created for VÉNTRA.
 - **Responsive** from 360 px to 1920 px, with mobile drawers, filter panels and tables.
 - **Localised for Pakistan** - PKR pricing, Pakistani vendor studios and contact details, and Lahore/Islamabad customer addresses.
 - **Accessibility-minded** semantics, labels, focus states, keyboard paths and reduced-motion support.
@@ -132,8 +132,7 @@ Available for custom marketplaces, dashboards, SaaS products, integrations and d
 
 ## Credits
 
-- Photography: [Unsplash](https://unsplash.com) contributors, used under the Unsplash License and stored locally in `public/images`.
-- Campaign imagery in `public/images/generated`: generated for VÉNTRA with Recraft V4.1 Flash V2. © 2026 Jawad Iftikhar / VÉNTRA, all rights reserved, and not covered by the MIT licence. See [`public/images/generated/IMAGE-LICENSE.md`](public/images/generated/IMAGE-LICENSE.md).
+- Imagery: created for VÉNTRA. © 2026 Jawad Iftikhar, all rights reserved, and not covered by the MIT licence. See [`IMAGE-LICENSE.md`](IMAGE-LICENSE.md).
 - Fonts: Righteous, Inconsolata and Inria Sans via Google Fonts.
 - Icons: Lucide. Charts: Recharts.
 

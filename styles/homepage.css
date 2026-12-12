@@ -41,7 +41,7 @@
 .home-post-track::-webkit-scrollbar { display: none; }
 .home-post-track:active { cursor: grabbing; }
 .home-post-slide { flex: 0 0 25%; min-width: 0; padding: 0 5px; scroll-snap-align: start; }
-.home-post-item { display: flex; flex-direction: row; align-items: center; width: 100%; background: var(--surface); padding: 5px; overflow: hidden; border-radius: 100px; box-sizing: border-box; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.home-post-item { display: flex; flex-direction: row; align-items: center; width: 100%; background: var(--tone-base); padding: 5px; overflow: hidden; border-radius: 100px; box-sizing: border-box; transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .home-post-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); }
 .home-post-img { position: relative; flex: 0 0 80px; max-width: 80px; height: 80px; overflow: hidden; border-radius: 50%; background: var(--surface-2); }
 .home-post-img-inner { object-fit: cover; display: block; transition: transform 0.3s ease; }

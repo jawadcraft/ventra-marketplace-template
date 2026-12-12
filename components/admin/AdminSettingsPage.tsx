@@ -122,7 +122,7 @@ const sections: Record<string, Section> = {
       { id: "siteTitle", label: "Site title", type: "text", value: "VÉNTRA · A marketplace of considered things" },
       { id: "metaDescription", label: "Meta description", type: "textarea", value: "Independent ateliers, considered objects and lasting design from vetted makers worldwide." },
       { id: "canonical", label: "Canonical host", type: "text", value: "https://jawadiftikhar-dev.github.io/ventra-marketplace" },
-      { id: "ogImage", label: "Open Graph image", type: "text", value: "/images/editorial/campaign-01.jpg" },
+      { id: "ogImage", label: "Open Graph image", type: "text", value: "/images/editorial/campaign-1.webp" },
     ],
     toggles: [
       { id: "index", label: "Allow indexing", text: "Robots meta on public pages.", value: true },
