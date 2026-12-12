@@ -132,7 +132,7 @@ Available for custom marketplaces, dashboards, SaaS products, integrations and d
 
 ## Credits
 
-- Imagery: created for VÉNTRA. © 2026 Jawad Iftikhar, all rights reserved, and not covered by the MIT licence. See [`IMAGE-LICENSE.md`](IMAGE-LICENSE.md).
+- Assets: see [`ASSETS-LICENSE.md`](ASSETS-LICENSE.md) for imagery, brand marks, icons, fonts, libraries and content. © 2026 Jawad Iftikhar, all rights reserved; not covered by the MIT licence.
 - Fonts: Righteous, Inconsolata and Inria Sans via Google Fonts.
 - Icons: Lucide. Charts: Recharts.
 
