@@ -22,7 +22,7 @@ export function VendorCalculator() {
         <label className={styles.control}>
           <span>Average order value <strong>{currency(orderValue)}</strong></span>
           <input type="range" min={30} max={1200} step={10} value={orderValue} onChange={(event) => setOrderValue(Number(event.target.value))} />
-          <span className={styles.scale}><span>$30</span><span>$1,200</span></span>
+          <span className={styles.scale}><span>{currency(30)}</span><span>{currency(1200)}</span></span>
         </label>
         <label className={styles.control}>
           <span>Orders per month <strong>{orders}</strong></span>

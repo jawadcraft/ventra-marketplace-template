@@ -34,6 +34,7 @@ It is a frontend template: there is no backend, database or real payment gateway
 - **Light and dark themes** designed independently, persisted, with no flash on first paint.
 - **Real open-license photography** from Unsplash, downloaded locally.
 - **Responsive** from 360 px to 1920 px, with mobile drawers, filter panels and tables.
+- **Localised for Pakistan** - PKR pricing, Pakistani vendor studios and contact details, and Lahore/Islamabad customer addresses.
 - **Accessibility-minded** semantics, labels, focus states, keyboard paths and reduced-motion support.
 
 ## Technology
@@ -75,7 +76,7 @@ npm run lint    # eslint
 | `/product/silk-column-dress` | Product detail with variants, reviews and Q&A |
 | `/cart` → `/checkout` | Multi-vendor bag and four-step checkout |
 | `/account` | Customer account |
-| `/vendor-dashboard` | Vendor workspace (Meridian House) |
+| `/vendor-dashboard` | Vendor workspace (Ravi Atelier House) |
 | `/admin` | Super-admin console |
 | `/login` · `/select-role` | Auth demo and experience picker |
 | `/sitemap` | Every route, indexed by hand |
@@ -132,6 +133,7 @@ Available for custom marketplaces, dashboards, SaaS products, integrations and d
 ## Credits
 
 - Photography: [Unsplash](https://unsplash.com) contributors, used under the Unsplash License and stored locally in `public/images`.
+- Campaign imagery in `public/images/generated`: generated for VÉNTRA with Recraft V4.1 Flash V2. © 2026 Jawad Iftikhar / VÉNTRA, all rights reserved, and not covered by the MIT licence. See [`public/images/generated/IMAGE-LICENSE.md`](public/images/generated/IMAGE-LICENSE.md).
 - Fonts: Righteous, Inconsolata and Inria Sans via Google Fonts.
 - Icons: Lucide. Charts: Recharts.
 

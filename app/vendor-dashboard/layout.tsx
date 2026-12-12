@@ -21,7 +21,7 @@ export default function VendorDashboardLayout({ children }: { children: React.Re
             </span>
           </Link>
         }
-        topbarTitle={<span className={styles.topTitle}>Meridian House <span>· Vendor</span></span>}
+        topbarTitle={<span className={styles.topTitle}>Ravi Atelier House <span>· Vendor</span></span>}
         topbarRight={
           <>
             <Link href="/vendor-dashboard/announcements" className={styles.topIcon} aria-label="Announcements">
@@ -36,8 +36,8 @@ export default function VendorDashboardLayout({ children }: { children: React.Re
           <div className={styles.storeChip}>
             <span className={styles.storeMark}>MH</span>
             <span className={styles.storeCopy}>
-              <span className={styles.storeName}>Meridian House <BadgeCheck size={11} /></span>
-              <span className={styles.storeMeta}>Paris · 12% commission</span>
+              <span className={styles.storeName}>Ravi Atelier House <BadgeCheck size={11} /></span>
+              <span className={styles.storeMeta}>Lahore · 12% commission</span>
             </span>
           </div>
         }

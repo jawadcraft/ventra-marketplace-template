@@ -28,7 +28,7 @@ import styles from "./VendorFinance.module.css";
 type Mode = "earnings" | "transactions" | "payouts" | "commissions" | "payment-settings" | "reports";
 
 const meta: Record<Mode, { title: string; kicker: string; description: string }> = {
-  earnings: { title: "Earnings", kicker: "Finance · Earnings", description: "Gross sales, commission and net earnings for Meridian House." },
+  earnings: { title: "Earnings", kicker: "Finance · Earnings", description: "Gross sales, commission and net earnings for Ravi Atelier House." },
   transactions: { title: "Transactions", kicker: "Finance · Transactions", description: "Every sale, refund and payout in one ledger." },
   payouts: { title: "Payouts", kicker: "Finance · Payouts", description: "Available balance, payout history and requests." },
   commissions: { title: "Commissions", kicker: "Finance · Commissions", description: "What the marketplace takes, and exactly how it is calculated." },
@@ -70,7 +70,7 @@ export function VendorFinancePage({ mode }: { mode: Mode }) {
   const [payoutAmount, setPayoutAmount] = useState("500");
   const [requested, setRequested] = useState<Array<{ id: string; amount: number; date: string; status: string }>>([]);
   const [txnFilter, setTxnFilter] = useState("all");
-  const [settings, setSettings] = useState({ holder: "Meridian House SARL", bank: "Crédit Mutuel Paris", iban: "FR76 •••• •••• •••• 4281", schedule: "Monthly", currency: "USD" });
+  const [settings, setSettings] = useState({ holder: "Ravi Atelier House SARL", bank: "Meezan Bank Lahore", iban: "FR76 •••• •••• •••• 4281", schedule: "Monthly", currency: "PKR" });
 
   const entry = meta[mode];
   const gross = vendorStats.grossSales;
@@ -127,7 +127,7 @@ export function VendorFinancePage({ mode }: { mode: Mode }) {
         kicker={entry.kicker}
         title={entry.title}
         description={entry.description}
-        chips={[`Commission ${vendorOrderRows[0]?.vendorOrder.commissionRate ?? 12}%`, "USD · paid twice monthly", "Stripe Connect"]}
+        chips={[`Commission ${vendorOrderRows[0]?.vendorOrder.commissionRate ?? 12}%`, "PKR · paid twice monthly", "Stripe Connect"]}
         actions={
           mode === "payouts" || mode === "earnings" ? (
             <Button size="sm" onClick={() => setPayoutOpen(true)}><ArrowDownToLine size={13} /> Request payout</Button>
@@ -151,7 +151,7 @@ export function VendorFinancePage({ mode }: { mode: Mode }) {
           <VendorPanel index="01" title="Revenue trend" description="Daily net revenue, last 14 days.">
             <RevenueAreaChart data={vendorRevenue} height={260} />
           </VendorPanel>
-          <VendorPanel index="02" title="Payout schedule" description="Meridian House · monthly">
+          <VendorPanel index="02" title="Payout schedule" description="Ravi Atelier House · monthly">
             <div className={styles.scheduleCard}>
               <span className={styles.scheduleLabel}>Next payout</span>
               <strong className={styles.scheduleValue}>Dec 15, 2026</strong>
@@ -260,7 +260,7 @@ export function VendorFinancePage({ mode }: { mode: Mode }) {
               <TextField label="Bank" value={settings.bank} onChange={(event) => setSettings({ ...settings, bank: event.target.value })} />
               <TextField label="IBAN / account" value={settings.iban} onChange={(event) => setSettings({ ...settings, iban: event.target.value })} className={styles.full} />
               <SelectField label="Payout schedule" value={settings.schedule} onChange={(event) => setSettings({ ...settings, schedule: event.target.value })} options={["Monthly", "Twice monthly", "Weekly"].map((entry) => ({ value: entry, label: entry }))} />
-              <SelectField label="Payout currency" value={settings.currency} onChange={(event) => setSettings({ ...settings, currency: event.target.value })} options={[{ value: "USD", label: "USD · US dollar" }, { value: "EUR", label: "EUR · Euro" }]} />
+              <SelectField label="Payout currency" value={settings.currency} onChange={(event) => setSettings({ ...settings, currency: event.target.value })} options={[{ value: "PKR", label: "PKR · Pakistani rupee" }, { value: "USD", label: "USD · US dollar" }]} />
             </div>
             <div className={styles.formActions}>
               <Button size="sm" onClick={() => pushToast({ tone: "success", title: "Payment settings saved", message: "Demo only; no bank details were sent." })}><Check size={12} /> Save settings</Button>
@@ -307,7 +307,7 @@ export function VendorFinancePage({ mode }: { mode: Mode }) {
 
       <Modal open={payoutOpen} onClose={() => setPayoutOpen(false)} title="Request a payout" description={`Available balance: ${currency(vendorStats.availableBalance)}`} footer={<><Button variant="ghost" onClick={() => setPayoutOpen(false)}>Cancel</Button><Button onClick={requestPayout}>Request payout</Button></>}>
         <form className={styles.form} onSubmit={requestPayout}>
-          <TextField label="Amount (USD)" type="number" value={payoutAmount} onChange={(event) => setPayoutAmount(event.target.value)} hint={`Minimum $50 · maximum ${currency(vendorStats.availableBalance)}`} />
+          <TextField label="Amount (PKR)" type="number" value={payoutAmount} onChange={(event) => setPayoutAmount(event.target.value)} hint={`Minimum ${currency(50)} · maximum ${currency(vendorStats.availableBalance)}`} />
           <SelectField label="Destination" value="bank" onChange={() => undefined} options={[{ value: "bank", label: "Bank account · 4281" }]} />
           <div className={styles.securityNote}><Clock3 size={15} /><p>Requests before 12:00 PT are processed the same day. The demo does not move real money.</p></div>
         </form>

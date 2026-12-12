@@ -53,7 +53,7 @@ export function AdminOverview() {
         kicker="Overview · December 2026"
         title="Marketplace overview"
         description="The whole platform at a glance: money in, orders out, and the queues that need a human."
-        meta={["Last 30 days", "All regions", "USD"]}
+        meta={["Last 30 days", "All regions", "PKR"]}
         actions={
           <>
             <Button variant="outline" size="sm" onClick={exportReport}><Download size={13} /> Export report</Button>

@@ -13,6 +13,7 @@ import {
 } from "@/data";
 import { Breadcrumbs, Rating } from "@/components/ui/Primitives";
 import { brandImage } from "@/lib/images";
+import { currency } from "@/lib/utils";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductVisual } from "@/components/ui/ProductVisual";
 import { BrandFollowButton } from "@/components/storefront/brands/BrandFollowButton";
@@ -195,7 +196,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
         <div className={styles.promoStrip}>
           <div>
             <span className={styles.promoEyebrow}>From the house</span>
-            <p className={styles.promoTitle}>Complimentary shipping on every {brand.name} order over $150.</p>
+            <p className={styles.promoTitle}>Complimentary shipping on every {brand.name} order over {currency(150)}.</p>
           </div>
           <ButtonLink href={`/shop?brand=${brand.id}`} variant="inverse" size="sm">
             Shop the brand <ArrowUpRight size={13} />

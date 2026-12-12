@@ -11,9 +11,9 @@ import { AccountPageHead, Panel } from "./AccountUI";
 import styles from "./AccountForms.module.css";
 
 const sessionsSeed = [
-  { id: "s1", device: "MacBook Pro · Chrome", location: "San Francisco, US", last: "Active now", current: true, mobile: false },
-  { id: "s2", device: "iPhone 16 · Safari", location: "San Francisco, US", last: "2 hours ago", current: false, mobile: true },
-  { id: "s3", device: "Windows PC · Edge", location: "Paris, FR", last: "3 days ago", current: false, mobile: false },
+  { id: "s1", device: "MacBook Pro · Chrome", location: "Lahore, PK", last: "Active now", current: true, mobile: false },
+  { id: "s2", device: "iPhone 16 · Safari", location: "Lahore, PK", last: "2 hours ago", current: false, mobile: true },
+  { id: "s3", device: "Windows PC · Edge", location: "Islamabad, PK", last: "3 days ago", current: false, mobile: false },
 ];
 
 const scorePassword = (value: string) => {

@@ -98,7 +98,7 @@ export function VendorMarketingPage({ mode }: { mode: Mode }) {
         kicker={metaInfo.kicker}
         title={metaInfo.title}
         description={metaInfo.description}
-        chips={["Meridian House", "Vendor-scoped", "USD"]}
+        chips={["Ravi Atelier House", "Vendor-scoped", "PKR"]}
         actions={<Button size="sm" onClick={() => { setError(""); setOpen(true); }}><Plus size={13} /> {mode === "coupons" ? "Create coupon" : mode === "promotions" ? "New promotion" : "New campaign"}</Button>}
       />
 
@@ -173,7 +173,7 @@ export function VendorMarketingPage({ mode }: { mode: Mode }) {
         open={open}
         onClose={() => setOpen(false)}
         title={mode === "coupons" ? "Create a coupon" : mode === "promotions" ? "New promotion" : "New campaign"}
-        description={mode === "coupons" ? "Only applies to Meridian House products." : "Saved locally for the demo."}
+        description={mode === "coupons" ? "Only applies to Ravi Atelier House products." : "Saved locally for the demo."}
         footer={<><Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button><Button onClick={create}>{mode === "coupons" ? "Create coupon" : "Create"}</Button></>}
       >
         <form onSubmit={create} className={styles.form}>

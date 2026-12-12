@@ -189,15 +189,15 @@ export function ProductForm({ productId }: { productId?: string }) {
       tags: values.tags ? values.tags.split(",").map((tag) => tag.trim()).filter(Boolean) : [],
       specs: [
         { label: "Composition", value: values.material },
-        { label: "Origin", value: "Meridian House, Paris" },
+        { label: "Origin", value: "Ravi Atelier House, Lahore" },
         { label: "Care", value: "Follow the enclosed care card." },
       ],
       details: [
         `${values.material}, sourced by the studio`,
-        "Made in small batches by Meridian House partners",
+        "Made in small batches by Ravi Atelier House partners",
         "Ships in plastic-free packaging",
       ],
-      shipping: { freeOver: 150, estimate: "2–5 business days", from: "Meridian House" },
+      shipping: { freeOver: 150, estimate: "2–5 business days", from: "Ravi Atelier House" },
       returnDays: 30,
     };
 
@@ -231,7 +231,7 @@ export function ProductForm({ productId }: { productId?: string }) {
         gallery: patch.gallery ?? [image],
         createdAt: new Date().toISOString().slice(0, 10),
         tags: patch.tags ?? [],
-        shipping: patch.shipping ?? { freeOver: 150, estimate: "2–5 business days", from: "Meridian House" },
+        shipping: patch.shipping ?? { freeOver: 150, estimate: "2–5 business days", from: "Ravi Atelier House" },
         returnDays: 30,
         ...patch,
       };
@@ -249,7 +249,7 @@ export function ProductForm({ productId }: { productId?: string }) {
       <VendorPageHead
         kicker={`Catalogue · ${existing ? "Edit product" : "New product"}`}
         title={existing ? existing.name : "Add a product"}
-        chips={existing ? [`SKU ${existing.variants[0]?.sku}`, `${existing.stock} in stock`, existing.status] : ["New listing", "Meridian House"]}
+        chips={existing ? [`SKU ${existing.variants[0]?.sku}`, `${existing.stock} in stock`, existing.status] : ["New listing", "Ravi Atelier House"]}
         actions={<ButtonLink href="/vendor-dashboard/products" variant="outline" size="sm">Cancel</ButtonLink>}
       />
 
@@ -293,7 +293,7 @@ export function ProductForm({ productId }: { productId?: string }) {
           </section>
 
           <section className={styles.card}>
-            <div className={styles.cardHead}><span>03</span><div><h2>Pricing</h2><p>All prices in USD. Commission is calculated on the sale price.</p></div></div>
+            <div className={styles.cardHead}><span>03</span><div><h2>Pricing</h2><p>All prices in PKR. Commission is calculated on the sale price.</p></div></div>
             <div className={styles.grid}>
               <TextField label="Price" type="number" step="0.01" min="0" required error={errors.price?.message} {...register("price", { valueAsNumber: true })} />
               <TextField label="Compare-at price" type="number" step="0.01" min="0" hint="Leave empty if not on sale." {...register("compareAtPrice")} />

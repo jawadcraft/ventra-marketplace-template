@@ -48,7 +48,7 @@ export const brands: Brand[] = [
     tagline: "Objects to be inherited.",
     description: "London fine jewellery in recycled gold, silver and traceable stones.",
     story:
-      "Amara Calder trained as a sculptor before she set her first stone. Her pieces are deliberately weighty, hand-engraved and made in small batches with two family benches in Hatton Garden.",
+      "Zainab Mehr trained as a sculptor before she set her first stone. Her pieces are deliberately weighty, hand-engraved and made in small batches with two family benches in Hatton Garden.",
     categoryIds: ["cat_jewelry", "cat_accessories"],
     productCount: 0,
     rating: 4.9,
@@ -148,7 +148,7 @@ export const brands: Brand[] = [
     tagline: "Sound, not noise.",
     description: "Berlin hi-fi studio building repairable headphones, speakers and turntables.",
     story:
-      "Kestrel began as a repair counter for vintage audio. Jonas Weiss designs every product around a replaceable module, ships a wiring diagram in the box, and keeps parts in stock for ten years minimum.",
+      "Kestrel began as a repair counter for vintage audio. Hamza Siddiqui designs every product around a replaceable module, ships a wiring diagram in the box, and keeps parts in stock for ten years minimum.",
     categoryIds: ["cat_tech"],
     productCount: 0,
     rating: 4.8,
@@ -248,7 +248,7 @@ export const brands: Brand[] = [
     tagline: "Look up, then out.",
     description: "Barcelona eyewear shaped from acetate and finished by hand.",
     story:
-      "Vela's frames are cut, tumbled and polished in a workshop near the Gothic Quarter. Rosa Ferrer still adjusts every pair on a warming plate before it ships.",
+      "Vela's frames are cut, tumbled and polished in a workshop near the Gothic Quarter. Rida Mir still adjusts every pair on a warming plate before it ships.",
     categoryIds: ["cat_accessories"],
     productCount: 0,
     rating: 4.6,

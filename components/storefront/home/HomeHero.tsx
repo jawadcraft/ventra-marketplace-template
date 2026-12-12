@@ -52,7 +52,7 @@ export function HomeHero() {
         <div className="home-hero-media">
           <Image src={IMG.hero1} alt="The VÉNTRA Winter Edition campaign" fill priority sizes="(max-width: 980px) 100vw, 50vw" className="home-hero-img" />
           <span className="home-hero-stamp" aria-hidden><span>VÉNTRA</span><span>Edition 01</span><span>2026</span></span>
-          <span className="home-hero-caption">Fig. 01 · The Winter Edition · Paris</span>
+          <span className="home-hero-caption">Fig. 01 · The Winter Edition · Lahore</span>
         </div>
       </div>
 

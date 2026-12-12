@@ -1,10 +1,12 @@
+export const PKR_RATE = 278;
+
 export const currency = (value: number, compact = false) =>
-  new Intl.NumberFormat("en-US", {
+  new Intl.NumberFormat("en-PK", {
     style: "currency",
-    currency: "USD",
+    currency: "PKR",
     maximumFractionDigits: compact ? 0 : 2,
     notation: compact ? "compact" : "standard",
-  }).format(value);
+  }).format(value * PKR_RATE);
 
 export const number = (value: number) => new Intl.NumberFormat("en-US").format(value);
 

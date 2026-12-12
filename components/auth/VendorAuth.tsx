@@ -111,10 +111,10 @@ export function VendorApplicationForm() {
       <div className={styles.panel}>
         {step === 0 ? (
           <div className={styles.formStack}>
-            <TextField label="Company / studio name" value={values.company} onChange={(event) => setValues({ ...values, company: event.target.value })} error={errors.company} placeholder="Meridian House" />
+            <TextField label="Company / studio name" value={values.company} onChange={(event) => setValues({ ...values, company: event.target.value })} error={errors.company} placeholder="Ravi Atelier House" />
             <div className={styles.twoCol}>
               <SelectField label="Main category" value={values.category} onChange={(event) => setValues({ ...values, category: event.target.value })} options={["Women", "Men", "Jewellery", "Home & Living", "Beauty & Care", "Accessories", "Footwear", "Audio & Tech", "Art & Objects"].map((entry) => ({ value: entry, label: entry }))} />
-              <SelectField label="Country" value={values.country} onChange={(event) => setValues({ ...values, country: event.target.value })} options={["France", "United States", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((entry) => ({ value: entry, label: entry }))} />
+              <SelectField label="Country" value={values.country} onChange={(event) => setValues({ ...values, country: event.target.value })} options={["Pakistan", "France", "United States", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((entry) => ({ value: entry, label: entry }))} />
             </div>
             <TextField label="Website or storefront (optional)" value={values.website} onChange={(event) => setValues({ ...values, website: event.target.value })} placeholder="https://" />
             <div className={styles.note}><Store size={14} /><span>A store on VÉNTRA is yours: your name, your policies, your customers, your payouts.</span></div>
@@ -203,7 +203,7 @@ export function VendorOnboarding() {
   return (
     <div className={`${auth.wrap} ${styles.wideWrap}`}>
       <div className={auth.head}>
-        <span className={auth.index}>Vendor onboarding · Meridian House</span>
+        <span className={auth.index}>Vendor onboarding · Ravi Atelier House</span>
         <h1 className={auth.title}>Almost <span>open</span>.</h1>
         <p className={auth.description}>Approved. Five things and the storefront is ready for its first customer. Each step opens the real workspace.</p>
       </div>

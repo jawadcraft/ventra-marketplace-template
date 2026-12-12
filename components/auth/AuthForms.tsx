@@ -77,7 +77,7 @@ function PasswordInput({
 export function LoginForm() {
   const router = useRouter();
   const pushToast = useUiStore((state) => state.pushToast);
-  const [values, setValues] = useState({ email: "amara.whitfield@example.com", password: "ventra-demo", remember: true });
+  const [values, setValues] = useState({ email: "ayesha.khan@example.pk", password: "ventra-demo", remember: true });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
 
@@ -274,7 +274,7 @@ export function VerifyEmailForm() {
   return (
     <div className={styles.wrap}>
       <span className={styles.stateIcon}><Mail size={22} /></span>
-      <AuthHead index="One more step" title={<>Verify your <span>email</span>.</>} description="We sent a six-digit code to amara.whitfield@example.com. It is a demo, so 123456 works, but any six digits will." />
+      <AuthHead index="One more step" title={<>Verify your <span>email</span>.</>} description="We sent a six-digit code to ayesha.khan@example.pk. It is a demo, so 123456 works, but any six digits will." />
       <div className={styles.codeRow} role="group" aria-label="Verification code">
         {digits.map((digit, index) => (
           <input
@@ -320,7 +320,7 @@ export function VerifyEmailForm() {
 
 const roles = [
   { href: "/account", icon: UserRound, title: "Customer", text: "Orders, wishlist, rewards and addresses.", tag: "Shopping" },
-  { href: "/vendor-dashboard", icon: Store, title: "Vendor", text: "The seller workspace: products, orders and payouts.", tag: "Meridian House" },
+  { href: "/vendor-dashboard", icon: Store, title: "Vendor", text: "The seller workspace: products, orders and payouts.", tag: "Ravi Atelier House" },
   { href: "/admin", icon: ShieldCheck, title: "Administrator", text: "The marketplace console: people, money and moderation.", tag: "Super admin" },
 ];
 

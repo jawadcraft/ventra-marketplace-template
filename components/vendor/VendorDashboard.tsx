@@ -52,9 +52,9 @@ export function VendorDashboard() {
     <div className={styles.page}>
       <VendorPageHead
         kicker={`${vendor.name} · Vendor dashboard`}
-        title="Good morning, Camille."
+        title="Good morning, Sana."
         description="Here is the store at a glance: sales, orders, stock and the things that need a decision."
-        chips={["Verified vendor", "Paris, France", "12% marketplace commission"]}
+        chips={["Verified vendor", "Lahore, Pakistan", "12% marketplace commission"]}
         actions={
           <>
             <ButtonLink href="/store/meridian-house" variant="outline" size="sm">View store</ButtonLink>

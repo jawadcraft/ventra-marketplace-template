@@ -16,10 +16,14 @@ import {
   YAxis,
 } from "recharts";
 import type { AnalyticsPoint } from "@/types/marketplace";
+import { PKR_RATE, currency } from "@/lib/utils";
 import styles from "./Charts.module.css";
 
 const compact = (value: number) =>
   new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value);
+
+const pkrCompact = (value: number) =>
+  new Intl.NumberFormat("en-PK", { notation: "compact", maximumFractionDigits: 1 }).format(value * PKR_RATE);
 
 interface TooltipEntry {
   name?: string | number;
@@ -32,12 +36,12 @@ function ChartTooltip({
   active,
   payload,
   label,
-  prefix = "",
+  money = false,
 }: {
   active?: boolean;
   payload?: TooltipEntry[];
   label?: string | number;
-  prefix?: string;
+  money?: boolean;
 }) {
   if (!active || !payload?.length) return null;
   return (
@@ -46,13 +50,13 @@ function ChartTooltip({
       {payload.map((entry, index) => (
         <span key={index} className={styles.tooltipRow}>
           <span className={styles.dot} style={{ background: entry.color }} />
-          <span className={styles.tooltipName}>{entry.dataKey === "orders" ? "Orders" : entry.dataKey === "visitors" ? "Visitors" : "Revenue"}</span>
+          <span className={styles.tooltipName}>{entry.name ?? (entry.dataKey === "orders" ? "Orders" : entry.dataKey === "visitors" ? "Visitors" : "Revenue")}</span>
           <strong>
             {typeof entry.value === "number"
-              ? entry.dataKey === "orders" || entry.dataKey === "visitors"
-                ? compact(entry.value)
-                : `${prefix}${compact(entry.value)}`
-              : `${prefix}${entry.value}`}
+              ? money
+                ? currency(entry.value, true)
+                : compact(entry.value)
+              : entry.value}
           </strong>
         </span>
       ))}
@@ -78,8 +82,8 @@ export function RevenueAreaChart({ data, height = 250, showVisitors = false }: {
           </defs>
           <CartesianGrid strokeDasharray="3 4" stroke="var(--chart-grid)" vertical={false} />
           <XAxis dataKey="label" tick={{ fontSize: 8, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} interval="preserveStartEnd" />
-          <YAxis tick={{ fontSize: 8, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} tickFormatter={(value: number) => compact(value)} />
-          <Tooltip content={<ChartTooltip prefix="$" />} cursor={{ stroke: "var(--border-strong)", strokeDasharray: "3 3" }} />
+          <YAxis tick={{ fontSize: 8, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} tickFormatter={(value: number) => pkrCompact(value)} />
+          <Tooltip content={<ChartTooltip money />} cursor={{ stroke: "var(--border-strong)", strokeDasharray: "3 3" }} />
           <Area type="monotone" dataKey="revenue" stroke="var(--chart-1)" strokeWidth={2} fill={`url(#rev-${id})`} activeDot={{ r: 4, strokeWidth: 0 }} />
           {showVisitors ? <Area type="monotone" dataKey="visitors" stroke="var(--chart-2)" strokeWidth={1.5} fill={`url(#vis-${id})`} /> : null}
         </AreaChart>
@@ -126,8 +130,8 @@ export function CategoryBars({
         <BarChart data={data} margin={{ top: 8, right: 0, left: -28, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 4" stroke="var(--chart-grid)" vertical={false} />
           <XAxis dataKey="category" tick={{ fontSize: 8, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} interval={0} />
-          <YAxis tick={{ fontSize: 8, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} tickFormatter={(value: number) => compact(value)} />
-          <Tooltip content={<ChartTooltip prefix="$" />} cursor={{ fill: "var(--surface-2)" }} />
+          <YAxis tick={{ fontSize: 8, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} tickFormatter={(value: number) => pkrCompact(value)} />
+          <Tooltip content={<ChartTooltip money />} cursor={{ fill: "var(--surface-2)" }} />
           <Bar dataKey={dataKey} fill="var(--chart-2)" radius={[3, 3, 0, 0]} maxBarSize={38} />
         </BarChart>
       </ResponsiveContainer>

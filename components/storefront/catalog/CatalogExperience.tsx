@@ -223,7 +223,7 @@ export function CatalogExperience() {
     if (filters.priceMin || filters.priceMax) {
       list.push({
         key: "price",
-        label: `${filters.priceMin ? currency(Number(filters.priceMin)) : "$0"} – ${filters.priceMax ? currency(Number(filters.priceMax)) : "Any"}`,
+        label: `${filters.priceMin ? currency(Number(filters.priceMin)) : currency(0)} – ${filters.priceMax ? currency(Number(filters.priceMax)) : "Any"}`,
         clear: () => update({ priceMin: "", priceMax: "" }),
       });
     }

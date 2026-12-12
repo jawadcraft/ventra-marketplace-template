@@ -11,7 +11,7 @@ import styles from "./AccountForms.module.css";
 
 const seed = [
   { id: "n1", title: "Your Meridian order shipped", text: "Silk Column Signet and two more pieces are on the way.", time: "2 hours ago", kind: "order", icon: Truck, read: false },
-  { id: "n2", title: "Norse Studio restocked", text: "The Alpaca Crew is back in Oat, sizes XS–XL.", time: "Yesterday", kind: "drop", icon: Sparkles, read: false },
+  { id: "n2", title: "Karakoram Knit Studio restocked", text: "The Alpaca Crew is back in Oat, sizes XS–XL.", time: "Yesterday", kind: "drop", icon: Sparkles, read: false },
   { id: "n3", title: "280 points added", text: "Order VT-2026-1071 was delivered. Points are in your rewards balance.", time: "3 days ago", kind: "reward", icon: Gift, read: false },
   { id: "n4", title: "Payment method expiring", text: "Your Mastercard ending 8810 expires next month.", time: "5 days ago", kind: "account", icon: CreditCard, read: true },
   { id: "n5", title: "The Winter Sale is live", text: "Up to 40% off final pieces across 6 vendors.", time: "1 week ago", kind: "market", icon: Tag, read: true },

@@ -106,7 +106,7 @@ const structuredData = {
       codeRepository: SITE.github,
       description:
         "Open-source multi-vendor eCommerce marketplace frontend with customer, vendor and administrator dashboards. Next.js, TypeScript and Vanilla CSS.",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
       author: { "@type": "Person", name: SITE.author, url: SITE.authorUrl },
       aggregateRating: undefined,
     },

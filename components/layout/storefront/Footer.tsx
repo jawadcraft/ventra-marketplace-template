@@ -70,7 +70,7 @@ export function Footer() {
             <div className={styles.detailBlock}>
               <div className={styles.detailItem}>
                 <span className={styles.detailLabel}>Coordinates</span>
-                <span>48.8566° N · 2.3522° E</span>
+                <span>31.5204° N · 74.3587° E</span>
               </div>
               <div className={styles.detailItem}>
                 <span className={styles.detailLabel}>Edition</span>

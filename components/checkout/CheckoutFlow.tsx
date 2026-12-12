@@ -110,15 +110,15 @@ export function CheckoutFlow() {
     defaultValues: {
       email: currentCustomer.email,
       phone: currentCustomer.phone ?? "",
-      firstName: "Amara",
-      lastName: "Whitfield",
+      firstName: "Ayesha",
+      lastName: "Khan",
       fullName: addresses[0]?.fullName ?? "",
       line1: addresses[0]?.line1 ?? "",
       line2: addresses[0]?.line2 ?? "",
       city: addresses[0]?.city ?? "",
       state: addresses[0]?.state ?? "",
       postalCode: addresses[0]?.postalCode ?? "",
-      country: addresses[0]?.country ?? "United States",
+      country: addresses[0]?.country ?? "Pakistan",
       shippingMethod: "standard",
       paymentMethod: paymentMethods[0]?.id ?? "new",
       cardName: "",
@@ -336,7 +336,7 @@ export function CheckoutFlow() {
                   required
                   autoComplete="country-name"
                   error={errors.country?.message}
-                  options={["United States", "France", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((country) => ({ value: country, label: country }))}
+                  options={["Pakistan", "United States", "France", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((country) => ({ value: country, label: country }))}
                   {...register("country")}
                 />
               </div>

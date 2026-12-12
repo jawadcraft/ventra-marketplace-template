@@ -22,7 +22,7 @@ const blank: Address = {
   city: "",
   state: "",
   postalCode: "",
-  country: "United States",
+  country: "Pakistan",
   phone: "",
   isDefault: false,
 };
@@ -158,7 +158,7 @@ export function AddressesPage() {
               label="Country"
               value={form.country}
               onChange={(e) => setForm({ ...form, country: e.target.value })}
-              options={["United States", "France", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((country) => ({ value: country, label: country }))}
+              options={["Pakistan", "United States", "France", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((country) => ({ value: country, label: country }))}
             />
             <TextField label="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} error={errors.phone} required />
           </div>

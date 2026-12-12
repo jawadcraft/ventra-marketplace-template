@@ -23,9 +23,9 @@ const tabs: Array<{ id: Mode; label: string; href: string }> = [
 ];
 
 const returns = [
-  { id: "RET-1044", order: "VT-2026-1084", customer: "Amara Whitfield", product: "Silk Column Dress", reason: "Size did not fit", amount: 420, status: "pending", date: "2026-12-06" },
-  { id: "RET-1043", order: "VT-2026-1076", customer: "Yuki Tanaka", product: "Linen Wrap Dress", reason: "Changed mind", amount: 295, status: "approved", date: "2026-12-02" },
-  { id: "RET-1038", order: "VT-2026-1052", customer: "Amara Whitfield", product: "Saddle Leather Tote", reason: "Stitching defect", amount: 380, status: "received", date: "2026-11-24" },
+  { id: "RET-1044", order: "VT-2026-1084", customer: "Ayesha Khan", product: "Silk Column Dress", reason: "Size did not fit", amount: 420, status: "pending", date: "2026-12-06" },
+  { id: "RET-1043", order: "VT-2026-1076", customer: "Yusra Tariq", product: "Linen Wrap Dress", reason: "Changed mind", amount: 295, status: "approved", date: "2026-12-02" },
+  { id: "RET-1038", order: "VT-2026-1052", customer: "Ayesha Khan", product: "Saddle Leather Tote", reason: "Stitching defect", amount: 380, status: "received", date: "2026-11-24" },
   { id: "RET-1032", order: "VT-2026-1021", customer: "Elena Rossi", product: "Sculpted Wool Coat", reason: "Not as described", amount: 680, status: "refunded", date: "2026-11-12" },
 ];
 

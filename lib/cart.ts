@@ -3,7 +3,7 @@ import { products } from "@/data/products";
 import { brands } from "@/data/brands";
 import { vendors } from "@/data/vendors";
 import { adminCoupons } from "@/data/admin";
-import { uid } from "./utils";
+import { currency, uid } from "./utils";
 
 export interface CartLine extends CartItem {
   product: (typeof products)[number];
@@ -64,7 +64,7 @@ export const validateCoupon = (code: string, subtotal: number): CouponResult => 
     return {
       valid: false,
       code: normalized,
-      message: `Spend $${coupon.minSpend} or more to use this code.`,
+      message: `Spend ${currency(coupon.minSpend)} or more to use this code.`,
       discount: 0,
     };
   }
@@ -80,7 +80,7 @@ export const validateCoupon = (code: string, subtotal: number): CouponResult => 
     message:
       coupon.type === "shipping"
         ? "Free shipping applied."
-        : `${coupon.type === "percent" ? `${coupon.value}% off` : `$${coupon.value} off`} applied.`,
+        : `${coupon.type === "percent" ? `${coupon.value}% off` : `${currency(coupon.value)} off`} applied.`,
     type: coupon.type,
     value: coupon.value,
     discount,

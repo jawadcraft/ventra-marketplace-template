@@ -222,8 +222,8 @@ export default function HomePage() {
               <span className="home-kinetic-overlay" aria-hidden />
               <div className="home-kinetic-content">
                 <span className="home-kinetic-tag">Maker spotlight</span>
-                <h3 className="home-kinetic-title">Inside Meridian House</h3>
-                <p className="home-kinetic-text">A Parisian edit of European ateliers, run by the people who choose every piece.</p>
+                <h3 className="home-kinetic-title">Inside Ravi Atelier House</h3>
+                <p className="home-kinetic-text">A Lahori edit of European ateliers, run by the people who choose every piece.</p>
                 <Link href="/store/meridian-house" className="home-kinetic-btn">Visit the store <ArrowRight size={11} /></Link>
               </div>
             </div>

@@ -22,14 +22,14 @@ const values = [
 ];
 
 const team = [
-  { name: "Camille Aubert", role: "Founder & buying desk", avatar: avatarImages[0] },
-  { name: "Maya Chen", role: "Editorial director", avatar: avatarImages[2] },
-  { name: "Noor Kapoor", role: "Maker partnerships", avatar: avatarImages[4] },
-  { name: "Jonas Weiss", role: "Marketplace engineering", avatar: avatarImages[1] },
+  { name: "Sana Malik", role: "Founder & buying desk", avatar: avatarImages[0] },
+  { name: "Mahira Yousaf", role: "Editorial director", avatar: avatarImages[2] },
+  { name: "Noor Fatima", role: "Maker partnerships", avatar: avatarImages[4] },
+  { name: "Hamza Siddiqui", role: "Marketplace engineering", avatar: avatarImages[1] },
 ];
 
 const timeline = [
-  { year: "2024", title: "A rail of clothes", text: "Camille starts selling unsold atelier pieces from a single rail in the 11th arrondissement." },
+  { year: "2024", title: "A rail of clothes", text: "Sana starts selling unsold atelier pieces from a single rail in Gulberg." },
   { year: "2025", title: "The first dozen", text: "Twelve makers agree to a shared standard: own your storefront, answer your customers, publish your policies." },
   { year: "2026", title: "VÉNTRA opens", text: "The marketplace launches with three experiences, one checkout and a simple promise: consider everything." },
 ];
@@ -57,7 +57,7 @@ export default function AboutPage() {
               <Image src={IMG.campaign4} alt="Independent fashion studio editorial" fill sizes="(max-width: 900px) 100vw, 45vw" className={styles.cover} priority />
               <figcaption>
                 <span>Fig. 01</span>
-                <span>The studio floor · Paris</span>
+                <span>The studio floor · Lahore</span>
               </figcaption>
             </figure>
           </div>
@@ -154,7 +154,7 @@ export default function AboutPage() {
         <div className="container">
           <div className={styles.sectionHead}>
             <div><span className={styles.sectionIndex}>05 / The people</span><h2 className={styles.sectionTitle}>Small team, <span>real names</span>.</h2></div>
-            <p className={styles.sectionNote}>San Francisco & Paris · Reachable at care@ventra.example.com</p>
+            <p className={styles.sectionNote}>Lahore & Karachi · Reachable at care@ventra.example.com</p>
           </div>
           <div className={styles.team}>
             {team.map((member) => (

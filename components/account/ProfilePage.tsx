@@ -11,12 +11,12 @@ import { AccountPageHead, Panel } from "./AccountUI";
 import styles from "./AccountForms.module.css";
 
 const initial = {
-  firstName: "Amara",
-  lastName: "Whitfield",
-  email: "amara.whitfield@example.com",
-  phone: "+1 (415) 555-0192",
-  city: "San Francisco",
-  country: "United States",
+  firstName: "Ayesha",
+  lastName: "Khan",
+  email: "ayesha.khan@example.pk",
+  phone: "+92 300 845 0192",
+  city: "Lahore",
+  country: "Pakistan",
   bio: "Collector of quiet objects. Linen, clay, brass, and anything that gets better with age.",
 };
 
@@ -70,7 +70,7 @@ export function ProfilePage() {
         <form onSubmit={save} className={styles.form} noValidate>
           <div className={styles.avatarRow}>
             <span className={styles.bigAvatar} style={photo ? { backgroundImage: `url(${photo})`, backgroundSize: "cover", color: "transparent" } : undefined}>
-              {initials || "AW"}
+              {initials || "AK"}
             </span>
             <div className={styles.avatarCopy}>
               <strong>{draft.firstName} {draft.lastName}</strong>
@@ -98,7 +98,7 @@ export function ProfilePage() {
               label="Country"
               value={draft.country}
               onChange={(e) => setDraft({ ...draft, country: e.target.value })}
-              options={["United States", "France", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((country) => ({ value: country, label: country }))}
+              options={["Pakistan", "United States", "France", "United Kingdom", "Denmark", "Italy", "Japan", "India", "Australia"].map((country) => ({ value: country, label: country }))}
             />
           </div>
           <TextareaField label="A note about you" hint="Optional. Visible only to you and our support team." value={draft.bio} onChange={(e) => setDraft({ ...draft, bio: e.target.value })} rows={3} />

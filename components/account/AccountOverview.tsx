@@ -29,7 +29,7 @@ import styles from "./AccountOverview.module.css";
 
 const notifications = [
   { id: 1, title: "Your Meridian order shipped", text: "Silk Column Dress is on its way.", time: "2h ago", icon: Truck },
-  { id: 2, title: "Norse Studio restocked", text: "The Alpaca Crew is back in Oat.", time: "Yesterday", icon: Sparkles },
+  { id: 2, title: "Karakoram Knit Studio restocked", text: "The Alpaca Crew is back in Oat.", time: "Yesterday", icon: Sparkles },
   { id: 3, title: "280 points added", text: "Order VT-2026-1071 was delivered.", time: "3d ago", icon: Gift },
 ];
 
@@ -59,8 +59,8 @@ export function AccountOverview() {
     <div className={styles.page}>
       <AccountPageHead
         kicker="Gold member · 2,840 points"
-        title={<>Good evening, <span className={styles.nameAccent}>Amara</span>.</>}
-        description={`Member since ${formatDate(currentCustomer.joinedAt, "long")} · San Francisco · ${allOrders.length} orders on record.`}
+        title={<>Good evening, <span className={styles.nameAccent}>Ayesha</span>.</>}
+        description={`Member since ${formatDate(currentCustomer.joinedAt, "long")} · Lahore · ${allOrders.length} orders on record.`}
         actions={
           <>
             <ButtonLink href="/shop" variant="outline" size="sm">Continue shopping</ButtonLink>

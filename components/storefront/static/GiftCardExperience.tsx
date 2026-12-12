@@ -30,7 +30,7 @@ export function GiftCardExperience() {
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     const next: Record<string, string> = {};
-    if (value < 25) next.amount = "The minimum is $25.";
+    if (value < 25) next.amount = "The minimum is " + currency(25) + ".";
     if (recipient.name.trim().length < 2) next.name = "Who is it for?";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient.email)) next.email = "A valid recipient email.";
     setErrors(next);
@@ -70,7 +70,7 @@ export function GiftCardExperience() {
           </div>
           <div className={styles.customRow}>
             <TextField label="Or a custom amount" type="number" min={25} value={custom} onChange={(event) => setCustom(event.target.value)} placeholder="25 – 1,000" error={errors.amount} />
-            <span className={styles.customHint}>Minimum $25 · Maximum $1,000</span>
+            <span className={styles.customHint}>Minimum {currency(25)} · Maximum {currency(1000)}</span>
           </div>
         </div>
 

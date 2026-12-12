@@ -108,7 +108,7 @@ export const collections: Collection[] = [
     id: "col_gifted",
     slug: "gifted-objects",
     name: "Gifted Objects",
-    description: "Small, beautiful, useful. All under $200.",
+    description: "Small, beautiful, useful. All under Rs 55,600.",
     editorial:
       "For the host, the friend, the person who has everything except a good pair of hoops. Wrapped in house paper on request.",
     productIds: bySlug(
@@ -140,7 +140,7 @@ export const collections: Collection[] = [
   {
     id: "col_under150",
     slug: "under-150",
-    name: "Under $150",
+    name: "Under Rs 41,700",
     description: "The entry point to a well-made life.",
     editorial:
       "Good design does not need a ceremony. A card case, a balm, a mug set, a scarf. All under one hundred and fifty dollars.",

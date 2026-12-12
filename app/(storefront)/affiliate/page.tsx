@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, BadgeCheck, Banknote, Link2, Percent, Users } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Primitives";
+import { currency } from "@/lib/utils";
 import { AffiliateForm } from "@/components/storefront/static/AffiliateForm";
 import styles from "./page.module.css";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 const steps = [
   { icon: Users, title: "Apply", text: "Tell us where you write, post or send. Any size audience is considered, quality first." },
   { icon: Link2, title: "Share your link", text: "Product, brand or collection links, with a dashboard for clicks and earnings." },
-  { icon: Banknote, title: "Get paid", text: "30-day cookie, monthly payouts from $50, no minimum audience." },
+  { icon: Banknote, title: "Get paid", text: "30-day cookie, monthly payouts from " + currency(50) + ", no minimum audience." },
 ];
 
 const tiers = [
@@ -71,7 +72,7 @@ export default function AffiliatePage() {
                 </div>
               ))}
             </div>
-            <p className={styles.small}>Commission is on the product value, excluding shipping and tax. Returns reverse it. Payouts monthly via PayPal or bank transfer, from $50.</p>
+            <p className={styles.small}>Commission is on the product value, excluding shipping and tax. Returns reverse it. Payouts monthly via PayPal or bank transfer, from {currency(50)}.</p>
           </div>
           <div className={styles.formCard}>
             <span className={styles.index}>03 / Apply</span>

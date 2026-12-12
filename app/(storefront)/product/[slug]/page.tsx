@@ -61,7 +61,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
     offers: {
       "@type": "Offer",
       price: product.price,
-      priceCurrency: "USD",
+      priceCurrency: "PKR",
       availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: vendor?.name },
     },

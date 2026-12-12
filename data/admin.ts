@@ -12,15 +12,15 @@ import { orders } from "./orders";
 import { vendors } from "./vendors";
 
 export const activities: ActivityEntry[] = [
-  { id: "act_01", actor: "Meridian House", action: "submitted a new product", target: "Sculpted Wool Coat", at: "2026-12-10T09:42:00", kind: "product" },
-  { id: "act_02", actor: "System", action: "processed payout batch", target: "12 vendors · $86,420", at: "2026-12-10T08:15:00", kind: "finance" },
+  { id: "act_01", actor: "Ravi Atelier House", action: "submitted a new product", target: "Sculpted Wool Coat", at: "2026-12-10T09:42:00", kind: "product" },
+  { id: "act_02", actor: "System", action: "processed payout batch", target: "12 vendors · Rs 24.0M", at: "2026-12-10T08:15:00", kind: "finance" },
   { id: "act_03", actor: "Zari House", action: "applied for brand verification", target: "Zari House", at: "2026-12-09T17:20:00", kind: "brand" },
-  { id: "act_04", actor: "Nadia Petrov", action: "account flagged for review", target: "CUS-1042", at: "2026-12-09T15:04:00", kind: "security" },
-  { id: "act_05", actor: "Kestrel Sound", action: "updated inventory", target: "Walnut Turntable", at: "2026-12-09T12:38:00", kind: "vendor" },
-  { id: "act_06", actor: "Amara Whitfield", action: "placed an order", target: "VT-2026-1084", at: "2026-12-09T11:02:00", kind: "order" },
+  { id: "act_04", actor: "Nadia Parvez", action: "account flagged for review", target: "CUS-1042", at: "2026-12-09T15:04:00", kind: "security" },
+  { id: "act_05", actor: "Sonic Karachi Audio", action: "updated inventory", target: "Walnut Turntable", at: "2026-12-09T12:38:00", kind: "vendor" },
+  { id: "act_06", actor: "Ayesha Khan", action: "placed an order", target: "VT-2026-1084", at: "2026-12-09T11:02:00", kind: "order" },
   { id: "act_07", actor: "Admin", action: "approved brand", target: "Quiet Form", at: "2026-12-08T16:45:00", kind: "brand" },
   { id: "act_08", actor: "System", action: "flagged a review", target: "REV-1082", at: "2026-12-08T10:12:00", kind: "product" },
-  { id: "act_09", actor: "Arno Footwear", action: "requested a payout", target: "$4,280.00", at: "2026-12-08T09:05:00", kind: "finance" },
+  { id: "act_09", actor: "Khyber Footwear Co.", action: "requested a payout", target: "Rs 1.19M", at: "2026-12-08T09:05:00", kind: "finance" },
   { id: "act_10", actor: "Admin", action: "suspended an account", target: "CUS-0988", at: "2026-12-07T18:30:00", kind: "security" },
 ];
 
@@ -75,7 +75,7 @@ export const brandApplications: BrandApplication[] = [
   {
     id: "bap_01",
     brandName: "Maren & Loom",
-    vendorName: "Norse Studio",
+    vendorName: "Karakoram Knit Studio",
     category: "Home & Living",
     submittedAt: "2026-12-07",
     status: "pending",
@@ -84,7 +84,7 @@ export const brandApplications: BrandApplication[] = [
   {
     id: "bap_02",
     brandName: "Sable Noir",
-    vendorName: "Meridian House",
+    vendorName: "Ravi Atelier House",
     category: "Accessories",
     submittedAt: "2026-12-03",
     status: "pending",
@@ -93,7 +93,7 @@ export const brandApplications: BrandApplication[] = [
   {
     id: "bap_03",
     brandName: "Kiln & Field",
-    vendorName: "Objet Ivoire",
+    vendorName: "Indus Kiln & Object",
     category: "Home & Living",
     submittedAt: "2026-11-27",
     status: "pending",
@@ -132,18 +132,18 @@ export const transactions: Payment[] = orders.map((order, index) => ({
 }));
 
 export const supportTickets: SupportTicket[] = [
-  { id: "TCK-2041", subject: "Order arrived with a broken vase", customerName: "Anna Fischer", category: "Damaged item", status: "open", priority: "high", createdAt: "2026-12-10", messages: 3 },
-  { id: "TCK-2038", subject: "Where is my payout?", customerName: "Norse Studio", category: "Vendor finance", status: "waiting", priority: "high", createdAt: "2026-12-09", messages: 5 },
-  { id: "TCK-2035", subject: "Cannot update my default address", customerName: "Jonah Reed", category: "Account", status: "open", priority: "normal", createdAt: "2026-12-09", messages: 2 },
+  { id: "TCK-2041", subject: "Order arrived with a broken vase", customerName: "Amina Farooq", category: "Damaged item", status: "open", priority: "high", createdAt: "2026-12-10", messages: 3 },
+  { id: "TCK-2038", subject: "Where is my payout?", customerName: "Karakoram Knit Studio", category: "Vendor finance", status: "waiting", priority: "high", createdAt: "2026-12-09", messages: 5 },
+  { id: "TCK-2035", subject: "Cannot update my default address", customerName: "Junaid Rehman", category: "Account", status: "open", priority: "normal", createdAt: "2026-12-09", messages: 2 },
   { id: "TCK-2031", subject: "Return label not received", customerName: "Priya Nair", category: "Returns", status: "resolved", priority: "normal", createdAt: "2026-12-07", messages: 6 },
   { id: "TCK-2028", subject: "Product listing rejected without reason", customerName: "Zari House", category: "Vendor products", status: "waiting", priority: "normal", createdAt: "2026-12-06", messages: 4 },
-  { id: "TCK-2022", subject: "Gift card balance missing", customerName: "Owen Price", category: "Gift cards", status: "resolved", priority: "low", createdAt: "2026-12-04", messages: 3 },
+  { id: "TCK-2022", subject: "Gift card balance missing", customerName: "Owais Pervaiz", category: "Gift cards", status: "resolved", priority: "low", createdAt: "2026-12-04", messages: 3 },
 ];
 
 export const adminNotifications: Notification[] = [
   { id: "ntf_a1", title: "New vendor application", body: "Maison Solene submitted an application for Beauty & Care.", createdAt: "2026-12-10T08:40:00", read: false, kind: "vendor" },
-  { id: "ntf_a2", title: "Payout batch ready", body: "12 vendor payouts totalling $86,420 are awaiting approval.", createdAt: "2026-12-10T08:15:00", read: false, kind: "admin" },
-  { id: "ntf_a3", title: "Product awaiting moderation", body: "Sculpted Wool Coat was submitted by Meridian House.", createdAt: "2026-12-09T17:42:00", read: false, kind: "marketplace" },
+  { id: "ntf_a2", title: "Payout batch ready", body: "12 vendor payouts totalling Rs 24.0M are awaiting approval.", createdAt: "2026-12-10T08:15:00", read: false, kind: "admin" },
+  { id: "ntf_a3", title: "Product awaiting moderation", body: "Sculpted Wool Coat was submitted by Ravi Atelier House.", createdAt: "2026-12-09T17:42:00", read: false, kind: "marketplace" },
   { id: "ntf_a4", title: "Chargeback opened", body: "Order VT-2026-1033 has a chargeback under review.", createdAt: "2026-12-09T14:10:00", read: true, kind: "admin" },
   { id: "ntf_a5", title: "High-priority support ticket", body: "TCK-2041 needs a response within 4 hours.", createdAt: "2026-12-09T11:30:00", read: true, kind: "admin" },
 ];
@@ -156,9 +156,9 @@ export const productApprovals = [
 
 export const returnRequests = [
   { id: "RET-1042", orderNumber: "VT-2026-1068", customer: "Priya Nair", vendor: "Zari House", reason: "Size did not fit", amount: 470, status: "pending" as const, requestedAt: "2026-12-02" },
-  { id: "RET-1041", orderNumber: "VT-2026-1029", customer: "Elena Rossi", vendor: "Arno Footwear", reason: "Item damaged in transit", amount: 320, status: "approved" as const, requestedAt: "2026-11-29" },
-  { id: "RET-1039", orderNumber: "VT-2026-1018", customer: "Marcus Bell", vendor: "Fieldnote Atelier", reason: "Changed mind", amount: 95, status: "received" as const, requestedAt: "2026-11-26" },
-  { id: "RET-1036", orderNumber: "VT-2026-1007", customer: "Yuki Tanaka", vendor: "Objet Ivoire", reason: "Not as described", amount: 120, status: "refunded" as const, requestedAt: "2026-11-20" },
+  { id: "RET-1041", orderNumber: "VT-2026-1029", customer: "Elena Rossi", vendor: "Khyber Footwear Co.", reason: "Item damaged in transit", amount: 320, status: "approved" as const, requestedAt: "2026-11-29" },
+  { id: "RET-1039", orderNumber: "VT-2026-1018", customer: "Murtaza Bilal", vendor: "Chappal & Hide", reason: "Changed mind", amount: 95, status: "received" as const, requestedAt: "2026-11-26" },
+  { id: "RET-1036", orderNumber: "VT-2026-1007", customer: "Yusra Tariq", vendor: "Indus Kiln & Object", reason: "Not as described", amount: 120, status: "refunded" as const, requestedAt: "2026-11-20" },
 ];
 
 export const roles = [

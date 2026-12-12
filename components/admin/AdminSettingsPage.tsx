@@ -22,8 +22,8 @@ const sections: Record<string, Section> = {
       { id: "marketName", label: "Marketplace name", type: "text", value: "VÉNTRA" },
       { id: "supportEmail", label: "Support email", type: "email", value: "care@ventra.example.com" },
       { id: "legalName", label: "Legal entity", type: "text", value: "VÉNTRA Marketplace SAS" },
-      { id: "currency", label: "Base currency", type: "select", value: "USD", options: ["USD", "EUR", "GBP"] },
-      { id: "timezone", label: "Time zone", type: "select", value: "Europe/Paris", options: ["Europe/Paris", "America/New_York", "America/Los_Angeles", "Asia/Tokyo"] },
+      { id: "currency", label: "Base currency", type: "select", value: "PKR", options: ["PKR", "USD", "EUR"] },
+      { id: "timezone", label: "Time zone", type: "select", value: "Asia/Karachi", options: ["Asia/Karachi", "America/New_York", "America/Los_Angeles", "Asia/Tokyo"] },
       { id: "locale", label: "Default language", type: "select", value: "English (US)", options: ["English (US)", "Français", "Deutsch", "日本語"] },
     ],
     toggles: [
@@ -151,7 +151,7 @@ const commissionRates = [
 ];
 
 const zones = [
-  ["United States", "DHL Express", "3–5 days", "$12"],
+  ["Pakistan", "DHL Express", "3–5 days", "$12"],
   ["Europe", "UPS", "5–8 days", "$24"],
   ["United Kingdom", "DHL Express", "4–6 days", "$20"],
   ["Asia / Pacific", "FedEx", "7–12 days", "$32"],

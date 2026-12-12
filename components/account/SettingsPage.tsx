@@ -127,7 +127,7 @@ export function SettingsPage() {
       <Panel title="Regional" description="The demo runs in a single locale.">
         <div className={styles.settingRow}>
           <div className={styles.settingCopy}><strong>Currency</strong><span>Prices are displayed in US dollars.</span></div>
-          <span className={styles.metaLine}>USD · $</span>
+          <span className={styles.metaLine}>PKR · Rs</span>
         </div>
         <div className={styles.settingRow}>
           <div className={styles.settingCopy}><strong>Language</strong><span>The marketplace is written in English.</span></div>

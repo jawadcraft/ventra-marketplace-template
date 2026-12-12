@@ -124,7 +124,7 @@ export function CartPage() {
                   <span>{group.vendorName}</span>
                 </div>
                 <span className={styles.vendorShipping}>
-                  {group.shipping === 0 ? "Complimentary shipping" : `Shipping ${currency(group.shipping)} · free over $150`}
+                  {group.shipping === 0 ? "Complimentary shipping" : `Shipping ${currency(group.shipping)} · free over ${currency(150)}`}
                 </span>
               </div>
 

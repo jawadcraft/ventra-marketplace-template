@@ -33,7 +33,7 @@ const seedHistory: StockEntry[] = [
   { id: "sh_1", productId: "prd_silk-column-dress", productName: "Silk Column Dress", date: "2026-12-08", delta: 12, reason: "Restock", note: "Atelier delivery, 12 units" },
   { id: "sh_2", productId: "prd_sculpted-wool-coat", productName: "Sculpted Wool Coat", date: "2026-12-06", delta: -2, reason: "Order fulfilled", note: "VT-2026-1084" },
   { id: "sh_3", productId: "prd_merino-rollneck", productName: "Merino Rollneck", date: "2026-12-04", delta: -4, reason: "Order fulfilled", note: "VT-2026-1079" },
-  { id: "sh_4", productId: "prd_alpaca-crew-sweater", productName: "Alpaca Crew Sweater", date: "2026-12-02", delta: 8, reason: "Restock", note: "Norse Studio transfer" },
+  { id: "sh_4", productId: "prd_alpaca-crew-sweater", productName: "Alpaca Crew Sweater", date: "2026-12-02", delta: 8, reason: "Restock", note: "Karakoram Knit Studio transfer" },
   { id: "sh_5", productId: "prd_structured-wool-blazer", productName: "Structured Wool Blazer", date: "2026-11-29", delta: -1, reason: "Manual adjustment", note: "Sample pulled for press" },
 ];
 

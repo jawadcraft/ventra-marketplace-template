@@ -67,7 +67,7 @@ export function VendorCustomersPage() {
 
   return (
     <div className={styles.page}>
-      <VendorPageHead kicker="Growth · Customers" title="Your customers" description="Everyone who has bought from Meridian House, and what they are worth over time." chips={[`${rows.length} customers`, "Repeat rate 38%", "Avg. LTV $412"]} />
+      <VendorPageHead kicker="Growth · Customers" title="Your customers" description="Everyone who has bought from Ravi Atelier House, and what they are worth over time." chips={[`${rows.length} customers`, "Repeat rate 38%", "Avg. LTV $412"]} />
       <div className={styles.kpis}>
         <VendorKpi label="Customers" value={rows.length} hint="All time" icon={<Users size={14} />} />
         <VendorKpi label="Repeat customers" value="38%" delta="+4.2%" hint="vs last quarter" icon={<TrendingUp size={14} />} />
@@ -161,7 +161,7 @@ export function VendorAnalyticsPage() {
   const top = [...products].sort((a, b) => b.soldCount - a.soldCount).slice(0, 5);
   return (
     <div className={styles.page}>
-      <VendorPageHead kicker="Workspace · Analytics" title="Analytics" description="Traffic, conversion and the pieces doing the work. Last 90 days." chips={["Meridian House", "Updated daily", "UTC+1"]} />
+      <VendorPageHead kicker="Workspace · Analytics" title="Analytics" description="Traffic, conversion and the pieces doing the work. Last 90 days." chips={["Ravi Atelier House", "Updated daily", "UTC+1"]} />
       <div className={styles.kpis}>
         <VendorKpi label="Store visitors" value="12,480" delta="+14.2%" hint="90 days" icon={<Users size={14} />} />
         <VendorKpi label="Conversion rate" value="3.8%" delta="+0.4pt" hint="Industry avg 2.1%" icon={<TrendingUp size={14} />} />
@@ -182,7 +182,7 @@ export function VendorAnalyticsPage() {
         </VendorPanel>
       </div>
       <div className={styles.twoCol}>
-        <VendorPanel index="03" title="Revenue by category" description="Meridian House, this quarter.">
+        <VendorPanel index="03" title="Revenue by category" description="Ravi Atelier House, this quarter.">
           <CategoryBars data={categoryPerformance} height={250} />
         </VendorPanel>
         <VendorPanel index="04" title="Top products" description="By units sold." flush>
@@ -210,7 +210,7 @@ const announcements = [
   { id: "a1", tag: "Operations", title: "Holiday cut-off is December 18", body: "Orders shipped after December 18 may arrive after the holidays. Update your processing time in store settings before then.", date: "Dec 9, 2026" },
   { id: "a2", tag: "Finance", title: "December payout runs on the 15th", body: "The next batch includes November earnings. Requests received after 12:00 PT will roll to January.", date: "Dec 6, 2026" },
   { id: "a3", tag: "Product", first: true, title: "New: variant-level inventory history", body: "Every adjustment now records the variant, reason and actor. Find it in Inventory → History.", date: "Dec 2, 2026" },
-  { id: "a4", tag: "Community", title: "Winter market · December 14", body: "The Paris maker market runs in the courtyard at 18 Rue de Turenne. Vendors can reserve a table until the 12th.", date: "Nov 28, 2026" },
+  { id: "a4", tag: "Community", title: "Winter market · December 14", body: "The Lahore maker market runs in the courtyard at 18 Rue de Turenne. Vendors can reserve a table until the 12th.", date: "Nov 28, 2026" },
 ];
 
 export function VendorAnnouncementsPage() {
@@ -240,13 +240,13 @@ export function VendorAnnouncementsPage() {
    ============================================================ */
 
 const profileSeed = {
-  name: "Meridian House",
-  owner: "Camille Aubert",
+  name: "Ravi Atelier House",
+  owner: "Sana Malik",
   email: "camille@meridianhouse.com",
   phone: "+33 1 42 60 18 22",
-  location: "Paris, France",
-  tagline: "A Parisian edit of modern ateliers.",
-  story: "Meridian House began as a single rail of unsold atelier pieces in 2016. Today it represents six independent labels, but the method has not changed: wear everything first, buy only what survives a season, and tell the maker's story plainly.",
+  location: "Lahore, Pakistan",
+  tagline: "A Lahori edit of modern ateliers.",
+  story: "Ravi Atelier House began as a single rail of unsold atelier pieces in 2016. Today it represents six independent labels, but the method has not changed: wear everything first, buy only what survives a season, and tell the maker's story plainly.",
 };
 
 export function VendorProfilePage() {
@@ -323,7 +323,7 @@ export function VendorSettingsPage() {
 
   return (
     <div className={styles.page}>
-      <VendorPageHead kicker="Account · Settings" title="Vendor settings" description="How the workspace behaves, and when it reaches you." chips={["Meridian House", "Workspace preferences"]} />
+      <VendorPageHead kicker="Account · Settings" title="Vendor settings" description="How the workspace behaves, and when it reaches you." chips={["Ravi Atelier House", "Workspace preferences"]} />
       <div className={styles.twoCol}>
         <VendorPanel index="01" title="Notifications">
           <div className={styles.toggleList}>

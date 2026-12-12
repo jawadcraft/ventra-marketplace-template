@@ -11,7 +11,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
       <DashboardShell
       variant="account"
       avatarHref="/account/profile"
-      avatarInitials="AW"
+      avatarInitials="AK"
       brand={
         <Link href="/" className={styles.brand}>
           <span className={styles.brandMark}>V</span>
@@ -21,7 +21,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
           </span>
         </Link>
       }
-      topbarTitle={<span className={styles.topTitle}>Account <span>· Amara Whitfield</span></span>}
+      topbarTitle={<span className={styles.topTitle}>Account <span>· Ayesha Khan</span></span>}
       topbarRight={
         <Link href="/account/notifications" className={styles.topIcon} aria-label="Notifications">
           <Bell size={16} strokeWidth={1.7} />

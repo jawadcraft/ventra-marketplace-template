@@ -46,7 +46,7 @@ export default function ContactPage() {
           </div>
           <div className={styles.infoCard}>
             <Phone size={16} />
-            <div><span>Phone · Mon–Fri</span><a href="tel:+14155550180">+1 415 555 0180</a></div>
+            <div><span>Phone · Mon–Fri</span><a href="tel:+924235770180">+92 42 3577 0180</a></div>
           </div>
           <div className={styles.infoCard}>
             <MessageSquare size={16} />
@@ -54,18 +54,18 @@ export default function ContactPage() {
           </div>
           <div className={styles.infoCard}>
             <Clock size={16} />
-            <div><span>Hours</span><p>6am–6pm PT · Monday to Friday<br />Weekend email is answered Monday.</p></div>
+            <div><span>Hours</span><p>10am–7pm PKT · Monday to Friday<br />Weekend email is answered Monday.</p></div>
           </div>
 
           <div className={styles.addresses}>
-            <span><MapPin size={13} /> Paris · 18 Rue de Turenne, 75004</span>
-            <span><MapPin size={13} /> San Francisco · 88 Bluxome St, CA 94107</span>
+            <span><MapPin size={13} /> Lahore · House 24, Street 12, DHA Phase 5</span>
+            <span><MapPin size={13} /> Islamabad · Office 7, F-7 Markaz</span>
           </div>
 
           <figure className={styles.mapCard}>
-            <Image src={IMG.campaign2} alt="VÉNTRA storefront in Paris" fill sizes="320px" className={styles.mapImage} />
+            <Image src={IMG.campaign2} alt="VÉNTRA storefront in Lahore" fill sizes="320px" className={styles.mapImage} />
             <span className={styles.mapShade} aria-hidden />
-            <figcaption><span>Visit the studio</span><span>By appointment · Paris</span></figcaption>
+            <figcaption><span>Visit the studio</span><span>By appointment · Lahore</span></figcaption>
           </figure>
 
           <div className={styles.quickLinks}>

@@ -78,14 +78,14 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.announcement}>
         <span className="sr-only">
-          Complimentary shipping on orders over $150. 30-day considered returns. New makers every week.
+          Complimentary shipping on orders over {currency(150)}. 30-day considered returns. New makers every week.
         </span>
         <div className={styles.announcementInner} aria-hidden>
           <div className={styles.ticker}>
             <div className="marquee-track" data-speed="slow">
               {[0, 1].map((copy) => (
                 <span className={styles.tickerGroup} key={copy}>
-                  <span>Complimentary shipping over $150</span>
+                  <span>Complimentary shipping over {currency(150)}</span>
                   <span className={styles.tickerDot}>✦</span>
                   <span>New makers every week</span>
                   <span className={styles.tickerDot}>✦</span>
@@ -107,7 +107,7 @@ export function Header() {
       <div className={styles.barWrap} onMouseLeave={() => setMegaOpen(false)}>
         <div className={`container ${styles.bar}`}>
           <Link href="/" className={styles.brand} aria-label="VÉNTRA home">
-            <span className={styles.brandMark} aria-hidden>V</span>
+            <span className={styles.brandMark} aria-hidden><Image src={IMG.logoVentra} alt="" width={30} height={30} className={styles.brandLogo} /></span>
             <span className={styles.wordmark}>VÉNTRA</span>
           </Link>
 
@@ -408,8 +408,8 @@ export function Header() {
       <Drawer open={accountOpen} onClose={() => setAccountOpen(false)} title="Your VÉNTRA" width="sm">
         <div className={styles.accountPanel}>
           <div className={styles.accountHead}>
-            <span className={styles.accountAvatar}>AW</span>
-            <div><strong>Amara Whitfield</strong><span>amara.whitfield@example.com</span><span className={styles.accountTier}>Gold member · 2,840 points</span></div>
+            <span className={styles.accountAvatar}>AK</span>
+            <div><strong>Ayesha Khan</strong><span>ayesha.khan@example.pk</span><span className={styles.accountTier}>Gold member · 2,840 points</span></div>
           </div>
 
           <div className={styles.accountLinks}>
@@ -429,7 +429,7 @@ export function Header() {
           <div className={styles.dashboardSwitch}>
             <span className={styles.drawerSectionTitle}>Switch dashboard</span>
             <Link href="/account" onClick={() => setAccountOpen(false)} className={styles.dashboardCard}><UserRound size={15} /><span><strong>Customer</strong><span>Shopping & account</span></span><ArrowRight size={11} /></Link>
-            <Link href="/vendor-dashboard" onClick={() => setAccountOpen(false)} className={styles.dashboardCard}><Store size={15} /><span><strong>Vendor</strong><span>Meridian House workspace</span></span><ArrowRight size={11} /></Link>
+            <Link href="/vendor-dashboard" onClick={() => setAccountOpen(false)} className={styles.dashboardCard}><Store size={15} /><span><strong>Vendor</strong><span>Ravi Atelier House workspace</span></span><ArrowRight size={11} /></Link>
             <Link href="/admin" onClick={() => setAccountOpen(false)} className={styles.dashboardCard}><ShieldCheck size={15} /><span><strong>Administrator</strong><span>Marketplace console</span></span><ArrowRight size={11} /></Link>
           </div>
 

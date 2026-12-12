@@ -24,13 +24,13 @@ export const policies: Record<string, PolicyDoc> = {
       {
         id: "rates",
         title: "Rates",
-        body: ["Shipping is calculated per vendor at checkout. Standard tracked delivery is $12, and complimentary on vendor subtotals over $150. Express options appear when the vendor offers them."],
+        body: ["Shipping is calculated per vendor at checkout. Standard tracked delivery is Rs 3,336, and complimentary on vendor subtotals over Rs 41,700. Express options appear when the vendor offers them."],
         list: [
-          "United States · 3–5 business days · $12",
-          "Europe · 5–8 business days · $24",
-          "United Kingdom · 4–6 business days · $20",
-          "Asia / Pacific · 7–12 business days · $32",
-          "Rest of world · 10–18 business days · $18",
+          "Lahore · 1–2 business days · Rs 2,224",
+          "Karachi · 2–3 business days · Rs 3,336",
+          "Islamabad · 2–3 business days · Rs 3,336",
+          "Rest of Pakistan · 3–5 business days · Rs 4,170",
+          "International · 7–12 business days · Rs 8,896",
         ],
       },
       {
@@ -172,7 +172,7 @@ export const policies: Record<string, PolicyDoc> = {
       {
         id: "pricing",
         title: "Pricing & payments",
-        body: ["Prices are set by vendors and shown in USD with applicable tax at checkout. A payment is authorised when you place an order and captured when the vendor accepts it. If an item is mispriced, the vendor may cancel and refund in full."],
+        body: ["Prices are set by vendors and shown in PKR with applicable tax at checkout. A payment is authorised when you place an order and captured when the vendor accepts it. If an item is mispriced, the vendor may cancel and refund in full."],
       },
       {
         id: "returns",

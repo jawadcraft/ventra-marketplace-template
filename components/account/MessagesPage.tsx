@@ -12,22 +12,22 @@ interface Thread { id: string; name: string; role: string; initials: string; unr
 
 const seed: Thread[] = [
   {
-    id: "t1", name: "Meridian House", role: "Vendor · Paris", initials: "MH", unread: 1, last: "2h ago",
+    id: "t1", name: "Ravi Atelier House", role: "Vendor · Lahore", initials: "RA", unread: 1, last: "2h ago",
     messages: [
-      { id: "m1", from: "them", text: "Bonjour Amara, the Silk Column Dress has left our studio. You should have the tracking by now.", time: "10:12" },
+      { id: "m1", from: "them", text: "Assalam o Alaikum Ayesha, the Silk Column Dress has left our studio. You should have the tracking by now.", time: "10:12" },
       { id: "m2", from: "me", text: "Thank you. Is the ivory as warm in person as it looks online?", time: "10:30" },
       { id: "m3", from: "them", text: "Warmer. It is a sandwashed silk, so it catches light rather than reflecting it. We think you will be pleased.", time: "10:42" },
-      { id: "m4", from: "them", text: "One more thing: the signet from Calder & Stone ships separately, directly from London.", time: "10:43" },
+      { id: "m4", from: "them", text: "One more thing: the signet from Mehr & Stone Jewellers ships separately, directly from London.", time: "10:43" },
     ],
   },
   {
-    id: "t2", name: "Norse Studio", role: "Vendor · Copenhagen", initials: "NS", unread: 1, last: "Yesterday",
+    id: "t2", name: "Karakoram Knit Studio", role: "Vendor · Copenhagen", initials: "NS", unread: 1, last: "Yesterday",
     messages: [
       { id: "m1", from: "them", text: "The Alpaca Crew is back in Oat. We saved a small in your size for 24 hours.", time: "16:02" },
     ],
   },
   {
-    id: "t3", name: "Calder & Stone", role: "Vendor · London", initials: "CS", unread: 0, last: "3d ago",
+    id: "t3", name: "Mehr & Stone Jewellers", role: "Vendor · London", initials: "CS", unread: 0, last: "3d ago",
     messages: [
       { id: "m1", from: "me", text: "Could the signet be resized from a 7 to a 6.5?", time: "09:15" },
       { id: "m2", from: "them", text: "Of course. Send it back with the repair card and we will turn it around in five days, no charge.", time: "11:44" },
@@ -41,7 +41,7 @@ const seed: Thread[] = [
     ],
   },
   {
-    id: "t5", name: "Kestrel Sound", role: "Vendor · Berlin", initials: "KS", unread: 0, last: "2w ago",
+    id: "t5", name: "Sonic Karachi Audio", role: "Vendor · Berlin", initials: "KS", unread: 0, last: "2w ago",
     messages: [
       { id: "m1", from: "them", text: "The replacement ear pads for your Studio Headphones are in the post. No charge, as promised.", time: "08:05" },
     ],

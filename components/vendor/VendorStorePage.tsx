@@ -23,8 +23,8 @@ const meta: Record<Mode, { title: string; kicker: string; description: string }>
 };
 
 const initial = {
-  name: "Meridian House",
-  tagline: "A Parisian edit of modern ateliers.",
+  name: "Ravi Atelier House",
+  tagline: "A Lahori edit of modern ateliers.",
   description: "A curated house for European ready-to-wear, eyewear and tailoring, assembled by a small team on the Rue de Turenne.",
   email: "hello@meridianhouse.com",
   phone: "+33 1 42 60 18 22",
@@ -37,8 +37,8 @@ const initial = {
   returns: "30-day returns on unworn pieces in original packaging. Made-to-order and engraved items are final sale.",
   privacy: "Customer details are used only to fulfil orders and are never resold.",
   slug: "meridian-house",
-  metaTitle: "Meridian House · Modern European ateliers · VÉNTRA",
-  metaDescription: "Shop Meridian House on VÉNTRA: a Parisian edit of ready-to-wear, eyewear and tailoring from independent European ateliers.",
+  metaTitle: "Ravi Atelier House · Modern European ateliers · VÉNTRA",
+  metaDescription: "Shop Ravi Atelier House on VÉNTRA: a Lahori edit of ready-to-wear, eyewear and tailoring from independent European ateliers.",
 };
 
 const banners = [
@@ -79,7 +79,7 @@ export function VendorStorePage({ mode }: { mode: Mode }) {
         kicker={entry.kicker}
         title={entry.title}
         description={entry.description}
-        chips={["Meridian House", "Store verified", "Paris, France"]}
+        chips={["Ravi Atelier House", "Store verified", "Lahore, Pakistan"]}
         actions={<Button variant="outline" size="sm" onClick={() => save("Store")}><Check size={13} /> Save changes</Button>}
       />
 
@@ -111,7 +111,7 @@ export function VendorStorePage({ mode }: { mode: Mode }) {
             <div className={styles.storeInfo}>
               <h2>{draft.name}</h2>
               <p>{draft.tagline}</p>
-              <div className={styles.storeMeta}><span>Paris, France</span><span>4.8 rating</span><span>12% commission</span></div>
+              <div className={styles.storeMeta}><span>Lahore, Pakistan</span><span>4.8 rating</span><span>12% commission</span></div>
             </div>
           </div>
 

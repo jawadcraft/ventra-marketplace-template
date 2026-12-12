@@ -20,7 +20,7 @@ const seed: Ticket[] = [
     id: "TCK-2041", subject: "Order arrived with a broken vase", category: "Damaged item", status: "open", date: "Dec 9, 2026",
     messages: [
       { from: "me", text: "The Crater Vase arrived cracked at the base. I have photos. The packaging was actually very good, so I think it happened before shipping.", time: "Dec 9, 10:12" },
-      { from: "support", text: "I am sorry about that. I have opened a damage claim with Objet Ivoire and reserved the last Oat vase for you. Could you reply with the photos?", time: "Dec 9, 12:04" },
+      { from: "support", text: "I am sorry about that. I have opened a damage claim with Indus Kiln & Object and reserved the last Oat vase for you. Could you reply with the photos?", time: "Dec 9, 12:04" },
     ],
   },
   {
@@ -79,7 +79,7 @@ export function SupportPage() {
       <AccountPageHead
         kicker="Details · help"
         title="Support"
-        description="Real people, based in San Francisco and Paris. Most answers land within a business day."
+        description="Real people, based in Lahore and Karachi. Most answers land within a business day."
         actions={<Button size="sm" onClick={() => setOpen(true)}><Plus size={13} /> New ticket</Button>}
       />
 

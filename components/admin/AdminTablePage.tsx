@@ -401,11 +401,11 @@ const buildConfig = (mode: string): Config => {
         columns: [{ label: "Method" }, { label: "Carrier" }, { label: "Zone" }, { label: "Rate", align: "right" }, { label: "Transit" }, { label: "Status" }],
         primary: { label: "Add shipping rate" },
         rows: [
-          { id: "sh1", search: "standard dhl domestic", status: "active", cells: [strong("Standard tracked"), muted("DHL Express"), muted("United States"), money(12), mono("3–5 days"), <AdminStatus key="s" status="active" />] },
-          { id: "sh2", search: "express dhl domestic", status: "active", cells: [strong("Express"), muted("DHL Express"), muted("United States"), money(18), mono("1–2 days"), <AdminStatus key="s" status="active" />] },
+          { id: "sh1", search: "standard dhl domestic", status: "active", cells: [strong("Standard tracked"), muted("DHL Express"), muted("Pakistan"), money(12), mono("3–5 days"), <AdminStatus key="s" status="active" />] },
+          { id: "sh2", search: "express dhl domestic", status: "active", cells: [strong("Express"), muted("DHL Express"), muted("Pakistan"), money(18), mono("1–2 days"), <AdminStatus key="s" status="active" />] },
           { id: "sh3", search: "international ups", status: "active", cells: [strong("International tracked"), muted("UPS"), muted("Europe"), money(24), mono("5–8 days"), <AdminStatus key="s" status="active" />] },
           { id: "sh4", search: "international row", status: "pending", cells: [strong("Rest of world"), muted("FedEx"), muted("Asia / Pacific"), money(32), mono("7–12 days"), <AdminStatus key="s" status="pending" />] },
-          { id: "sh5", search: "local pickup", status: "draft", cells: [strong("Studio pickup"), muted("Vendor"), muted("Paris"), money(0), mono("Same day"), <AdminStatus key="s" status="draft" />] },
+          { id: "sh5", search: "local pickup", status: "draft", cells: [strong("Studio pickup"), muted("Vendor"), muted("Lahore"), money(0), mono("Same day"), <AdminStatus key="s" status="draft" />] },
         ],
       };
     case "tracking":
@@ -493,7 +493,7 @@ const buildConfig = (mode: string): Config => {
           { id: "b1", search: "hero winter", status: "active", cells: [strong("Winter Edition hero"), muted("Homepage · hero slide 1"), mono("Nov 15 – Jan 15"), mono("18,420"), <AdminStatus key="s" status="active" />] },
           { id: "b2", search: "gift card banner", status: "active", cells: [strong("Give the choice"), muted("Homepage · promo tile"), mono("Dec 1 – Dec 24"), mono("6,210"), <AdminStatus key="s" status="active" />] },
           { id: "b3", search: "sale banner", status: "active", cells: [strong("The Winter Sale"), muted("Homepage · promo tile"), mono("Dec 1 – Jan 31"), mono("9,840"), <AdminStatus key="s" status="active" />] },
-          { id: "b4", search: "vendor feature", status: "scheduled", cells: [strong("Meridian House feature"), muted("Vendor directory"), mono("Dec 15 – Dec 31"), mono("0"), <AdminStatus key="s" status="scheduled" />] },
+          { id: "b4", search: "vendor feature", status: "scheduled", cells: [strong("Ravi Atelier House feature"), muted("Vendor directory"), mono("Dec 15 – Dec 31"), mono("0"), <AdminStatus key="s" status="scheduled" />] },
         ],
       };
     case "navigation":
@@ -519,8 +519,8 @@ const buildConfig = (mode: string): Config => {
         columns: [{ label: "Title" }, { label: "Author" }, { label: "Category" }, { label: "Published" }, { label: "Status" }],
         primary: { label: "Write a story" },
         rows: [
-          { id: "bp1", search: "quiet objects", status: "published", cells: [strong("Why quiet objects last longer"), muted("Maya Chen"), muted("Design"), mono("Dec 2, 2026"), <AdminStatus key="s" status="published" />] },
-          { id: "bp2", search: "meridian house story", status: "published", cells: [strong("Inside Meridian House"), muted("Amara Whitfield"), muted("Makers"), mono("Nov 18, 2026"), <AdminStatus key="s" status="published" />] },
+          { id: "bp1", search: "quiet objects", status: "published", cells: [strong("Why quiet objects last longer"), muted("Mahira Yousaf"), muted("Design"), mono("Dec 2, 2026"), <AdminStatus key="s" status="published" />] },
+          { id: "bp2", search: "meridian house story", status: "published", cells: [strong("Inside Ravi Atelier House"), muted("Ayesha Khan"), muted("Makers"), mono("Nov 18, 2026"), <AdminStatus key="s" status="published" />] },
           { id: "bp3", search: "care guide", status: "draft", cells: [strong("How to care for linen"), muted("Sofia Anders"), muted("Field notes"), mono("—"), <AdminStatus key="s" status="draft" />] },
         ],
       };
@@ -648,10 +648,10 @@ const buildFinanceConfig = (mode: string): Config => {
   } else if (mode === "payment-methods") {
     base.columns = [{ label: "Provider" }, { label: "Method" }, { label: "Fee" }, { label: "Currencies" }, { label: "Status" }];
     base.rows = [
-      { id: "pm1", search: "stripe card", status: "active", cells: [strong("Stripe"), muted("Cards · Visa, Mastercard, Amex"), mono("2.9% + 30¢"), muted("USD, EUR, GBP"), <AdminStatus key="s" status="active" />] },
-      { id: "pm2", search: "paypal wallet", status: "active", cells: [strong("PayPal"), muted("Wallet"), mono("3.4% + 35¢"), muted("USD, EUR"), <AdminStatus key="s" status="active" />] },
-      { id: "pm3", search: "apple pay", status: "active", cells: [strong("Apple Pay"), muted("Wallet"), mono("2.9% + 30¢"), muted("USD, EUR"), <AdminStatus key="s" status="active" />] },
-      { id: "pm4", search: "klarna financing", status: "pending", cells: [strong("Klarna"), muted("Pay in 4"), mono("3.9% + 30¢"), muted("USD"), <AdminStatus key="s" status="pending" />] },
+      { id: "pm1", search: "stripe card", status: "active", cells: [strong("Stripe"), muted("Cards · Visa, Mastercard, Amex"), mono("2.9% + 30¢"), muted("PKR, USD, EUR"), <AdminStatus key="s" status="active" />] },
+      { id: "pm2", search: "paypal wallet", status: "active", cells: [strong("PayPal"), muted("Wallet"), mono("3.4% + 35¢"), muted("PKR, USD"), <AdminStatus key="s" status="active" />] },
+      { id: "pm3", search: "apple pay", status: "active", cells: [strong("Apple Pay"), muted("Wallet"), mono("2.9% + 30¢"), muted("PKR, USD"), <AdminStatus key="s" status="active" />] },
+      { id: "pm4", search: "klarna financing", status: "pending", cells: [strong("Klarna"), muted("Pay in 4"), mono("3.9% + 30¢"), muted("PKR"), <AdminStatus key="s" status="pending" />] },
     ];
   } else if (mode === "reports") {
     base.columns = [{ label: "Report" }, { label: "Period" }, { label: "Generated" }, { label: "Format" }, { label: "Action" }];

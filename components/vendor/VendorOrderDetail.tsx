@@ -200,7 +200,7 @@ export function VendorOrderDetail({ orderId }: { orderId: string }) {
       <Modal open={invoiceOpen} onClose={() => setInvoiceOpen(false)} title="Vendor invoice" size="md" footer={<><Button variant="ghost" onClick={() => setInvoiceOpen(false)}>Close</Button><Button onClick={() => window.print()}><Printer size={13} /> Print</Button></>}>
         <div className={styles.invoice}>
           <div className={styles.invoiceHead}><span>VÉNTRA</span><span>VENDOR INVOICE</span></div>
-          <div className={styles.invoiceMeta}><div><span>From</span><strong>{vendorOrder.vendorName}</strong><span>Paris, France</span></div><div><span>Invoice</span><strong>INV-{order.number.replace(/\D/g, "")}-{vendorOrder.id.slice(-1)}</strong><span>{formatDate(order.placedAt, "long")}</span></div></div>
+          <div className={styles.invoiceMeta}><div><span>From</span><strong>{vendorOrder.vendorName}</strong><span>Lahore, Pakistan</span></div><div><span>Invoice</span><strong>INV-{order.number.replace(/\D/g, "")}-{vendorOrder.id.slice(-1)}</strong><span>{formatDate(order.placedAt, "long")}</span></div></div>
           <table className={styles.invoiceTable}>
             <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
             <tbody>{vendorOrder.items.map((item) => <tr key={item.id}><td>{item.productName}<span>{item.variantLabel}</span></td><td>{item.quantity}</td><td>{currency(item.unitPrice * item.quantity)}</td></tr>)}</tbody>

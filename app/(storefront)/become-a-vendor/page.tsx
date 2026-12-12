@@ -75,7 +75,7 @@ export default function BecomeAVendorPage() {
               <Image src={IMG.campaign5} alt="Independent studio and clothing rack" fill sizes="(max-width: 900px) 100vw, 45vw" className={styles.cover} priority />
               <figcaption>
                 <span className={styles.mediaCard}><strong>{vendors[0].salesCount.toLocaleString()}</strong><span>sales from one store</span></span>
-                <span className={styles.mediaNote}>The studio floor · Meridian House, Paris</span>
+                <span className={styles.mediaNote}>The studio floor · Ravi Atelier House, Lahore</span>
               </figcaption>
             </figure>
           </div>

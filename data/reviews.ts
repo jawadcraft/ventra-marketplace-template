@@ -7,20 +7,20 @@ export const reviews: Review[] = [
   {
     id: "rev_01",
     productId: pid("silk-column-dress"),
-    customerName: "Amara Whitfield",
-    initials: "AW",
+    customerName: "Ayesha Khan",
+    initials: "AK",
     rating: 5,
     title: "The weight is everything",
     body: "I wore this to a gallery opening and then to lunch the next day. The silk has real weight, so it falls instead of clinging. I sized down and it is still comfortable.",
     createdAt: "2026-11-28",
     verified: true,
     status: "published",
-    vendorReply: "Thank you, Amara. The weighted hem is one of our favourite details too. — Meridian House",
+    vendorReply: "Thank you, Ayesha. The weighted hem is one of our favourite details too. — Ravi Atelier House",
   },
   {
     id: "rev_02",
     productId: pid("silk-column-dress"),
-    customerName: "Helena Marsh",
+    customerName: "Hira Mansoor",
     initials: "HM",
     rating: 4,
     title: "Beautiful, runs long",
@@ -32,7 +32,7 @@ export const reviews: Review[] = [
   {
     id: "rev_03",
     productId: pid("alpaca-crew-sweater"),
-    customerName: "Diego Ramos",
+    customerName: "Daniyal Raza",
     initials: "DR",
     rating: 5,
     title: "Softest thing I own",
@@ -40,7 +40,7 @@ export const reviews: Review[] = [
     createdAt: "2026-11-22",
     verified: true,
     status: "published",
-    vendorReply: "So glad it is holding up. Wash cold and dry flat and it will keep its shape for years. — Norse Studio",
+    vendorReply: "So glad it is holding up. Wash cold and dry flat and it will keep its shape for years. — Karakoram Knit Studio",
   },
   {
     id: "rev_04",
@@ -57,7 +57,7 @@ export const reviews: Review[] = [
   {
     id: "rev_05",
     productId: pid("solstice-signet-ring"),
-    customerName: "Jonah Reed",
+    customerName: "Junaid Rehman",
     initials: "JR",
     rating: 5,
     title: "Better in person",
@@ -77,7 +77,7 @@ export const reviews: Review[] = [
     createdAt: "2026-11-02",
     verified: true,
     status: "published",
-    vendorReply: "Thank you, Priya. Our band is hand-formed, so we are always happy to exchange for a better fit. — Calder & Stone",
+    vendorReply: "Thank you, Priya. Our band is hand-formed, so we are always happy to exchange for a better fit. — Mehr & Stone Jewellers",
   },
   {
     id: "rev_07",
@@ -130,7 +130,7 @@ export const reviews: Review[] = [
   {
     id: "rev_11",
     productId: pid("porto-derby"),
-    customerName: "Marcus Bell",
+    customerName: "Murtaza Bilal",
     initials: "MB",
     rating: 5,
     title: "Built like a shoe should be",
@@ -142,7 +142,7 @@ export const reviews: Review[] = [
   {
     id: "rev_12",
     productId: pid("studio-headphones"),
-    customerName: "Tomas Verde",
+    customerName: "Talha Virk",
     initials: "TV",
     rating: 5,
     title: "Made to be kept",
@@ -154,7 +154,7 @@ export const reviews: Review[] = [
   {
     id: "rev_13",
     productId: pid("linen-wrap-dress"),
-    customerName: "Yuki Tanaka",
+    customerName: "Yusra Tariq",
     initials: "YT",
     rating: 4,
     title: "Lovely linen",
@@ -166,7 +166,7 @@ export const reviews: Review[] = [
   {
     id: "rev_14",
     productId: pid("crater-ceramic-vase"),
-    customerName: "Anna Fischer",
+    customerName: "Amina Farooq",
     initials: "AF",
     rating: 5,
     title: "Even better with flowers",
@@ -190,7 +190,7 @@ export const reviews: Review[] = [
   {
     id: "rev_16",
     productId: pid("cashmere-ribbed-scarf"),
-    customerName: "Owen Price",
+    customerName: "Owais Pervaiz",
     initials: "OP",
     rating: 5,
     title: "Incredibly soft",
@@ -202,7 +202,7 @@ export const reviews: Review[] = [
   {
     id: "rev_17",
     productId: pid("walnut-turntable"),
-    customerName: "Nadia Petrov",
+    customerName: "Nadia Parvez",
     initials: "NP",
     rating: 5,
     title: "Worth the wait",
@@ -256,7 +256,7 @@ export const questions: ProductQuestion[] = [
     customerName: "R. Adeyemi",
     question: "Is the silk opaque enough for evening without a slip?",
     answer: "Yes, the 19-momme silk is fully opaque. We still include a slip in ivory orders.",
-    answeredBy: "Meridian House",
+    answeredBy: "Ravi Atelier House",
     createdAt: "2026-11-04",
   },
   {
@@ -264,8 +264,8 @@ export const questions: ProductQuestion[] = [
     productId: pid("alpaca-crew-sweater"),
     customerName: "T. Byrne",
     question: "How does the sizing run for men?",
-    answer: "It is a unisex fit. Most men size up one from their usual tee size. — Norse Studio",
-    answeredBy: "Norse Studio",
+    answer: "It is a unisex fit. Most men size up one from their usual tee size. — Karakoram Knit Studio",
+    answeredBy: "Karakoram Knit Studio",
     createdAt: "2026-10-19",
   },
   {
@@ -274,7 +274,7 @@ export const questions: ProductQuestion[] = [
     customerName: "M. Garcia",
     question: "Will it fit a 16-inch laptop?",
     answer: "A 16-inch laptop fits snugly; we recommend the tote for 14-inch and smaller for daily use.",
-    answeredBy: "Fieldnote Atelier",
+    answeredBy: "Chappal & Hide",
     createdAt: "2026-09-27",
   },
   {
@@ -283,7 +283,7 @@ export const questions: ProductQuestion[] = [
     customerName: "J. Sørensen",
     question: "Do these run true to size for a wide foot?",
     answer: "The last is a standard width. For a wider foot we suggest going up half a size.",
-    answeredBy: "Arno Footwear",
+    answeredBy: "Khyber Footwear Co.",
     createdAt: "2026-08-11",
   },
 ];

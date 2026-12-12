@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import type { Product, Review } from "@/types/marketplace";
 import { productBrand, productVendor, questions, reviewsForProduct } from "@/data";
-import { cn } from "@/lib/utils";
+import { cn, currency } from "@/lib/utils";
 import { useCommerceStore } from "@/store/useCommerceStore";
 import { useCompareStore } from "@/store/useCompareStore";
 import { useUiStore } from "@/store/useUiStore";
@@ -324,7 +324,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 <Truck size={17} strokeWidth={1.4} />
                 <div>
                   <strong>Delivery</strong>
-                  <span>Free over $150 · {product.shipping.estimate} · Ships worldwide</span>
+                  <span>Free over {currency(150)} · {product.shipping.estimate} · Ships worldwide</span>
                 </div>
               </div>
               <div className={styles.service}>

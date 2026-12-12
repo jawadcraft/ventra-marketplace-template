@@ -27,7 +27,7 @@ const history = [
 const rewards = [
   { id: "r1", title: "$25 gift card", cost: 1000, icon: Gift, text: "Use on any order, any vendor." },
   { id: "r2", title: "Free express shipping", cost: 500, icon: Truck, text: "One order, upgraded at checkout." },
-  { id: "r3", title: "A coffee on us", cost: 300, icon: Coffee, text: "Partner café credit in San Francisco." },
+  { id: "r3", title: "A coffee on us", cost: 300, icon: Coffee, text: "Partner café credit in Lahore." },
   { id: "r4", title: "Donate to craft school", cost: 750, icon: Package, text: "We donate the equivalent to a craft training fund." },
 ];
 
