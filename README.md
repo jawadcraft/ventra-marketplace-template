@@ -3,7 +3,7 @@
 **A complete, premium marketplace frontend you can download, customise and ship.**
 Storefront + customer account + vendor dashboard + administrator console, built with Next.js, TypeScript and Vanilla CSS. No Tailwind, no Bootstrap, no UI kit.
 
-[**Live demo**](https://jawadiftikhar-dev.github.io/ventra-marketplace/) · [**Source on GitHub**](https://github.com/jawadiftikhar-dev/ventra-marketplace) · [**Hire the developer**](https://www.jawadiftikhar.com#contact)
+[**Live demo**](https://ventra.jawadiftikhar.com/) · [**Source on GitHub**](https://github.com/jawadcraft/ventra-marketplace-template) · [**Hire the developer**](https://www.jawadiftikhar.com#contact)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -54,7 +54,7 @@ It is a frontend template: there is no backend, database or real payment gateway
 ## Getting started
 
 ```bash
-git clone https://github.com/jawadiftikhar-dev/ventra-marketplace.git
+git clone https://github.com/jawadcraft/ventra-marketplace-template.git
 cd ventra-marketplace
 npm install
 npm run dev
@@ -102,7 +102,7 @@ types/               marketplace domain types
 
 The repository includes `.github/workflows/deploy.yml`. It builds a static export with the `/ventra-marketplace` base path and publishes it to Pages on every push to `main`. Enable **Settings → Pages → Source: GitHub Actions** once, and the site appears at:
 
-`https://jawadiftikhar-dev.github.io/ventra-marketplace/`
+`https://ventra.jawadiftikhar.com/`
 
 To build the static export locally (PowerShell):
 

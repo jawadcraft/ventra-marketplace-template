@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 
-const base = "https://jawadiftikhar-dev.github.io/ventra-marketplace";
+const base = "https://ventra.jawadiftikhar.com";
 
 const routes = [
   "/", "/shop", "/categories", "/brands", "/brands/featured", "/brands/new", "/vendors", "/collections",

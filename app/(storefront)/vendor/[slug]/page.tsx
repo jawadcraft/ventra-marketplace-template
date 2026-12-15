@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${vendor.name} · Vendor`,
     description: vendor.description,
-    alternates: { canonical: `https://jawadiftikhar-dev.github.io/ventra-marketplace/vendor/${vendor.slug}` },
+    alternates: { canonical: `https://ventra.jawadiftikhar.com/vendor/${vendor.slug}` },
   };
 }
 

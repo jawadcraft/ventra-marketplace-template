@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ policy: s
   return {
     title: doc.title,
     description: doc.description,
-    alternates: { canonical: `https://jawadiftikhar-dev.github.io/ventra-marketplace/${policy}` },
+    alternates: { canonical: `https://ventra.jawadiftikhar.com/${policy}` },
   };
 }
 

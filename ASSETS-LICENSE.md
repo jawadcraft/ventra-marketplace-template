@@ -5,8 +5,8 @@ Copyright © 2026 Jawad Iftikhar. All rights reserved.
 
 This document covers every non-code asset in this repository: imagery, brand identity, icons, fonts, content and the third-party software that ships with the interface. The source code itself is licensed separately under the MIT licence in [`LICENSE`](LICENSE).
 
-- **Live demo:** https://jawadiftikhar-dev.github.io/ventra-marketplace/
-- **Repository:** https://github.com/jawadiftikhar-dev/ventra-marketplace
+- **Live demo:** https://ventra.jawadiftikhar.com/
+- **Repository:** https://github.com/jawadcraft/ventra-marketplace-template
 - **Author:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
 - **Contact:** [hello@jawadiftikhar.com](mailto:hello@jawadiftikhar.com)
 

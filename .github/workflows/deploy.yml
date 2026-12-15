@@ -19,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       STATIC_EXPORT: "true"
-      NEXT_PUBLIC_BASE_PATH: "/ventra-marketplace"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: category.name,
     description: category.description,
-    alternates: { canonical: `https://jawadiftikhar-dev.github.io/ventra-marketplace/categories/${category.slug}` },
+    alternates: { canonical: `https://ventra.jawadiftikhar.com/categories/${category.slug}` },
   };
 }
 

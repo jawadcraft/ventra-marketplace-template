@@ -121,7 +121,7 @@ const sections: Record<string, Section> = {
     fields: [
       { id: "siteTitle", label: "Site title", type: "text", value: "VÉNTRA · A marketplace of considered things" },
       { id: "metaDescription", label: "Meta description", type: "textarea", value: "Independent ateliers, considered objects and lasting design from vetted makers worldwide." },
-      { id: "canonical", label: "Canonical host", type: "text", value: "https://jawadiftikhar-dev.github.io/ventra-marketplace" },
+      { id: "canonical", label: "Canonical host", type: "text", value: "https://ventra.jawadiftikhar.com" },
       { id: "ogImage", label: "Open Graph image", type: "text", value: "/images/editorial/campaign-1.webp" },
     ],
     toggles: [
