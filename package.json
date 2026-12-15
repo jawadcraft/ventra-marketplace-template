@@ -1,7 +1,7 @@
 {
   "name": "ventra-marketplace",
   "version": "1.0.0",
-  "private": false,
+  "private": true,
   "description": "Free open-source multi-vendor eCommerce marketplace with storefront, customer account, vendor portal and admin console. Next.js, TypeScript and Vanilla CSS.",
   "homepage": "https://ventra.jawadiftikhar.com/",
   "repository": {
@@ -26,7 +26,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",

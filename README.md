@@ -1,5 +1,8 @@
 # VÉNTRA · Free Multi-Vendor eCommerce Marketplace
 
+[![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/ventra-marketplace-template/archive/refs/heads/main.zip)
+Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/ventra-marketplace-template).
+
 **A complete, premium marketplace frontend you can download, customise and ship.**
 Storefront + customer account + vendor dashboard + administrator console, built with Next.js, TypeScript and Vanilla CSS. No Tailwind, no Bootstrap, no UI kit.
 
@@ -104,13 +107,16 @@ The repository includes `.github/workflows/deploy.yml`. It builds a static expor
 
 `https://ventra.jawadiftikhar.com/`
 
-To build the static export locally (PowerShell):
+To build the static export locally (PowerShell) for the custom domain root:
 
 ```powershell
 $env:STATIC_EXPORT="true"
-$env:NEXT_PUBLIC_BASE_PATH="/ventra-marketplace"
 npm run build
 ```
+
+The CI workflow builds for the root of `ventra.jawadiftikhar.com` and does not
+set a base path. Only set `NEXT_PUBLIC_BASE_PATH="/<repo>"` when deploying to a
+GitHub Pages project URL without a custom domain.
 
 The output lands in `out/`.
 
