@@ -2,6 +2,7 @@
 
 [![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/ventra-marketplace-template/archive/refs/heads/main.zip)
 Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/ventra-marketplace-template).
+> **Full documentation:** [docs.jawadiftikhar.com/docs/ventra.html](https://docs.jawadiftikhar.com/docs/ventra.html) - setup, customisation, deployment and connecting real data.
 
 **A complete, premium marketplace frontend you can download, customise and ship.**
 Storefront + customer account + vendor dashboard + administrator console, built with Next.js, TypeScript and Vanilla CSS. No Tailwind, no Bootstrap, no UI kit.
