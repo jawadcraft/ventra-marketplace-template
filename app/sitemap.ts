@@ -1,23 +1,45 @@
 import type { MetadataRoute } from "next";
 
-
 const base = "https://ventra.jawadiftikhar.com";
 
+// Public, indexable routes only. Cart, checkout, auth, account, vendor dashboard
+// and admin views stay out of the sitemap and carry noindex metadata.
 const routes = [
-  "/", "/shop", "/categories", "/brands", "/brands/featured", "/brands/new", "/vendors", "/collections",
-  "/trending", "/best-sellers", "/new-arrivals", "/sale", "/deals", "/cart", "/checkout", "/gift-cards",
-  "/about", "/contact", "/help", "/faq", "/affiliate", "/become-a-vendor", "/seller-guidelines",
-  "/shipping-policy", "/return-policy", "/privacy", "/terms", "/sitemap",
-  "/login", "/register", "/forgot-password", "/vendor-application",
-  "/account", "/account/orders", "/account/wishlist", "/account/rewards",
-  "/vendor-dashboard", "/admin",
+  "/",
+  "/shop",
+  "/categories",
+  "/brands",
+  "/brands/featured",
+  "/brands/new",
+  "/vendors",
+  "/collections",
+  "/trending",
+  "/best-sellers",
+  "/new-arrivals",
+  "/sale",
+  "/deals",
+  "/gift-cards",
+  "/about",
+  "/contact",
+  "/help",
+  "/faq",
+  "/affiliate",
+  "/become-a-vendor",
+  "/seller-guidelines",
+  "/shipping-policy",
+  "/return-policy",
+  "/privacy",
+  "/terms",
+  "/sitemap"
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `${base}${route}`,
-    lastModified: new Date("2026-12-11"),
+    url: `${base}${route === "/" ? "/" : `${route}/`}`,
+    lastModified: new Date("2026-12-18"),
     changeFrequency: route === "/" ? "daily" : "weekly",
-    priority: route === "/" ? 1 : route.startsWith("/account") || route.startsWith("/admin") ? 0.3 : 0.7,
+    priority: route === "/" ? 1 : 0.7,
   }));
 }
+
+export const dynamic = "force-static";

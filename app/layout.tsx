@@ -70,7 +70,6 @@ export const metadata: Metadata = {
     description: "Free open-source Next.js marketplace + dashboards. Download, customise, ship.",
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-  alternates: { canonical: SITE.deployUrl },
   category: "shopping",
 };
 

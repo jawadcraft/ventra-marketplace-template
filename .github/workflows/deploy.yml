@@ -26,10 +26,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Mark metadata routes as static for export
-        run: |
-          printf '\nexport const dynamic = "force-static";\n' >> app/robots.ts
-          printf '\nexport const dynamic = "force-static";\n' >> app/sitemap.ts
       - run: npm run build
       - name: Disable Jekyll processing
         run: touch out/.nojekyll

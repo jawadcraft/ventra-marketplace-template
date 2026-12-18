@@ -14,3 +14,5 @@ export default function robots(): MetadataRoute.Robots {
     host: "https://ventra.jawadiftikhar.com",
   };
 }
+
+export const dynamic = "force-static";
