@@ -3,7 +3,7 @@
 **VÉNTRA - Multi-Vendor Marketplace**
 Copyright © 2026 Jawad Iftikhar. All rights reserved.
 
-This document covers every non-code asset in this repository: imagery, brand identity, icons, fonts, content and the third-party software that ships with the interface. The source code itself is licensed separately under the MIT licence in [`LICENSE`](LICENSE).
+This document covers every non-code asset in this repository: imagery, brand identity, icons, fonts, content and the third-party software that ships with the interface. The source code and all assets are proprietary, governed by the notice in [`LICENSE`](LICENSE).
 
 - **Live demo:** https://ventra.jawadiftikhar.com/
 - **Repository:** https://github.com/jawadcraft/ventra-marketplace-template
@@ -17,7 +17,7 @@ This document covers every non-code asset in this repository: imagery, brand ide
 | Imagery and brand marks | `public/images`, `app/icon.png`, `app/apple-icon.png` | Created for VÉNTRA by Jawad Iftikhar | Proprietary - all rights reserved | © 2026 Jawad Iftikhar |
 | Icons | `lucide-react` | Lucide Contributors | ISC | Keep the package notice |
 | Fonts | Righteous, Inconsolata, Inria Sans via `next/font` | The respective Google Fonts project authors | SIL Open Font License 1.1 | Retain the OFL notice when redistributing fonts |
-| Framework and libraries | `package.json` | Next.js, React, Framer Motion, Recharts and others | Mostly MIT; TypeScript is Apache-2.0 | Keep the dependency notices |
+| Framework and libraries | `package.json` | Next.js, React, Framer Motion, Recharts and others | Third-party: mostly MIT; TypeScript is Apache-2.0 | Keep the dependency notices |
 | Product names, editorial copy and demo data | `data/` | Fictional content created for VÉNTRA | Provided with the project | © 2026 Jawad Iftikhar |
 
 ---
@@ -28,7 +28,7 @@ Every image file under `public/images` was created for VÉNTRA by Jawad Iftikhar
 
 **Copyright © 2026 Jawad Iftikhar. All rights reserved.**
 
-The imagery is **not** covered by the MIT licence that applies to the source code.
+The imagery is proprietary: no licence is granted beyond the terms below.
 
 **You may:**
 - Run the project and display the imagery as part of it.

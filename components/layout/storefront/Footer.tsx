@@ -119,7 +119,6 @@ export function Footer() {
               <span className={styles.creditNote}>Available for custom websites, integrations and premium design.</span>
             </div>
             <div className={styles.creditLinks}>
-              <a href={SITE.github} target="_blank" rel="noreferrer noopener">Download the source <ArrowUpRight size={10} /></a>
               <a href={SITE.deployUrl} target="_blank" rel="noreferrer noopener">Live demo</a>
               <a href={SITE.projects} target="_blank" rel="noreferrer noopener">All projects</a>
                 <a href="https://docs.jawadiftikhar.com/docs/ventra.html">Documentation</a>

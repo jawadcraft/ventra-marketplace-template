@@ -1,32 +1,29 @@
-# VÉNTRA · Free Multi-Vendor eCommerce Marketplace
+# VÉNTRA · Multi-Vendor eCommerce Marketplace
 
-[![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/ventra-marketplace-template/archive/refs/heads/main.zip)
-Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/ventra-marketplace-template).
 > **Full documentation:** [docs.jawadiftikhar.com/docs/ventra.html](https://docs.jawadiftikhar.com/docs/ventra.html) - setup, customisation, deployment and connecting real data.
 
-**A complete, premium marketplace frontend you can download, customise and ship.**
+**A complete, premium multi-vendor marketplace frontend.**
 Storefront + customer account + vendor dashboard + administrator console, built with Next.js, TypeScript and Vanilla CSS. No Tailwind, no Bootstrap, no UI kit.
 
-[**Live demo**](https://ventra.jawadiftikhar.com/) · [**Source on GitHub**](https://github.com/jawadcraft/ventra-marketplace-template) · [**Hire the developer**](https://www.jawadiftikhar.com#contact)
+[**Live demo**](https://ventra.jawadiftikhar.com/) · [**Hire the developer**](https://www.jawadiftikhar.com#contact)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vanilla CSS](https://img.shields.io/badge/CSS-Vanilla%20%2B%20Modules-F19800?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-0B0B0B?style=flat-square)
-![Free to download](https://img.shields.io/badge/download-free-1A0EC5?style=flat-square)
+![Proprietary](https://img.shields.io/badge/licence-proprietary%20%C2%B7%20all%20rights%20reserved-0B0B0B?style=flat-square)
 
 ---
 
 ## Why this exists
 
-Searching for a **free eCommerce website** usually gives you either a static mockup or a dashboard with no shop. VÉNTRA is both sides of a real marketplace:
+VÉNTRA is a complete multi-vendor marketplace frontend, covering both sides of a real marketplace:
 
 - a **premium shopping experience** with editorial campaigns, filters, product pages, cart and checkout;
 - a **customer account** with orders, tracking, wishlist, addresses, rewards and support;
 - a **vendor workspace** with products, inventory, orders, commissions and payouts;
 - a **super-admin console** for users, vendors, brands, moderation, finance, content and settings.
 
-It is a frontend template: there is no backend, database or real payment gateway. The data layer is typed, centralised and deliberately easy to replace with your API.
+It is a frontend application: there is no backend, database or real payment gateway. The data layer is typed, centralised and deliberately easy to replace with your API.
 
 ## Highlights
 
@@ -102,32 +99,30 @@ styles/              design tokens, themes, animation, homepage
 types/               marketplace domain types
 ```
 
-## Deploying to GitHub Pages
+## Deploying to Cloudflare Pages
 
-The repository includes `.github/workflows/deploy.yml`. It builds a static export with the `/ventra-marketplace` base path and publishes it to Pages on every push to `main`. Enable **Settings → Pages → Source: GitHub Actions** once, and the site appears at:
+The site is hosted on Cloudflare Pages (`ventra-marketplace.pages.dev`) with the custom domain `ventra.jawadiftikhar.com` attached. Build settings:
 
-`https://ventra.jawadiftikhar.com/`
+- **Build command:** `npm run build`
+- **Build output directory:** `out`
+- **Environment variable:** `STATIC_EXPORT=true`
 
-To build the static export locally (PowerShell) for the custom domain root:
+To build the static export locally (PowerShell):
 
 ```powershell
 $env:STATIC_EXPORT="true"
 npm run build
 ```
 
-The CI workflow builds for the root of `ventra.jawadiftikhar.com` and does not
-set a base path. Only set `NEXT_PUBLIC_BASE_PATH="/<repo>"` when deploying to a
-GitHub Pages project URL without a custom domain.
+The output lands in `out/`. This repository is private and proprietary; the GitHub repo is connected only as a private build source.
 
-The output lands in `out/`.
+## Extending the project
 
-## Make it yours
-
-This is a template: the mock data lives in `data/`, the domain types in `types/marketplace.ts`, and the persistence in `store/`. Swap those for your API, add your auth provider and payment gateway, and the interface is already there.
+The mock data lives in `data/`, the domain types in `types/marketplace.ts`, and the persistence in `store/`. Replace those with your API, add your auth provider and payment gateway, and the interface is ready.
 
 ## Hire the developer
 
-Need something beyond the template? I build **complete websites and products with full integrations, premium design and custom dashboards**:
+Need something beyond this project? I build **complete websites and products with full integrations, premium design and custom dashboards**:
 
 - **Portfolio:** [jawadiftikhar.com](https://www.jawadiftikhar.com)
 - **All projects:** [jawadiftikhar.com/projects](https://www.jawadiftikhar.com/projects)
@@ -139,7 +134,7 @@ Available for custom marketplaces, dashboards, SaaS products, integrations and d
 
 ## Credits
 
-- Assets: see [`ASSETS-LICENSE.md`](ASSETS-LICENSE.md) for imagery, brand marks, icons, fonts, libraries and content. © 2026 Jawad Iftikhar, all rights reserved; not covered by the MIT licence.
+- Assets: see [`ASSETS-LICENSE.md`](ASSETS-LICENSE.md) for imagery, brand marks, icons, fonts, libraries and content. © 2026 Jawad Iftikhar, all rights reserved.
 - Fonts: Righteous, Inconsolata and Inria Sans via Google Fonts.
 - Icons: Lucide. Charts: Recharts.
 
@@ -147,4 +142,6 @@ Product names, brands, vendors and people are fictional. Nothing here is legal, 
 
 ## License
 
-MIT © 2026 [Jawad Iftikhar](https://www.jawadiftikhar.com). Use it commercially, change it, ship it. Attribution is appreciated, not required.
+Proprietary and confidential. Copyright © 2026 [Jawad Iftikhar](https://www.jawadiftikhar.com). All rights reserved.
+
+This repository - code, design, imagery, copy and data - is private property. No use, copying, modification, distribution, hosting or derivative work is permitted without prior written permission. See [`LICENSE`](LICENSE) and [`ASSETS-LICENSE.md`](ASSETS-LICENSE.md). Third-party dependencies keep their own licences.

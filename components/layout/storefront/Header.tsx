@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, Heart, LayoutDashboard, Menu, Scale, Search, ShieldCheck, ShoppingBag, Store, UserRound, X } from "lucide-react";
 import { brands, categories, collections, getProduct, productBrand } from "@/data";
 import { IMG } from "@/lib/images";
-import { SITE } from "@/lib/site";
 import { useCommerceHydrated, useCommerceStore } from "@/store/useCommerceStore";
 import { useCompareHydrated, useCompareStore } from "@/store/useCompareStore";
 import { useUiStore } from "@/store/useUiStore";
@@ -24,7 +23,7 @@ const primaryNav: Array<{ label: string; href: string; mega?: boolean; external?
   { label: "Vendors", href: "/vendors" },
   { label: "Collections", href: "/collections" },
   { label: "Journal", href: "/about" },
-  { label: "Download", href: SITE.github, external: true },
+  { label: "Contact", href: "/contact" },
 ];
 
 const topCategories = categories.filter((category) => !category.parentId).slice(0, 7);
@@ -305,7 +304,6 @@ export function Header() {
               <Link href="/account/messages">Messages</Link>
               <Link href="/help">Help centre</Link>
               <Link href="/gift-cards">Gift cards</Link>
-              <a href={SITE.github} target="_blank" rel="noreferrer noopener">Download the code</a>
             </div>
           </div>
 
