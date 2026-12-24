@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Shared QA checker for the portfolio.
+ * Static HTML quality checker for VÉNTRA.
  *
  * Zero dependencies. Checks the built site when one exists (dist/ or out/),
  * otherwise the static HTML at the project root:
