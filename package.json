@@ -2,14 +2,14 @@
   "name": "ventra-marketplace",
   "version": "1.0.0",
   "private": true,
-  "description": "Premium multi-vendor eCommerce marketplace with storefront, customer account, vendor portal and admin console. Next.js, TypeScript and Vanilla CSS.",
+  "description": "Free open-source multi-vendor eCommerce marketplace with storefront, customer account, vendor portal and admin console. Next.js, TypeScript and Vanilla CSS.",
   "homepage": "https://ventra.jawadiftikhar.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jawadcraft/ventra-marketplace-template.git"
   },
   "author": "Jawad Iftikhar <hello@jawadiftikhar.com> (https://www.jawadiftikhar.com)",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": [
     "ecommerce",
     "marketplace",
@@ -18,7 +18,9 @@
     "react",
     "typescript",
     "vanilla-css",
-    "dashboard"
+    "dashboard",
+    "free-template",
+    "open-source"
   ],
   "scripts": {
     "dev": "next dev",
